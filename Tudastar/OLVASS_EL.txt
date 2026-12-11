@@ -1,0 +1,19 @@
+TUDÁSTÁR — rövid útmutató
+
+Megnyitás
+  Kattints duplán az index.html fájlra. Bármelyik böngészőben olvasható.
+
+Szerkesztés
+  1. Nyisd meg az index.html-t Google Chrome-ban vagy Microsoft Edge-ben.
+  2. Az oldal alján: "Szerkesztői belépés" -> jelszó.
+     (Az "Admin belépés" külön jelszóval jár: jelszavak, megjelenés, kategóriák, sablonok.)
+  3. Első alkalommal válaszd ki ezt a Tudastar mappát, és engedélyezd a módosításokat.
+  Legelső indításkor először az adminnak kell belépnie és beállítania a szerkesztői jelszót.
+
+Mappák (ne nevezd át, ne mozgasd őket)
+  adatok/        az összes bejegyzés szövege
+  kepek/         a bejegyzésekbe tett képek
+  mellekletek/   a csatolt fájlok
+  elozmenyek/    minden bejegyzés korábbi változatai + napi teljes mentés
+
+A Tudástáron belül a "Hogyan használd a Tudástárat?" bejegyzés részletesen leír mindent.
