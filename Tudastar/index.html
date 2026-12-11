@@ -418,6 +418,10 @@ svg[width="20"]{width:calc(var(--k)*20px);height:calc(var(--k)*20px)}svg[width="
   .ytcard::after{content:attr(href);display:block;font-size:12px;color:#000;background:#fff;padding:calc(var(--k)*4px) 0}
   .toc{break-inside:avoid}
 }
+.listbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:calc(var(--k)*8px) calc(var(--k)*16px);margin:calc(var(--k)*16px) 0 calc(var(--k)*4px)}
+.listbar .cnt{color:var(--muted);font-size:calc(var(--k)*16px)}
+.sortsel{display:inline-flex;align-items:center;gap:calc(var(--k)*10px);font-size:calc(var(--k)*16px);font-weight:600}
+.sortsel select{min-height:calc(var(--k)*46px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);padding:0 calc(var(--k)*12px);font-size:calc(var(--k)*17px);background:var(--card);font-weight:400}
 @media (max-width:700px){.card{padding:calc(var(--k)*24px) calc(var(--k)*20px)}.wrap{padding:calc(var(--k)*20px) calc(var(--k)*14px)}.titlerow h1{font-size:calc(var(--k)*34px)}.hero h1{font-size:calc(var(--k)*40px)}#top .in{padding:calc(var(--k)*12px) calc(var(--k)*14px)}.edtitle{padding:calc(var(--k)*20px)}#ed{padding:calc(var(--k)*20px)}.tb{padding:calc(var(--k)*8px) calc(var(--k)*12px)}}
 </style>
 <script src="adatok/tudastar-adatok.js"></script>
@@ -1096,6 +1100,22 @@ function viewEntry(id, anchor) {
     if (el) { const det = el.closest('details'); if (det) det.open = true; const ful = el.closest('.fulek > .ful'); if (ful) activateTab(ful.parentNode, $$(':scope > .ful', ful.parentNode).indexOf(ful)); setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); }
   }
 }
+const SORTS = [['az', 'Cím szerint (A–Z)'], ['za', 'Cím szerint (Z–A)'], ['upd', 'Legutóbb szerkesztett elöl'], ['new', 'Legújabb elöl'], ['old', 'Legrégebbi elöl']];
+function sortList(list, k) {
+  const l = [...list], t = (a, b) => collator.compare(a.title, b.title);
+  if (k === 'za') l.sort((a, b) => t(b, a));
+  else if (k === 'upd') l.sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')) || t(a, b));
+  else if (k === 'new') l.sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')) || t(a, b));
+  else if (k === 'old') l.sort((a, b) => String(a.created || '').localeCompare(String(b.created || '')) || t(a, b));
+  else if (k !== 'rel') l.sort(t);
+  return l;
+}
+function getSort(key, def) { const v = LS.get(key); return [...SORTS.map(x => x[0]), 'rel'].includes(v) ? v : def; }
+function sortSel(key, cur, withRel) {
+  const opts = (withRel ? [['rel', 'Legjobb találat elöl']] : []).concat(SORTS);
+  return `<label class="sortsel">Rendezés<select data-sortkey="${key}">${opts.map(([k, n]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+}
+function wireSort() { $$('[data-sortkey]').forEach(sl => sl.onchange = () => { LS.set(sl.dataset.sortkey, sl.value); route(); }); }
 function entryListHTML(list, q) {
   return `<div class="list">${list.map(e => `<a class="li th" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e)}<span class="tx"><b>${esc(e.title)}</b><span class="snip">${snippet(e, q, 150)}</span></span><span class="r">${esc(fmtDay(e.updated))}</span></a>`).join('')}</div>`;
 }
@@ -1104,31 +1124,44 @@ function viewCategory(id, q) {
   if (!c) { app().innerHTML = layout('<div class="card"><h1 style="margin-top:0">Nincs ilyen kategória</h1></div>'); return; }
   const all = entriesIn(id);
   const active = (q ? q.getAll('f') : []).map(x => { const i = x.indexOf('::'); return i > 0 ? [x.slice(0, i), x.slice(i + 2)] : null; }).filter(Boolean);
-  const list = all.filter(e => active.every(([k, v]) => e.fields.some(f => f.k === k && f.v === v)));
+  const srt = getSort('tudastar-rend', 'az');
+  const list = sortList(all.filter(e => active.every(([k, v]) => e.fields.some(f => f.k === k && f.v === v))), srt);
   const keys = [...new Set(all.flatMap(e => e.fields.filter(f => f.k && f.v).map(f => f.k)))].sort(collator.compare);
   const filt = keys.length ? `<div class="filters">${keys.map(k => { const vals = [...new Set(all.flatMap(e => e.fields.filter(f => f.k === k && f.v).map(f => f.v)))].sort(collator.compare); const cur = (active.find(a => a[0] === k) || [])[1] || ''; return `<label>${esc(k)}<select data-fk="${esc(k)}"><option value="">Mind</option>${vals.map(v => `<option ${v === cur ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`; }).join('')}${active.length ? `<a class="btn small" href="#/k/${encodeURIComponent(id)}">Szűrés törlése</a>` : ''}</div>` : '';
   app().innerHTML = layout(`<div class="card"><div class="titlerow"><h1>${esc(c.name)}</h1>${S.editor ? `<a class="btn" href="#/uj?k=${encodeURIComponent(c.id)}">${IC.plus('currentColor')}Új bejegyzés ide</a>` : ''}</div>
     ${c.desc ? `<p class="sub" style="margin-top:calc(var(--k)*10px)">${esc(c.desc)}</p>` : ''}${filt}
-    <div style="margin-top:calc(var(--k)*18px)">${list.length ? entryListHTML(list) : `<p class="muted">${active.length ? 'Nincs a szűrésnek megfelelő bejegyzés.' : 'Ebben a kategóriában még nincs bejegyzés.'}</p>`}</div></div>`, id);
+    ${all.length ? `<div class="listbar"><span class="cnt">${list.length} bejegyzés</span>${sortSel('tudastar-rend', srt)}</div>` : ''}
+    <div style="margin-top:calc(var(--k)*8px)">${list.length ? entryListHTML(list) : `<p class="muted">${active.length ? 'Nincs a szűrésnek megfelelő bejegyzés.' : 'Ebben a kategóriában még nincs bejegyzés.'}</p>`}</div></div>`, id);
+  wireSort();
   $$('[data-fk]').forEach(sel => sel.onchange = () => { const pr = new URLSearchParams(); $$('[data-fk]').forEach(x => { if (x.value) pr.append('f', x.dataset.fk + '::' + x.value); }); const qs = pr.toString(); location.hash = '#/k/' + encodeURIComponent(id) + (qs ? '?' + qs : ''); });
   document.title = c.name + ' — Tudástár';
 }
 function viewAll() {
-  const list = [...S.data.entries].sort((a, b) => collator.compare(a.title, b.title));
-  let html = '', last = '';
-  for (const e of list) {
-    const L = (e.title.trim()[0] || '#').toLocaleUpperCase('hu');
-    if (L !== last) { html += `${last ? '</div>' : ''}<div class="letter">${esc(L)}</div><div class="list">`; last = L; }
-    html += `<a class="li" href="#/b/${encodeURIComponent(e.id)}"><b>${esc(e.title)}</b><span class="r">${esc(catById(e.category)?.name || '')}</span></a>`;
+  const srt = getSort('tudastar-rend', 'az');
+  const list = sortList(S.data.entries, srt);
+  let html = '';
+  if (srt === 'az' || srt === 'za') {
+    let last = '';
+    for (const e of list) {
+      const L = (e.title.trim()[0] || '#').toLocaleUpperCase('hu');
+      if (L !== last) { html += `${last ? '</div>' : ''}<div class="letter">${esc(L)}</div><div class="list">`; last = L; }
+      html += `<a class="li" href="#/b/${encodeURIComponent(e.id)}"><b>${esc(e.title)}</b><span class="r">${esc(catById(e.category)?.name || '')}</span></a>`;
+    }
+    if (last) html += '</div>';
+  } else {
+    const dk = srt === 'upd' ? 'updated' : 'created';
+    html = `<div class="list">${list.map(e => `<a class="li" href="#/b/${encodeURIComponent(e.id)}"><b>${esc(e.title)}</b><span class="r">${esc(catById(e.category)?.name || '')} · ${srt === 'upd' ? 'szerkesztve' : 'létrehozva'}: ${esc(fmtDay(e[dk]))}</span></a>`).join('')}</div>`;
   }
-  if (last) html += '</div>';
-  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*44px)">Összes bejegyzés</h1><p class="sub">${list.length} bejegyzés, ábécérendben.</p>${html || '<p class="muted">Még nincs bejegyzés.</p>'}</div>`, '*');
+  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*44px)">Összes bejegyzés</h1>${list.length ? `<div class="listbar"><span class="cnt">${list.length} bejegyzés</span>${sortSel('tudastar-rend', srt)}</div>` : ''}${html || '<p class="muted">Még nincs bejegyzés.</p>'}</div>`, '*');
+  wireSort();
 }
 function viewSearch(q) {
-  const list = search(q, 200);
-  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*40px)">Keresés: „${esc(q)}”</h1><p class="sub">${list.length ? list.length + ' találat' : 'Nincs találat.'} Az ékezetek nem számítanak.</p>
+  const srt = getSort('tudastar-rend-kereses', 'rel');
+  const list = sortList(search(q, 200), srt);
+  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*40px)">Keresés: „${esc(q)}”</h1><p class="sub">${list.length ? list.length + ' találat' : 'Nincs találat.'} Az ékezetek nem számítanak.</p>${list.length > 1 ? `<div class="listbar"><span></span>${sortSel('tudastar-rend-kereses', srt, true)}</div>` : ''}
     ${list.length ? entryListHTML(list, q) : ''}
     ${S.editor ? `<p style="margin:calc(var(--k)*18px) 0 0"><a class="btn" href="#/uj/${encodeURIComponent(q)}">${IC.plus('currentColor')}Új bejegyzés „${esc(q)}” címmel</a></p>` : ''}</div>`);
+  wireSort();
   const ti = $('#q-top'); if (ti && document.activeElement !== ti) ti.value = '';
 }
 function viewNeedsEditor(msg, retryHash) {
@@ -2482,6 +2515,7 @@ function viewHelp() {
     ${H('Színminták', '<p>Beszúrás → <b>Színminta</b>: válassz a mentett színekből (pl. a lézerszínek), vagy írj be kódot: <b>#FF00FF</b> vagy <b>255, 0, 255</b>. Ha fölé viszed az egeret, kiírja a pontos kódot. A mentett színeket a Beállításokban szerkesztheted.</p>')}
     ${H('Sablonok', '<p>Új bejegyzésnél fent választhatsz sablont (pl. Gép, Papír / anyag, Munkafolyamat). Bármelyik bejegyzésből új sablon lesz a <b>Mentés sablonként</b> gombbal.</p>')}
     ${H('Adatok és szűrés', '<p>A szerkesztőben jobb oldalt adhatsz meg adatokat (pl. Gyártó, Grammsúly). Ezek a „Röviden” dobozban látszanak, a kategória oldalán pedig szűrhetsz rájuk. Az adatra kattintva a hasonló bejegyzések jönnek fel.</p>')}
+    ${H('Rendezés', '<p>A kategóriák, az Összes bejegyzés és a keresés listáinak tetején a <b>Rendezés</b> menüben választhatsz: cím szerint (A–Z, Z–A), legutóbb szerkesztett, legújabb vagy legrégebbi elöl. A böngésző megjegyzi, amit választottál.</p>')}
     ${H('Tartalomjegyzék és lapozás', '<p>Ha egy bejegyzésben legalább 3 címsor van, a tetején magától megjelenik a tartalomjegyzék. Az alján az Előző / Következő a kategórián belül lapoz.</p>')}
     ${H('Pipálós lista', '<p>Az eszköztár pipás gombjával. Olvasáskor a sorokra kattintva kipipálhatók — ez csak a te képernyődön látszik, és frissítéskor törlődik. Ellenőrzőlistának jó.</p>')}
     ${H('Kód és HTML-blokk', '<p>A <b>Kód</b> doboz színezve mutatja a szkripteket, és van <b>Másolás</b> gombja. A <b>HTML-blokk</b> saját kódot futtat, de elzárt dobozban, így nem ronthatja el az oldalt és nem fér hozzá a fájlokhoz.</p>')}
