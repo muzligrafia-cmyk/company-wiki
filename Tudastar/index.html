@@ -325,8 +325,10 @@ figure.video figcaption{font-size:calc(var(--k)*16px);color:var(--muted);margin-
 .helpgrid .card{padding:calc(var(--k)*24px) calc(var(--k)*26px)}
 .helpgrid h2{font-size:calc(var(--k)*24px);margin:0 0 calc(var(--k)*8px)}
 .helpgrid p{margin:0 0 calc(var(--k)*10px)}
-.content td[data-al=c],.content th[data-al=c]{text-align:center}
-.content td[data-al=r],.content th[data-al=r]{text-align:right}
+.content td[data-al=c],.content th[data-al=c],.content [data-al=c]{text-align:center}
+.content [data-al=j]{text-align:justify;hyphens:auto}
+.content td[data-al=r],.content th[data-al=r],.content [data-al=r]{text-align:right}
+.tb button.on{background:var(--linkbg);color:var(--link)}
 #ed td.tsel,#ed th.tsel{background:#D4E1F7}
 #tblbar{max-width:min(calc(var(--k)*720px),calc(100vw - calc(var(--k)*24px)))}
 #tblbar .grp{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
@@ -677,7 +679,7 @@ function snippet(e, q, len = 170) {
 }
 
 /* ====================== tisztítás (sanitize) ====================== */
-const ALLOWED = { P: [], BR: [], H2: [], H3: [], STRONG: [], B: [], EM: [], I: [], U: [], UL: ['class'], OL: [], LI: [], BLOCKQUOTE: [], HR: [], PRE: ['class'], SPAN: ['class', 'data-szin', 'data-nev'], A: ['href', 'data-entry', 'data-title', 'data-anchor', 'target', 'class'], TABLE: [], THEAD: [], TBODY: [], TR: [], TH: ['colspan', 'rowspan', 'data-al'], TD: ['colspan', 'rowspan', 'data-al'], FIGURE: ['class', 'data-cols', 'data-rows', 'data-captions', 'data-src', 'data-yt'], DIV: ['class', 'data-tipus'], IMG: ['src', 'alt'], FIGCAPTION: [] };
+const ALLOWED = { P: ['data-al'], BR: [], H2: ['data-al'], H3: ['data-al'], STRONG: [], B: [], EM: [], I: [], U: [], UL: ['class'], OL: [], LI: ['data-al'], BLOCKQUOTE: ['data-al'], HR: [], PRE: ['class'], SPAN: ['class', 'data-szin', 'data-nev'], A: ['href', 'data-entry', 'data-title', 'data-anchor', 'target', 'class'], TABLE: [], THEAD: [], TBODY: [], TR: [], TH: ['colspan', 'rowspan', 'data-al'], TD: ['colspan', 'rowspan', 'data-al'], FIGURE: ['class', 'data-cols', 'data-rows', 'data-captions', 'data-src', 'data-yt'], DIV: ['class', 'data-tipus'], IMG: ['src', 'alt'], FIGCAPTION: [] };
 const SAN = { keepColor: true };
 function cssColor(v) { v = String(v || '').trim(); if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) return v; const m = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(v); if (m && (m[4] === undefined || +m[4] > 0)) return `rgb(${m[1]}, ${m[2]}, ${m[3]})`; return ''; }
 const DIVCLS = ['kep', 'doboz', 'lenyilo', 'lenyilo-cim', 'lenyilo-tart', 'fulek', 'ful', 'ful-cim', 'ful-tart'];
@@ -736,6 +738,7 @@ function cleanNode(root) {
       else { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     }
     if ((tag === 'TD' || tag === 'TH') && n.hasAttribute('data-al') && !/^[cr]$/.test(n.getAttribute('data-al'))) n.removeAttribute('data-al');
+    if (/^(P|H2|H3|LI|BLOCKQUOTE)$/.test(tag) && n.hasAttribute('data-al') && !/^[crj]$/.test(n.getAttribute('data-al'))) n.removeAttribute('data-al');
     if (tag === 'TD' || tag === 'TH') for (const at of ['colspan', 'rowspan']) if (n.hasAttribute(at)) { const v = clampInt(n.getAttribute(at), 1, 50, 1); if (v > 1) n.setAttribute(at, v); else n.removeAttribute(at); }
     if (tag === 'UL') { if (n.classList.contains('pipalista')) n.className = 'pipalista'; else n.removeAttribute('class'); }
     if (tag === 'A') { if (n.classList.contains('gomb')) n.className = 'gomb'; else n.removeAttribute('class'); if (n.hasAttribute('data-anchor') && !/^[a-z0-9-]{1,70}$/.test(n.getAttribute('data-anchor'))) n.removeAttribute('data-anchor'); }
@@ -1244,6 +1247,11 @@ async function viewEdit(id, newTitle, catId) {
           <button data-cmd="ol" aria-label="Számozott lista" title="Számozott lista">${IC.ol}</button>
           <button data-cmd="check" aria-label="Pipálós lista" title="Pipálós lista (olvasáskor kipipálható)">${IC.checklist}</button>
           <span class="sep" aria-hidden="true"></span>
+          <button data-cmd="al-l" aria-label="Balra igazítás" title="Balra igazítás"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
+          <button data-cmd="al-c" aria-label="Középre igazítás" title="Középre igazítás"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+          <button data-cmd="al-r" aria-label="Jobbra igazítás" title="Jobbra igazítás"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button>
+          <button data-cmd="al-j" aria-label="Sorkizárt" title="Sorkizárt"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
           <button data-cmd="elink" title="Hivatkozás egy bejegyzésre (vagy írd be: [[ )">${IC.link('currentColor')}Hivatkozás</button>
           <button data-cmd="url" title="Webcím (link)">${IC.globe('currentColor')}Webcím</button>
           <button data-cmd="grid" title="Képrács beszúrása">${IC.grid}Képrács</button>
@@ -1534,6 +1542,26 @@ function pasteTable(rows, node) {
   if (th.children.length) t.append(th); t.append(tb);
   insertBlock(t); toast(`Táblázat beillesztve (${rows.length} sor). Ha csak szövegként kellett: Ctrl+Z, majd Ctrl+Shift+V.`, 5000);
 }
+const ALBLK = 'p,h2,h3,li,blockquote';
+function alignTargets() {
+  const r = selRangeInEd(); if (!r) return [];
+  const ed = $('#ed'), n = nodeOf(r);
+  if (r.collapsed) { const b = n.closest(ALBLK); if (b && ed.contains(b)) return [b]; const cell = n.closest('td,th'); return cell ? [cell] : []; }
+  const out = $$(ALBLK, ed).filter(b => r.intersectsNode(b) && !b.querySelector(ALBLK));
+  if (!out.length) { const cell = n.closest('td,th'); if (cell) return [cell]; }
+  return out;
+}
+function alignText(al) {
+  const els = alignTargets(); if (!els.length) { toast('Kattints a bekezdésbe, amit igazítani szeretnél.'); return; }
+  els.forEach(x => { if (al === 'l' || (al === 'j' && x.matches('td,th'))) x.removeAttribute('data-al'); else x.dataset.al = al; });
+  markDirty(); updAlignBtns();
+}
+function updAlignBtns() {
+  if (!$('.tb')) return;
+  const t = alignTargets()[0], cur = t ? (t.dataset.al || 'l') : '';
+  ['l', 'c', 'r', 'j'].forEach(k => { const b = $(`.tb [data-cmd="al-${k}"]`); if (b) b.classList.toggle('on', k === cur); });
+}
+document.addEventListener('selectionchange', () => { if (S.ed) { clearTimeout(S.alT); S.alT = setTimeout(updAlignBtns, 150); } });
 function toggleChecklist() {
   const r = selRangeInEd(); if (!r) return;
   const ul = nodeOf(r).closest('ul');
@@ -2081,6 +2109,7 @@ function toolbarCmd(cmd) {
     case 'grid': { const f = newGrid(3, 1); insertBlock(f); decorateGrid(f); S.pendingGrid = f; $('#imgpick').click(); break; }
     case 'table': { const t = newTable(); insertBlock(t); caretTo($('th', t), false); break; }
     case 'underline': ex('underline'); break;
+    case 'al-l': case 'al-c': case 'al-r': case 'al-j': alignText(cmd.slice(3)); break;
     case 'fg': case 'bg': openColorPop(cmd); return;
     case 'undo': histGo(-1); return;
     case 'redo': histGo(1); return;
@@ -2561,7 +2590,7 @@ function viewHelp() {
     ${H('Gyors beszúrás: „/”', '<p>Üres sorban (vagy szóköz után) írd be: <b>/</b> — felugrik a beszúrható elemek listája. Gépelj tovább a szűréshez (pl. <b>/tab</b>), Enter beszúr, Esc bezár.</p>')}
     ${H('Blokkok mozgatása', '<p>A szerkesztőben az aktuális bekezdés, táblázat, doboz mellett bal oldalt megjelenik a <b>▲ ▼</b>. Billentyűvel: <b>Alt+Shift+↑ / ↓</b>. Képrácsnál és videónál kattints a blokkra, hogy megjelenjen.</p>')}
     ${H('Linkek szerkesztése', '<p>Kattints egy linkbe: alatta látszik, hová mutat, és ott van a <b>Megnyitás</b>, a <b>Módosítás</b> és a <b>Link törlése</b>. A link szövegét egyszerűen átírhatod.</p>')}
-    ${H('Szöveg formázása', '<p><b>B</b> félkövér, <i>I</i> dőlt, <u>U</u> aláhúzott, <b>A</b> szövegszín, <b>ab</b> kiemelő. A színezéshez előbb jelöld ki a szöveget. Ugyanezek a kijelöléskor felugró sávban is megvannak.</p>')}
+    ${H('Szöveg formázása', '<p><b>Igazítás:</b> az eszköztár négy vonalas gombjával balra, középre, jobbra vagy sorkizártra — a bekezdésre, ahol a kurzor áll, vagy az összes kijelölt bekezdésre. <b>B</b> félkövér, <i>I</i> dőlt, <u>U</u> aláhúzott, <b>A</b> szövegszín, <b>ab</b> kiemelő. A színezéshez előbb jelöld ki a szöveget. Ugyanezek a kijelöléskor felugró sávban is megvannak.</p>')}
     ${H('Képek sorrendje', '<p>A képrácsban a képek bal felső sarkában a <b>◀ ▶</b> nyilakkal, vagy egyszerűen áthúzva egy másik kép helyére.</p>')}
     ${H('Táblázatok: egyesítés', '<p>Jelölj ki több cellát (húzás vagy Shift+kattintás), majd <b>Cellák egyesítése</b>. Egyesített cellánál: <b>Szétválasztás</b>. A − Sor / − Oszlop a kijelölt összes sort/oszlopot törli; a <b>Tartalom törlése</b> csak kiüríti a cellákat.</p>')}
     ${H('Beillesztés Excelből', '<p>Excelből vagy Google Táblázatból másolt cellák <b>táblázatként</b> kerülnek be (az első sor fejléc lesz, az igazítás megmarad). Ha egy meglévő táblázat cellájában állsz, a cellákba tölti. Csak szövegként: <b>Ctrl+Shift+V</b>.</p>')}
