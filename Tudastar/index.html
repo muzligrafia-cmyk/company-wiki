@@ -373,6 +373,43 @@ svg[width="20"]{width:calc(var(--k)*20px);height:calc(var(--k)*20px)}svg[width="
 .kr-mv{position:absolute;top:calc(var(--k)*8px);left:calc(var(--k)*8px);display:flex;gap:calc(var(--k)*4px)}
 .kr-mv button{width:calc(var(--k)*36px);height:calc(var(--k)*36px);border-radius:calc(var(--k)*999px);border:0;background:rgba(29,28,26,.75);color:#fff;font-size:calc(var(--k)*16px);display:flex;align-items:center;justify-content:center;padding:0}
 .kr-mv button:disabled{opacity:.3}
+/* egy kép */
+figure.egykep{margin:calc(var(--k)*24px) 0;display:flex;flex-direction:column;align-items:center}
+figure.egykep[data-hely=l]{align-items:flex-start}
+figure.egykep[data-hely=r]{align-items:flex-end}
+figure.egykep .kep{width:calc(var(--w,100)*1%);max-width:100%;display:flex;flex-direction:column;gap:calc(var(--k)*6px);position:relative;min-width:0}
+figure.egykep img{width:100%;height:auto;border-radius:calc(var(--k)*10px);display:block;cursor:zoom-in;background:#E9E5DC}
+figure.egykep figcaption{font-size:calc(var(--k)*16px);color:var(--muted);line-height:1.4}
+figure.egykep[data-captions="0"] figcaption{display:none}
+#ed figure.egykep{border:2px solid var(--link);border-radius:calc(var(--k)*14px);padding:calc(var(--k)*12px);user-select:none}
+#ed figure.egykep .kr-tools{align-self:stretch}
+#ed figure.egykep .kr-ures{align-self:stretch}
+figure.egykep.dragover{background:var(--linkbg)}
+.kr-tools .seg{flex:none;display:inline-flex;border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);overflow:hidden;background:var(--card)}
+.kr-tools .seg button{width:auto;line-height:1;white-space:nowrap;height:calc(var(--k)*42px);min-width:calc(var(--k)*46px);padding:0 calc(var(--k)*10px);border:0;background:transparent;font-size:calc(var(--k)*16px);color:var(--text)}
+.kr-tools .seg button+button{border-left:1px solid var(--lineb)}
+.kr-tools .seg button.on{background:var(--link);color:#fff;font-weight:600}
+.kr-tools .seg button:disabled{opacity:.35}
+.kr-meret{position:absolute;right:calc(var(--k)*-7px);top:50%;width:calc(var(--k)*14px);height:calc(var(--k)*56px);margin-top:calc(var(--k)*-28px);border-radius:calc(var(--k)*7px);background:var(--link);border:2px solid #fff;cursor:ew-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+figure.egykep[data-hely=r] .kr-meret{right:auto;left:calc(var(--k)*-7px)}
+/* hasábok */
+.hasabok{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:calc(var(--k)*28px);margin:0 0 calc(var(--k)*22px);align-items:start}
+.hasab{min-width:0}
+.hasab>:first-child{margin-top:0}
+.hasab>:last-child{margin-bottom:0}
+#ed .hasabok{outline:1.5px dashed var(--lineb);outline-offset:calc(var(--k)*8px);border-radius:calc(var(--k)*4px);margin:calc(var(--k)*10px) 0 calc(var(--k)*30px)}
+#ed .hasab{outline:1px dashed color-mix(in srgb,var(--link) 45%,transparent);outline-offset:calc(var(--k)*3px);min-height:2.2em}
+#ed .hasab>p:only-child{position:relative}
+#ed .hasab>p:only-child:has(>br:only-child)::before{content:'Hasáb — írj ide, vagy szúrj be képet';color:#9A948A;position:absolute;pointer-events:none}
+/* oszlopszélesség húzása */
+.content table[data-w]{display:table;table-layout:fixed}
+.content table[data-w] th,.content table[data-w] td{min-width:0;overflow-wrap:anywhere}
+#rsz{position:fixed;z-index:40;width:14px;cursor:col-resize;display:none}
+#rsz::after{content:'';position:absolute;left:5px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--link);opacity:.55}
+#rsz:hover::after,body.rszing #rsz::after{opacity:1}
+body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important}
+body.imgsz,body.imgsz *{cursor:ew-resize!important;user-select:none!important}
+@media (max-width:700px){.hasabok{grid-template-columns:1fr!important}.content table[data-w]{display:block;table-layout:auto}}
 #ed .kep[draggable=true]{cursor:grab}
 #ed .kep.dropto{outline:3px solid var(--link);outline-offset:3px;border-radius:calc(var(--k)*10px)}
 .cpal{display:grid;grid-template-columns:repeat(8,1fr);gap:calc(var(--k)*6px);margin:calc(var(--k)*4px) 0 calc(var(--k)*8px)}
@@ -486,6 +523,7 @@ const IC = {
   gear: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   link: c => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>`,
   globe: c => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>`,
+  cols: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg>',
   grid: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>',
   table: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>',
   clip: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m20 11-8 8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/></svg>',
@@ -608,7 +646,7 @@ function buildIndex() {
     $$('figcaption', b).forEach(f => f.append(' '));
     $$('p,li,h2,h3,td,th,blockquote', b).forEach(el => el.append(' '));
     text.set(e.id, (b.textContent + ' ' + e.fields.map(f => f.v).join(' ')).replace(/\s+/g, ' ').trim());
-    const fi = $('figure.kepracs img', b); if (fi) first.set(e.id, fi.getAttribute('src'));
+    const fi = $('figure.kepracs img,figure.egykep img', b); if (fi) first.set(e.id, fi.getAttribute('src'));
     links.set(e.id, $$('a[data-entry],a[data-title]', b).map(a => ({ id: a.dataset.entry || '', title: a.dataset.title || a.textContent })));
   }
   IX = { byId, byTitle, text, links, first, heads };
@@ -679,11 +717,12 @@ function snippet(e, q, len = 170) {
 }
 
 /* ====================== tisztítás (sanitize) ====================== */
-const ALLOWED = { P: ['data-al'], BR: [], H2: ['data-al'], H3: ['data-al'], STRONG: [], B: [], EM: [], I: [], U: [], UL: ['class'], OL: [], LI: ['data-al'], BLOCKQUOTE: ['data-al'], HR: [], PRE: ['class'], SPAN: ['class', 'data-szin', 'data-nev'], A: ['href', 'data-entry', 'data-title', 'data-anchor', 'target', 'class'], TABLE: [], THEAD: [], TBODY: [], TR: [], TH: ['colspan', 'rowspan', 'data-al'], TD: ['colspan', 'rowspan', 'data-al'], FIGURE: ['class', 'data-cols', 'data-rows', 'data-captions', 'data-src', 'data-yt'], DIV: ['class', 'data-tipus'], IMG: ['src', 'alt'], FIGCAPTION: [] };
+const ALLOWED = { P: ['data-al'], BR: [], H2: ['data-al'], H3: ['data-al'], STRONG: [], B: [], EM: [], I: [], U: [], UL: ['class'], OL: [], LI: ['data-al'], BLOCKQUOTE: ['data-al'], HR: [], PRE: ['class'], SPAN: ['class', 'data-szin', 'data-nev'], A: ['href', 'data-entry', 'data-title', 'data-anchor', 'target', 'class'], TABLE: ['data-w'], THEAD: [], TBODY: [], TR: [], TH: ['colspan', 'rowspan', 'data-al'], TD: ['colspan', 'rowspan', 'data-al'], FIGURE: ['class', 'data-cols', 'data-rows', 'data-captions', 'data-src', 'data-yt', 'data-w', 'data-hely'], DIV: ['class', 'data-tipus', 'data-w'], IMG: ['src', 'alt'], FIGCAPTION: ['data-al'] };
 const SAN = { keepColor: true };
 function cssColor(v) { v = String(v || '').trim(); if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) return v; const m = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(v); if (m && (m[4] === undefined || +m[4] > 0)) return `rgb(${m[1]}, ${m[2]}, ${m[3]})`; return ''; }
-const DIVCLS = ['kep', 'doboz', 'lenyilo', 'lenyilo-cim', 'lenyilo-tart', 'fulek', 'ful', 'ful-cim', 'ful-tart'];
+const DIVCLS = ['hasabok', 'hasab', 'kep', 'doboz', 'lenyilo', 'lenyilo-cim', 'lenyilo-tart', 'fulek', 'ful', 'ful-cim', 'ful-tart'];
 const HEXRE = /^#[0-9a-f]{6}$/i;
+const WRE = /^\d{1,2}(\.\d)?(,\d{1,2}(\.\d)?){1,49}$/;
 const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'TITLE', 'HEAD', 'NOSCRIPT', 'SVG', 'MATH', 'TEMPLATE', 'INPUT', 'BUTTON', 'SELECT', 'TEXTAREA', 'FORM', 'VIDEO', 'AUDIO', 'CANVAS']);
 const RENAME = { H1: 'H2', H4: 'H3', H5: 'H3', H6: 'H3' };
 const BLOCKS = /^(P|DIV|UL|OL|TABLE|FIGURE|H[1-6]|BLOCKQUOTE|PRE|SECTION|ARTICLE)$/;
@@ -702,8 +741,9 @@ function cleanNode(root) {
       if ([...n.children].some(c => BLOCKS.test(c.tagName))) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
       const p = doc.createElement('p'); p.append(...n.childNodes); n.replaceWith(p); n = p; tag = 'P';
     }
-    if (tag === 'FIGURE' && !n.classList.contains('kepracs') && !n.classList.contains('video')) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
+    if (tag === 'FIGURE' && !n.classList.contains('kepracs') && !n.classList.contains('video') && !n.classList.contains('egykep')) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     if (divCls === 'kep' && !(n.parentNode && n.parentNode.tagName === 'FIGURE')) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
+    if (divCls === 'hasab' && !(n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('hasabok'))) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     if (tag === 'PRE') {
       const cls = n.classList.contains('htmlblokk') ? 'htmlblokk' : 'kod';
       $$('br', n).forEach(br => br.replaceWith('\n'));
@@ -738,8 +778,9 @@ function cleanNode(root) {
       else { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     }
     if ((tag === 'TD' || tag === 'TH') && n.hasAttribute('data-al') && !/^[cr]$/.test(n.getAttribute('data-al'))) n.removeAttribute('data-al');
-    if (/^(P|H2|H3|LI|BLOCKQUOTE)$/.test(tag) && n.hasAttribute('data-al') && !/^[crj]$/.test(n.getAttribute('data-al'))) n.removeAttribute('data-al');
+    if (/^(P|H2|H3|LI|BLOCKQUOTE|FIGCAPTION)$/.test(tag) && n.hasAttribute('data-al') && !/^[crj]$/.test(n.getAttribute('data-al'))) n.removeAttribute('data-al');
     if (tag === 'TD' || tag === 'TH') for (const at of ['colspan', 'rowspan']) if (n.hasAttribute(at)) { const v = clampInt(n.getAttribute(at), 1, 50, 1); if (v > 1) n.setAttribute(at, v); else n.removeAttribute(at); }
+    if (tag === 'TABLE' && n.hasAttribute('data-w') && !WRE.test(n.getAttribute('data-w'))) n.removeAttribute('data-w');
     if (tag === 'UL') { if (n.classList.contains('pipalista')) n.className = 'pipalista'; else n.removeAttribute('class'); }
     if (tag === 'A') { if (n.classList.contains('gomb')) n.className = 'gomb'; else n.removeAttribute('class'); if (n.hasAttribute('data-anchor') && !/^[a-z0-9-]{1,70}$/.test(n.getAttribute('data-anchor'))) n.removeAttribute('data-anchor'); }
     if (tag === 'FIGURE' && n.classList.contains('video')) {
@@ -748,14 +789,23 @@ function cleanNode(root) {
       for (const a of [...n.attributes]) n.removeAttribute(a.name);
       if (/^videok\/[^\/]+$/.test(src)) n.setAttribute('data-src', src); else if (/^[A-Za-z0-9_-]{11}$/.test(yt)) n.setAttribute('data-yt', yt); else { n.remove(); continue; }
       n.className = 'video'; n.textContent = '';
-      if (cap) { const c = doc.createElement('figcaption'); c.textContent = cap.textContent.trim(); if (c.textContent) n.append(c); }
+      if (cap) { const c = doc.createElement('figcaption'); c.textContent = cap.textContent.trim(); const al = cap.getAttribute('data-al'); if (al && /^[crj]$/.test(al)) c.setAttribute('data-al', al); if (c.textContent) n.append(c); }
       continue;
     }
+    if (tag === 'FIGURE' && n.classList.contains('egykep')) {
+      const w = clampInt(n.dataset.w, 10, 100, 100), h = n.getAttribute('data-hely'), cap = n.dataset.captions === '0' ? '0' : '1';
+      for (const a of [...n.attributes]) n.removeAttribute(a.name);
+      n.className = 'egykep'; if (w !== 100) n.dataset.w = w; if (h === 'l' || h === 'r') n.dataset.hely = h; n.dataset.captions = cap;
+      let seen = false; [...n.childNodes].forEach(c => { if (c.nodeType === 1 && c.classList.contains('kep') && !seen) seen = true; else c.remove(); });
+      cleanNode(n); if (!n.querySelector('img')) n.remove(); continue;
+    }
     if (tag === 'FIGURE') { n.className = 'kepracs'; n.dataset.cols = clampInt(n.dataset.cols, 1, 6, 3); n.dataset.rows = clampInt(n.dataset.rows, 1, 20, 1); n.dataset.captions = n.dataset.captions === '0' ? '0' : '1'; }
+    if (tag === 'DIV' && (divCls !== 'hasabok' || !WRE.test(n.getAttribute('data-w') || ''))) n.removeAttribute('data-w');
     if (tag === 'DIV') { n.className = divCls; if (divCls === 'doboz') { if (!BOX[n.getAttribute('data-tipus')]) n.setAttribute('data-tipus', 'info'); } else n.removeAttribute('data-tipus'); }
     cleanNode(n);
     if (tag === 'FIGURE' && !n.querySelector('img')) { n.remove(); continue; }
     if (divCls === 'kep' && !n.querySelector('img')) { n.remove(); continue; }
+    if (divCls === 'hasabok') { const k = n.querySelectorAll(':scope > div.hasab').length; if (!k) { n.replaceWith(...n.childNodes); continue; } if (n.hasAttribute('data-w') && n.getAttribute('data-w').split(',').length !== k) n.removeAttribute('data-w'); }
   }
 }
 
@@ -1058,6 +1108,13 @@ function renderContent(html, eid) {
     $$('figcaption', f).forEach(fc => { if (!fc.textContent.trim()) fc.remove(); });
     $$('img', f).forEach(i => i.loading = 'lazy');
   });
+  $$('figure.egykep', b).forEach(f => {
+    f.style.setProperty('--w', clampInt(f.dataset.w, 10, 100, 100));
+    $$('figcaption', f).forEach(fc => { if (f.dataset.captions === '0' || !fc.textContent.trim()) fc.remove(); });
+    $$('img', f).forEach(i => i.loading = 'lazy');
+  });
+  $$('div.hasabok', b).forEach(applyColW);
+  $$('table', b).forEach(applyTableW);
   const hs = headSlugs(b); hs.forEach(h => h.el.id = 'h-' + h.slug);
   $$('span.szin', b).forEach(sp => { const hx = (sp.dataset.szin || '').toUpperCase(); if (!HEXRE.test(hx)) return; sp.style.background = hx; const t = (sp.dataset.nev ? sp.dataset.nev + ' — ' : '') + hx + ' (RGB ' + hexRgb(hx).join(', ') + ')'; sp.title = t; sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', t); });
   $$('div.doboz', b).forEach(d => { const t = BOX[d.dataset.tipus] || BOX.info; const c = doc.createElement('div'); c.className = 'doboz-c'; c.innerHTML = t.ic + esc(t.label); d.prepend(c); });
@@ -1128,7 +1185,7 @@ function viewEntry(id, anchor) {
     const tb = ev.target.closest('.ful-gomb'); if (tb) { activateTab(tb.closest('.fulek'), +tb.dataset.i); return; }
     const cp = ev.target.closest('.masol'); if (cp) { copyText(cp.parentNode.querySelector('pre').textContent).then(() => { cp.textContent = 'Másolva ✓'; setTimeout(() => cp.textContent = 'Másolás', 1600); }); return; }
     const li = ev.target.closest('ul.pipalista > li'); if (li && !ev.target.closest('a')) { li.classList.toggle('kesz'); return; }
-    const img = ev.target.closest('figure.kepracs img');
+    const img = ev.target.closest('figure.kepracs img,figure.egykep img');
     if (img) lightbox(img.getAttribute('src'), img.closest('.kep')?.querySelector('figcaption')?.textContent || '');
   });
   document.title = e.title + ' — Tudástár';
@@ -1254,7 +1311,9 @@ async function viewEdit(id, newTitle, catId) {
           <span class="sep" aria-hidden="true"></span>
           <button data-cmd="elink" title="Hivatkozás egy bejegyzésre (vagy írd be: [[ )">${IC.link('currentColor')}Hivatkozás</button>
           <button data-cmd="url" title="Webcím (link)">${IC.globe('currentColor')}Webcím</button>
-          <button data-cmd="grid" title="Képrács beszúrása">${IC.grid}Képrács</button>
+          <button data-cmd="kep" title="Egy kép beszúrása, képaláírással">${IC.img}Kép</button>
+          <button data-cmd="grid" title="Több kép rácsban">${IC.grid}Képrács</button>
+          <button data-cmd="hasab" title="Hasábok: szöveg és kép egymás mellett">${IC.cols}Hasábok</button>
           <button data-cmd="table" title="Táblázat beszúrása">${IC.table}Táblázat</button>
           <button data-cmd="insert" title="Doboz, lenyíló, fülek, videó, gomb, színminta, kód…" style="background:var(--linkbg);color:var(--link);font-weight:600">${IC.plus('#1F5FBF')}Beszúrás</button>
         </div>
@@ -1315,7 +1374,7 @@ async function endEditSession() {
 function markDirty(typing) { S.dirty = true; snap(!typing); scheduleDraft(); }
 /* --- visszavonás / mégis --- */
 const H = { stack: [], i: -1, t: null };
-const DECO = '.kr-tools,.kr-ures,.kr-del,.kr-vid,.kr-mv';
+const DECO = '.kr-tools,.kr-ures,.kr-del,.kr-vid,.kr-mv,.kr-meret,.kr-cols';
 function histHTML() { const c = $('#ed').cloneNode(true); $$(DECO, c).forEach(x => x.remove()); $$('[contenteditable]', c).forEach(x => x.removeAttribute('contenteditable')); $$('.tsel,.lowlum', c).forEach(x => x.classList.remove('tsel', 'lowlum')); $$('[class=""]', c).forEach(x => x.removeAttribute('class')); return c.innerHTML; }
 function textNodes(root) { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest(DECO) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let n; while ((n = w.nextNode())) out.push(n); return out; }
 function caretOffset() {
@@ -1465,7 +1524,7 @@ function openColorPop(kind) {
 const SLASH = [
   ['h2', null, 'Címsor', 'nagy cim heading'], ['h3', null, 'Alcím', 'kis cim'], ['p', null, 'Normál szöveg', 'bekezdes'],
   ['ul', 'ul', 'Felsorolás', 'lista pontok'], ['ol', 'ol', 'Számozott lista', 'lista szamok'], ['check', 'checklist', 'Pipálós lista', 'ellenorzo checklist'],
-  ['grid', 'grid', 'Képrács', 'kep foto image'], ['table', 'table', 'Táblázat', 'tabla excel'], ['elink', null, 'Hivatkozás bejegyzésre', 'link'],
+  ['kep', 'img', 'Kép', 'kep foto image egy'], ['grid', 'grid', 'Képrács', 'kepek foto racs galeria'], ['hasab', 'cols', 'Hasábok', 'oszlop egymas mellett columns'], ['table', 'table', 'Táblázat', 'tabla excel'], ['elink', null, 'Hivatkozás bejegyzésre', 'link'],
   ['doboz', 'i_box', 'Figyelmeztető doboz', 'figyelem tipp tilos info'], ['lenyilo', 'i_fold', 'Lenyíló szakasz', 'reszletek'], ['fulek', 'i_tabs', 'Fülek', 'ful tabs'],
   ['video', 'i_video', 'Videó', 'youtube film'], ['gomb', 'i_btn', 'Letöltés gomb', 'gomb letoltes button'], ['szin', 'i_swatch', 'Színminta', 'szin color lezer'],
   ['kod', 'i_code', 'Kód', 'script szkript code'], ['html', 'i_html', 'HTML-blokk', 'html'], ['quote', 'i_quote', 'Kiemelt bekezdés', 'idezet'], ['hr', 'i_hr', 'Elválasztó vonal', 'vonal'],
@@ -1542,7 +1601,7 @@ function pasteTable(rows, node) {
   if (th.children.length) t.append(th); t.append(tb);
   insertBlock(t); toast(`Táblázat beillesztve (${rows.length} sor). Ha csak szövegként kellett: Ctrl+Z, majd Ctrl+Shift+V.`, 5000);
 }
-const ALBLK = 'p,h2,h3,li,blockquote';
+const ALBLK = 'p,h2,h3,li,blockquote,figcaption';
 function alignTargets() {
   const r = selRangeInEd(); if (!r) return [];
   const ed = $('#ed'), n = nodeOf(r);
@@ -1646,11 +1705,13 @@ function showBlockBar(blk, node, rect) {
   if (blk.classList.contains('doboz')) bb.innerHTML = Object.entries(BOX).map(([k, v]) => `<button type="button" data-b="t:${k}" class="${blk.dataset.tipus === k ? 'on' : ''}">${v.label}</button>`).join('') + '<button type="button" data-b="unwrap" class="d">Doboz megszüntetése</button>';
   else if (blk.classList.contains('lenyilo')) bb.innerHTML = '<span class="lab">Lenyíló szakasz</span><button type="button" data-b="unwrap" class="d">Megszüntetés</button>';
   else if (blk.classList.contains('fulek')) bb.innerHTML = '<span class="lab">Fülek</span><button type="button" data-b="tab+">+ Új fül</button><button type="button" data-b="tab-">Ez a fül törlése</button><button type="button" data-b="unwrap" class="d">Fülek megszüntetése</button>';
+  else if (blk.classList.contains('hasabok')) bb.innerHTML = `<span class="lab">Hasábok (${blk.querySelectorAll(':scope > .hasab').length})</span><button type="button" data-b="col+">+ Hasáb</button><button type="button" data-b="col-">− Ez a hasáb</button><button type="button" data-b="coleq">Egyenlő szélesség</button><button type="button" data-b="unwrap" class="d">Hasábok megszüntetése</button>`;
   else bb.innerHTML = `<span class="lab">${blk.classList.contains('htmlblokk') ? 'HTML-blokk' : 'Kód'}</span><button type="button" data-b="del" class="d">Törlés</button>`;
   $$('button', bb).forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => blockAct(b.dataset.b, blk, node); });
-  placeFloat(bb, rect, false);
+  placeFloat(bb, blk.classList.contains('hasabok') ? blk.getBoundingClientRect() : rect, false);
 }
 function blockAct(act, blk, node) {
+  if (blk.classList.contains('hasabok')) return hasabAct(act, blk, node);
   if (act.startsWith('t:')) blk.dataset.tipus = act.slice(2);
   else if (act === 'del') { const pp = mk('p'); pp.innerHTML = '<br>'; blk.replaceWith(pp); caretTo(pp, true); }
   else if (act === 'tab+') { const u = mk('div', 'ful'); u.innerHTML = '<div class="ful-cim">Új fül</div><div class="ful-tart"><p><br></p></div>'; blk.append(u); selectIn(u.firstChild); }
@@ -1693,7 +1754,7 @@ async function saveAsTemplate() {
     toast('Sablon mentve: ' + name);
   } catch (e) { alertModal('Nem sikerült', `<p>${esc(e.message)}</p>`); }
 }
-function firstEditorImg() { const i = $('#ed figure.kepracs img'); return i ? i.getAttribute('src') : ''; }
+function firstEditorImg() { const i = $('#ed figure.kepracs img,#ed figure.egykep img'); return i ? i.getAttribute('src') : ''; }
 function renderThumb() {
   const box = $('#thumbbox'); if (!box) return;
   if (S.ed.thumb) {
@@ -1768,15 +1829,164 @@ function decorateEditor() {
   const ed = $('#ed');
   $$('figure.kepracs', ed).forEach(decorateGrid);
   $$('figure.video', ed).forEach(decorateVideo);
+  $$('figure.egykep', ed).forEach(decorateSingle);
+  $$('div.hasabok', ed).forEach(applyColW);
+  $$('table', ed).forEach(applyTableW);
   $$('span.szin', ed).forEach(x => { x.contentEditable = 'false'; x.style.background = x.dataset.szin; x.title = (x.dataset.nev ? x.dataset.nev + ' — ' : '') + x.dataset.szin; });
   $$('pre', ed).forEach(x => x.spellcheck = false);
   markLowLum(ed);
   $$('a[data-entry],a[data-title]', ed).forEach(a => a.classList.toggle('hianyzo', !resolve({ id: a.dataset.entry, title: a.dataset.title })));
 }
 function newGrid(cols = 3, rows = 1) { const f = document.createElement('figure'); f.className = 'kepracs'; f.dataset.cols = cols; f.dataset.rows = rows; f.dataset.captions = '1'; return f; }
+/* --- egy kép --- */
+function newSingle() { const f = document.createElement('figure'); f.className = 'egykep'; f.dataset.captions = '1'; return f; }
+const decorateFig = f => f.classList.contains('egykep') ? decorateSingle(f) : decorateGrid(f);
+function decorateSingle(f) {
+  $$('.kr-tools,.kr-ures,.kr-del,.kr-mv,.kr-meret', f).forEach(x => x.remove());
+  const w = clampInt(f.dataset.w, 10, 100, 100), h = f.dataset.hely || 'c', capOn = f.dataset.captions !== '0', k = $('.kep', f);
+  if (w === 100) delete f.dataset.w; else f.dataset.w = w;
+  f.contentEditable = 'false'; f.style.setProperty('--w', w);
+  const seg = (act, opts, cur, dis) => `<span class="seg">${opts.map(([v, t, lab]) => `<button type="button" data-act="${act}" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}" ${dis ? 'disabled' : ''} title="${lab || t}">${t}</button>`).join('')}</span>`;
+  const t = document.createElement('div'); t.className = 'kr-tools';
+  t.innerHTML = `<span class="nm">Kép</span>
+    <span class="step">Méret ${seg('w', [[25, '25%'], [50, '50%'], [75, '75%'], [100, 'Teljes', 'Teljes szélesség']], w)}${[25, 50, 75, 100].includes(w) ? '' : `<span class="v">${w}%</span>`}</span>
+    <span class="step">Hely ${seg('hely', [['l', 'Bal', 'Balra'], ['c', 'Közép', 'Középre'], ['r', 'Jobb', 'Jobbra']], h, w === 100)}</span>
+    <label><input type="checkbox" data-act="cap" ${capOn ? 'checked' : ''}>Képaláírás</label>
+    <button type="button" class="add" data-act="add">${IC.img}${k ? 'Csere' : 'Kép kiválasztása'}</button>
+    <button type="button" class="ib sp" data-act="del" aria-label="Kép törlése" title="Kép törlése">${IC.trash}</button>`;
+  f.prepend(t);
+  if (k) {
+    const fc = $('figcaption', k) || k.appendChild(document.createElement('figcaption'));
+    fc.contentEditable = 'true';
+    const hd = mk('span', 'kr-meret'); hd.title = 'Húzd a kép átméretezéséhez'; hd.setAttribute('aria-hidden', 'true'); k.append(hd);
+  } else { const u = document.createElement('button'); u.type = 'button'; u.className = 'kr-ures'; u.dataset.act = 'add'; u.innerHTML = `${IC.plus('#5E5A53')}Kép kiválasztása<small>vagy húzd ide</small>`; f.append(u); }
+}
+function singleAct(btn, f) {
+  const act = btn.dataset.act;
+  if (act === 'w') f.dataset.w = btn.dataset.v;
+  else if (act === 'hely') { if (btn.dataset.v === 'c') delete f.dataset.hely; else f.dataset.hely = btn.dataset.v; }
+  else if (act === 'cap') { f.dataset.captions = btn.checked ? '1' : '0'; markDirty(); return; }
+  else if (act === 'add') { S.pendingGrid = f; $('#imgpick').click(); return; }
+  else if (act === 'del') { confirmModal('Törlöd a képet?', '<p>A kép kikerül ebből a bejegyzésből (a NAS-on megmarad).</p>', 'Törlés', true).then(y => { if (y) { f.remove(); markDirty(); } }); return; }
+  else return;
+  decorateSingle(f); markDirty();
+}
+function imgResizeStart(ev, hd) {
+  ev.preventDefault(); ev.stopPropagation();
+  const f = hd.closest('figure.egykep'), k = hd.closest('.kep'), cs = getComputedStyle(f);
+  const fw = f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), r = k.getBoundingClientRect(), h = f.dataset.hely || 'c';
+  document.body.classList.add('imgsz');
+  const move = e => {
+    let px = h === 'l' ? e.clientX - r.left : h === 'r' ? r.right - e.clientX : 2 * (e.clientX - (r.left + r.width / 2));
+    const w = Math.max(15, Math.min(100, Math.round(px / fw * 100)));
+    f.dataset.w = w; f.style.setProperty('--w', w);
+    const v = $('.kr-tools .step .v', f) || null; if (v) v.textContent = w + '%';
+  };
+  const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); document.body.classList.remove('imgsz'); decorateSingle(f); markDirty(); };
+  document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+}
+
+/* --- hasábok és oszlopszélességek --- */
+function parseW(str, n) { if (!str || !WRE.test(str)) return null; const a = str.split(',').map(Number); return a.length === n && a.every(x => x >= 2 && x <= 98) ? a : null; }
+function applyColW(box) {
+  const n = box.querySelectorAll(':scope > .hasab').length; box.style.setProperty('--n', n);
+  const w = parseW(box.dataset.w, n);
+  if (!w && box.dataset.w && box.closest('#ed')) delete box.dataset.w;
+  box.style.gridTemplateColumns = w ? w.map(x => `minmax(0,${x}fr)`).join(' ') : '';
+}
+function applyTableW(t) {
+  $$(':scope > colgroup.kr-cols', t).forEach(x => x.remove());
+  if (!t.dataset.w) return;
+  const m = tmap(t), w = parseW(t.dataset.w, m.W);
+  if (!w) { if (t.closest('#ed')) delete t.dataset.w; return; }
+  const cg = t.ownerDocument.createElement('colgroup'); cg.className = 'kr-cols';
+  w.forEach(x => { const c = t.ownerDocument.createElement('col'); c.style.width = x + '%'; cg.append(c); });
+  t.prepend(cg);
+}
+function colBounds(box) {
+  if (box.tagName === 'TABLE') {
+    const m = tmap(box); if (m.W < 2) return null;
+    const xs = new Array(m.W + 1).fill(null), seen = new Set();
+    for (let r = 0; r < m.H; r++) for (let c = 0; c < m.W; c++) {
+      const x = m.grid[r] && m.grid[r][c]; if (!x || seen.has(x)) continue; seen.add(x);
+      const rc = x.getBoundingClientRect(), cs = x.colSpan || 1;
+      if (xs[c] == null) xs[c] = rc.left; if (xs[c + cs] == null) xs[c + cs] = rc.right;
+    }
+    const tr = box.getBoundingClientRect(); if (xs[0] == null) xs[0] = tr.left; if (xs[m.W] == null) xs[m.W] = tr.right;
+    for (let i = 1; i < m.W; i++) if (xs[i] == null) { let j = i + 1; while (xs[j] == null) j++; xs[i] = xs[i - 1] + (xs[j] - xs[i - 1]) / (j - i + 1); }
+    return { bx: xs.slice(1, -1), w: xs.slice(1).map((x, i) => x - xs[i]), top: tr.top, h: tr.height };
+  }
+  const cols = $$(':scope > .hasab', box); if (cols.length < 2) return null;
+  const rs = cols.map(c => c.getBoundingClientRect()), br = box.getBoundingClientRect();
+  return { bx: rs.slice(0, -1).map((r, i) => (r.right + rs[i + 1].left) / 2), w: rs.map(r => r.width), top: br.top, h: br.height };
+}
+const RSZ = { el: null, cur: null, drag: null };
+function rszEl() {
+  if (RSZ.el && RSZ.el.isConnected) return RSZ.el;
+  const el = mk('div'); el.id = 'rsz'; el.title = 'Húzd a szélesség állításához — dupla kattintás: egyenlő szélességek'; document.body.append(el); RSZ.el = el;
+  el.addEventListener('mousedown', ev => {
+    if (!RSZ.cur) return; ev.preventDefault();
+    const { box, i } = RSZ.cur, b = colBounds(box); if (!b) return;
+    RSZ.drag = { box, i, x0: ev.clientX, w0: b.w, tot: b.w.reduce((a, x) => a + x, 0) };
+    document.body.classList.add('rszing');
+  });
+  el.addEventListener('dblclick', () => { if (!RSZ.cur) return; const { box } = RSZ.cur; delete box.dataset.w; box.tagName === 'TABLE' ? applyTableW(box) : applyColW(box); markDirty(); rszHide(); toast('Egyenlő szélességek visszaállítva'); });
+  el.addEventListener('mouseleave', () => { if (!RSZ.drag) rszHide(); });
+  return el;
+}
+function rszHide() { if (RSZ.el && !RSZ.drag) RSZ.el.style.display = 'none'; if (!RSZ.drag) RSZ.cur = null; }
+function rszShow(box, i, b) { const el = rszEl(); RSZ.cur = { box, i }; el.style.display = 'block'; el.style.left = (b.bx[i] - 7) + 'px'; el.style.top = b.top + 'px'; el.style.height = b.h + 'px'; }
+function rszHover(ev) {
+  if (RSZ.drag) return;
+  const ed = $('#ed'); const box = ev.target.closest && ev.target.closest('table,.hasabok');
+  if (!box || !ed || !ed.contains(box) || (box.classList.contains('hasabok') && innerWidth <= 700)) return rszHide();
+  const b = colBounds(box); if (!b) return rszHide();
+  let best = -1, bd = 8; b.bx.forEach((x, i) => { const d = Math.abs(ev.clientX - x); if (d < bd) { bd = d; best = i; } });
+  if (best < 0) return rszHide();
+  rszShow(box, best, b);
+}
+document.addEventListener('mousemove', ev => {
+  const d = RSZ.drag; if (!d) return;
+  if (!(ev.buttons & 1)) { rszEnd(); return; }
+  const min = Math.max(36, d.tot * 0.05), w = d.w0.slice(); let a = d.w0[d.i] + ev.clientX - d.x0, c = d.w0[d.i + 1] - (ev.clientX - d.x0);
+  if (a < min) { c -= min - a; a = min; } if (c < min) { a -= min - c; c = min; }
+  w[d.i] = a; w[d.i + 1] = c;
+  d.box.dataset.w = w.map(x => Math.round(x / d.tot * 1000) / 10).join(',');
+  d.box.tagName === 'TABLE' ? applyTableW(d.box) : applyColW(d.box);
+  const b = colBounds(d.box); if (b) rszShow(d.box, d.i, b);
+});
+function rszEnd() { if (!RSZ.drag) return; RSZ.drag = null; document.body.classList.remove('rszing'); markDirty(); rszHide(); }
+document.addEventListener('mouseup', rszEnd);
+function hasabAct(act, box, node) {
+  const cols = $$(':scope > .hasab', box), cur = node.closest('.hasab');
+  if (act === 'col+') { if (cols.length >= 4) { toast('Legfeljebb 4 hasáb lehet.'); return; } const h = mk('div', 'hasab'); h.innerHTML = '<p><br></p>'; (cur || cols[cols.length - 1]).after(h); delete box.dataset.w; applyColW(box); caretTo(h.firstChild, true); }
+  else if (act === 'col-') {
+    if (cols.length <= 2) { toast('Legalább 2 hasáb kell. Ha egy sem kell, használd a „Hasábok megszüntetése” gombot.', 4500); return; }
+    const h = cur || cols[cols.length - 1], nb = h.previousElementSibling || h.nextElementSibling;
+    const keep = [...h.childNodes].filter(x => x.textContent.trim() || (x.nodeType === 1 && x.querySelector && (x.matches('figure,table,hr,pre') || x.querySelector('img,.szin'))));
+    if (keep.length) { if (h.previousElementSibling) nb.append(...keep); else nb.prepend(...keep); }
+    h.remove(); delete box.dataset.w; applyColW(box); caretTo(nb.lastElementChild || nb, false);
+  } else if (act === 'coleq') { delete box.dataset.w; applyColW(box); }
+  else if (act === 'unwrap') {
+    const out = []; cols.forEach(h => out.push(...h.childNodes));
+    if (!out.length) { const pp = mk('p'); pp.innerHTML = '<br>'; out.push(pp); }
+    const first = out.find(x => x.nodeType === 1); box.replaceWith(...out); if (first) caretTo(first, true);
+  }
+  markDirty(); setTimeout(updateFloats, 0);
+}
 async function addImages(f, files) {
   files = [...files].filter(x => /^image\//.test(x.type));
   if (!files.length) return;
+  if (f.classList.contains('egykep')) {
+    toast('Kép másolása a NAS-ra…', 60000);
+    try {
+      const name = await saveUpload('kepek', files[0]);
+      let k = $('.kep', f); if (!k) { k = mk('div', 'kep'); k.append(mk('img'), mk('figcaption')); f.append(k); }
+      const img = $('img', k); img.src = 'kepek/' + name; img.alt = '';
+      decorateSingle(f); markDirty(); if (!S.ed.thumb) renderThumb(); toast(files.length > 1 ? 'Csak az első kép került be — több képhez használd a Képrácsot.' : 'Kép hozzáadva', files.length > 1 ? 5000 : 2500);
+    } catch (e) { toast('Hiba a kép mentésénél: ' + e.message, 6000); }
+    return;
+  }
   toast('Képek másolása a NAS-ra…', 60000);
   try {
     for (const file of files) {
@@ -1795,8 +2005,8 @@ function insertBlock(node) {
   if (sel.rangeCount) {
     const r = sel.getRangeAt(0);
     if (ed.contains(r.startContainer)) {
-      const cont = nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart');
-      if (cont && ed.contains(cont) && !node.matches('.fulek,.lenyilo')) base = cont;
+      const cont = nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart,.hasab');
+      if (cont && ed.contains(cont) && !node.matches('.fulek,.lenyilo,.hasabok')) base = cont;
       if (r.startContainer === base) ref = base.childNodes[Math.max(0, r.startOffset - 1)] || null;
       else { let n = r.startContainer; while (n && n.parentNode !== base) n = n.parentNode; ref = n; }
     }
@@ -1912,6 +2122,7 @@ function tableAct(act, cell) {
   if (act === 'clear') rectCells(m, r1, c1, r2, c2).forEach(x => x.innerHTML = '<br>');
   if (act === 'del') { const pp = document.createElement('p'); pp.innerHTML = '<br>'; table.replaceWith(pp); caretTo(pp, true); }
   if (act !== 'merge') { S.tsel = null; drawTsel(); }
+  if (table.isConnected) applyTableW(table);
   markDirty(); updateFloats();
 }
 
@@ -1939,7 +2150,8 @@ function updateFloats() {
   const old = ['selbar', 'tblbar', 'blkbar', 'movebar', 'linkbar'].map(i => document.getElementById(i)); old.forEach(x => x && x.remove());
   if (!r) return;
   const node = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode;
-  if (node.closest('figure.kepracs,figure.video')) return;
+  const fig = node.closest('figure.kepracs,figure.video,figure.egykep');
+  if (fig && (r.collapsed || !node.closest('figcaption') || fig.matches('.video'))) return;
   const mb = blockOf(node); if (mb) showMoveBar(mb);
   const lk = r.collapsed && node.closest('a');
   if (lk && $('#ed').contains(lk)) { showLinkBar(lk); return; }
@@ -1962,7 +2174,7 @@ function updateFloats() {
     placeFloat(tb, cell.closest('table').getBoundingClientRect(), false);
     return;
   }
-  if (r.collapsed) { const blk = node.closest('.doboz,.lenyilo,.fulek,pre'); if (blk && $('#ed').contains(blk)) showBlockBar(blk, node, caretRect(r)); return; }
+  if (r.collapsed) { const blk = node.closest('.doboz,.lenyilo,.fulek,pre,.hasabok'); if (blk && $('#ed').contains(blk)) showBlockBar(blk, node, caretRect(r)); return; }
   const inLink = node.closest('a') || (r.cloneContents().querySelector && r.cloneContents().querySelector('a'));
   const sb = document.createElement('div'); sb.id = 'selbar'; sb.className = 'float'; sb.setAttribute('role', 'toolbar'); sb.setAttribute('aria-label', 'Kijelölés');
   sb.innerHTML = `<button data-s="bold" aria-label="Félkövér" style="font-size:calc(var(--k)*19px)">B</button><button data-s="italic" aria-label="Dőlt" style="font-style:italic;font-family:Georgia,serif;font-size:calc(var(--k)*19px)">I</button><button data-s="underline" aria-label="Aláhúzott" style="text-decoration:underline;font-size:calc(var(--k)*19px)">U</button><button data-s="fg" aria-label="Szövegszín" title="Szövegszín" style="font-size:calc(var(--k)*19px);text-decoration:underline;text-decoration-color:#E5484D;text-decoration-thickness:3px">A</button><button data-s="bg" aria-label="Kiemelés" title="Kiemelő" style="font-size:calc(var(--k)*17px)"><span style="background:#FFE066;color:#1D1C1A;padding:0 calc(var(--k)*4px);border-radius:3px">ab</span></button><span class="sep"></span>
@@ -2106,6 +2318,8 @@ function toolbarCmd(cmd) {
     case 'elink': { const r = selRangeInEd(); openLinkPop('entry', r && !r.collapsed ? r.toString().trim() : ''); break; }
     case 'url': openLinkPop('url'); break;
     case 'unlink': unlinkSel(); break;
+    case 'kep': { const f = newSingle(); insertBlock(f); decorateSingle(f); S.pendingGrid = f; $('#imgpick').click(); break; }
+    case 'hasab': { const d = mk('div', 'hasabok'); d.innerHTML = '<div class="hasab"><p><br></p></div><div class="hasab"><p><br></p></div>'; insertBlock(d); applyColW(d); caretTo(d.firstChild.firstChild, true); break; }
     case 'grid': { const f = newGrid(3, 1); insertBlock(f); decorateGrid(f); S.pendingGrid = f; $('#imgpick').click(); break; }
     case 'table': { const t = newTable(); insertBlock(t); caretTo($('th', t), false); break; }
     case 'underline': ex('underline'); break;
@@ -2128,6 +2342,7 @@ function toolbarCmd(cmd) {
 }
 function gridAct(btn) {
   if (btn.dataset.act === 'vdel') { btn.closest('figure').remove(); markDirty(); return; }
+  const one = btn.closest('figure.egykep'); if (one) return singleAct(btn, one);
   const f = btn.closest('figure.kepracs'); if (!f) return;
   const act = btn.dataset.act, cols = +f.dataset.cols, rows = +f.dataset.rows, n = $$('.kep', f).length;
   if (act === 'c+') f.dataset.cols = Math.min(6, cols + 1);
@@ -2156,7 +2371,10 @@ function wireEditor() {
       }
     }
   });
+  ed.addEventListener('mousemove', rszHover);
+  ed.addEventListener('mouseleave', ev => { if (ev.relatedTarget !== RSZ.el) rszHide(); });
   ed.addEventListener('mousedown', ev => {
+    const hd = ev.target.closest && ev.target.closest('.kr-meret'); if (hd) { imgResizeStart(ev, hd); return; }
     const cell = ev.target.closest && ev.target.closest('td,th');
     if (!cell || !ed.contains(cell)) { if (S.tsel) { S.tsel = null; drawTsel(); } return; }
     const t = cell.closest('table'), pos = cellPos(cell);
@@ -2193,6 +2411,8 @@ function wireEditor() {
         if (n.nodeType === 3) { if (back && o === 0) sib = n.previousSibling; else if (!back && o === n.data.length) sib = n.nextSibling; if (sib && sib.nodeType === 3 && !sib.data.length) sib = back ? sib.previousSibling : sib.nextSibling; }
         else sib = back ? n.childNodes[o - 1] : n.childNodes[o];
         if (sib && sib.nodeType === 1 && sib.classList.contains('szin')) { ev.preventDefault(); sib.remove(); markDirty(); return; }
+        const hs = nodeOf(r).closest('.hasab');
+        if (hs) { const g = document.createRange(); if (back) { g.setStart(hs, 0); g.setEnd(r.startContainer, r.startOffset); } else { g.setStart(r.startContainer, r.startOffset); g.setEnd(hs, hs.childNodes.length); } const fr = g.cloneContents(); if (!fr.textContent.length && !fr.querySelector('img,figure,table,hr,.szin,pre')) { ev.preventDefault(); return; } }
       }
       if (r && tselMulti() && S.tsel.table.contains(r.startContainer)) {
         ev.preventDefault(); cellsIn(S.tsel.table, S.tsel.a.r, S.tsel.a.c, S.tsel.b.r, S.tsel.b.c).forEach(c => c.innerHTML = '<br>'); markDirty(); return;
@@ -2221,7 +2441,7 @@ function wireEditor() {
     const tbl = clipTable(cd);
     if (tbl) { ev.preventDefault(); pasteTable(tbl, node); return; }
     const imgs = [...cd.files].filter(f => /^image\//.test(f.type));
-    if (imgs.length) { ev.preventDefault(); if (node.closest && node.closest('figcaption')) return; const f = newGrid(imgs.length === 1 ? 1 : Math.min(3, imgs.length), 1); insertBlock(f); decorateGrid(f); addImages(f, imgs); return; }
+    if (imgs.length) { ev.preventDefault(); if (node.closest && node.closest('figcaption')) return; const f = imgs.length === 1 ? newSingle() : newGrid(Math.min(3, imgs.length), 1); insertBlock(f); decorateFig(f); addImages(f, imgs); return; }
     ev.preventDefault();
     if (node.closest && node.closest('figcaption')) { document.execCommand('insertText', false, cd.getData('text/plain').replace(/\s+/g, ' ')); return; }
     const html = cd.getData('text/html');
@@ -2233,16 +2453,16 @@ function wireEditor() {
   ed.addEventListener('dragend', () => { S.dragKep = null; $$('#ed .dropto').forEach(x => x.classList.remove('dropto')); });
   ed.addEventListener('dragover', ev => { if (S.dragKep) { const t = ev.target.closest && ev.target.closest('.kep'); $$('#ed .dropto').forEach(x => x !== t && x.classList.remove('dropto')); if (t && t !== S.dragKep && t.parentNode === S.dragKep.parentNode) { ev.preventDefault(); t.classList.add('dropto'); } return; } });
   ed.addEventListener('drop', ev => { if (!S.dragKep) return; ev.preventDefault(); ev.stopImmediatePropagation(); const k = S.dragKep, t = ev.target.closest && ev.target.closest('.kep'); S.dragKep = null; $$('#ed .dropto').forEach(x => x.classList.remove('dropto')); if (!t || t === k || t.parentNode !== k.parentNode) return; const kids = [...k.parentNode.children]; if (kids.indexOf(k) < kids.indexOf(t)) t.after(k); else t.before(k); decorateGrid(k.parentNode); markDirty(); });
-  ed.addEventListener('dragover', ev => { if ([...ev.dataTransfer.types].includes('Files')) { ev.preventDefault(); const f = ev.target.closest && ev.target.closest('figure.kepracs'); $$('figure.dragover', ed).forEach(x => x !== f && x.classList.remove('dragover')); if (f) f.classList.add('dragover'); } });
-  ed.addEventListener('dragleave', ev => { const f = ev.target.closest && ev.target.closest('figure.kepracs'); if (f && !f.contains(ev.relatedTarget)) f.classList.remove('dragover'); });
+  ed.addEventListener('dragover', ev => { if ([...ev.dataTransfer.types].includes('Files')) { ev.preventDefault(); const f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep'); $$('figure.dragover', ed).forEach(x => x !== f && x.classList.remove('dragover')); if (f) f.classList.add('dragover'); } });
+  ed.addEventListener('dragleave', ev => { const f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep'); if (f && !f.contains(ev.relatedTarget)) f.classList.remove('dragover'); });
   ed.addEventListener('drop', ev => {
     const files = [...(ev.dataTransfer.files || [])]; if (!files.length) return;
     ev.preventDefault();
     $$('figure.dragover', ed).forEach(x => x.classList.remove('dragover'));
     const imgs = files.filter(f => /^image\//.test(f.type)), other = files.filter(f => !/^image\//.test(f.type));
-    let f = ev.target.closest && ev.target.closest('figure.kepracs');
+    let f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep');
     if (imgs.length) {
-      if (!f) { const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(ev.clientX, ev.clientY) : null; if (r && ed.contains(r.startContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } f = newGrid(imgs.length === 1 ? 1 : Math.min(3, imgs.length), 1); insertBlock(f); decorateGrid(f); }
+      if (!f) { const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(ev.clientX, ev.clientY) : null; if (r && ed.contains(r.startContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } f = imgs.length === 1 ? newSingle() : newGrid(Math.min(3, imgs.length), 1); insertBlock(f); decorateFig(f); }
       addImages(f, imgs);
     }
     if (other.length) addAttachments(other);
@@ -2279,12 +2499,13 @@ function wireEditor() {
 }
 document.addEventListener('mouseup', () => { if (S.tdrag) { S.tdrag = false; if (tselMulti()) { const { table, b } = S.tsel; const c = cellsIn(table, b.r, b.c, b.r, b.c)[0]; if (c) caretTo(c, false); } setTimeout(updateFloats, 0); } });
 document.addEventListener('selectionchange', () => { if (S.ed) { clearTimeout(S.selT); S.selT = setTimeout(updateFloats, 120); } });
-window.addEventListener('scroll', () => { if (S.ed && !$('#linkpop')) hideFloats(); }, { passive: true });
+window.addEventListener('scroll', () => { if (S.ed && !$('#linkpop')) hideFloats(); if (!RSZ.drag) rszHide(); }, { passive: true });
 document.addEventListener('keydown', e => { if (S.ed && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveEntry(); } });
 
 function editorHTML() {
   const c = $('#ed').cloneNode(true);
-  $$('.kr-tools,.kr-ures,.kr-del,.kr-mv,.kr-vid', c).forEach(x => x.remove());
+  $$(DECO, c).forEach(x => x.remove());
+  $$('.hasab', c).forEach(h => { let l; while ((l = h.lastElementChild) && l !== h.firstElementChild && l.tagName === 'P' && !l.textContent.trim() && !l.querySelector('img,.szin')) l.remove(); });
   $$('[contenteditable]', c).forEach(x => x.removeAttribute('contenteditable'));
   let html = sanitizeHTML(c.innerHTML);
   html = html.replace(/(<p>(\s|&nbsp;|<br>)*<\/p>\s*)+$/i, '').trim();
@@ -2517,7 +2738,7 @@ function blocksOf(html) {
   const SEL = 'h2,h3,p,li,th,td,pre,figcaption,blockquote,.lenyilo-cim,.ful-cim';
   const walk = el => {
     for (const c of el.children) {
-      if (c.matches('figure.kepracs')) { $$('img', c).forEach(i => out.push('[kép: ' + (i.getAttribute('src') || '').replace(/^kepek\/[a-z0-9]+-/, '') + ']')); $$('figcaption', c).forEach(f => f.textContent.trim() && out.push('  ' + f.textContent.trim())); continue; }
+      if (c.matches('figure.kepracs,figure.egykep')) { $$('img', c).forEach(i => out.push('[kép: ' + (i.getAttribute('src') || '').replace(/^kepek\/[a-z0-9]+-/, '') + ']')); $$('figcaption', c).forEach(f => f.textContent.trim() && out.push('  ' + f.textContent.trim())); continue; }
       if (c.matches('figure.video')) { out.push('[videó: ' + (c.dataset.src || 'YouTube ' + c.dataset.yt) + ']'); continue; }
       if (c.matches('hr')) { out.push('———'); continue; }
       if (c.matches('tr')) { const cells = [...c.children].map(x => x.textContent.replace(/\s+/g, ' ').trim()); if (cells.some(Boolean)) out.push('│ ' + cells.join(' │ ') + ' │'); continue; }
@@ -2573,6 +2794,9 @@ function viewHelp() {
     ${H('Belépés', '<p>Az oldal alján: <b>Szerkesztői belépés</b> (tartalom szerkesztése) vagy <b>Admin belépés</b> (külön jelszó). Első alkalommal válaszd ki a NAS-on a <b>Tudastar</b> mappát, és engedélyezd a módosításokat. Mentés: gomb vagy <b>Ctrl+S</b>. Kilépés: jobb fent a neved melletti menüben.</p>')}
     ${H('Admin panel', '<p>Csak adminnak: szerkesztői és admin jelszó, megjelenés (betűtípusok, betűméret, színek), kategóriák, mentett színek és sablonok. Ezek mindenkire vonatkoznak. A szerkesztők csak tartalmat szerkesztenek.</p>')}
     ${H('Hivatkozás', '<p>Jelöld ki a szöveget → <b>Bejegyzésre hivatkozás</b>. Ha a bejegyzésnek vannak címsorai, választhatsz egy <b>szakaszt</b> is, és a link pont oda ugrik. Gyorsan: írd be, hogy <b>[[</b>.</p>')}
+    ${H('Egy kép', '<p>A <b>Kép</b> gombbal egyetlen képet szúrhatsz be. Méret: 25/50/75% vagy teljes szélesség — vagy húzd a kép szélén lévő kék fogantyút. A <b>Hely</b> gombokkal balra, középre vagy jobbra teheted. A képaláírás a szokásos igazítás-gombokkal (balra, középre, jobbra) igazítható, kijelölve félkövér/dőlt is lehet.</p>')}
+    ${H('Hasábok', '<p>A <b>Hasábok</b> gomb láthatatlan oszlopokat hoz létre (2–4), így pl. egy kép és a hozzá tartozó szöveg egymás mellé kerülhet. A szerkesztőben szaggatott vonal jelzi őket, olvasáskor nem látszanak. Ha a kurzor egy hasábban van, felül megjelenik a hasábsáv: új hasáb, hasáb törlése, egyenlő szélesség, megszüntetés. Telefonon a hasábok egymás alá kerülnek.</p>')}
+    ${H('Szélességek húzása', '<p>Hasáboknál és táblázatoknál vidd az egeret két oszlop határára: megjelenik egy kék csík. Húzd el a szélesség állításához. <b>Dupla kattintás</b> a csíkon: egyenlő szélességek.</p>')}
     ${H('Képek és borítókép', '<p><b>Képrács</b>: oszlopok, sorok, képaláírások; képet húzhatsz rá vagy bemásolhatsz. A <b>Borítókép</b> a listákban látszik; ha nem választasz, az első kép lesz az.</p>')}
     ${H('Beszúrás menü', '<p><b>Figyelmeztető doboz</b> (Figyelem, Tipp, Tilos, Infó) · <b>Lenyíló szakasz</b> · <b>Fülek</b> · <b>Videó</b> · <b>Letöltés gomb</b> · <b>Színminta</b> · <b>Kód</b> · <b>HTML-blokk</b> · <b>Kiemelt bekezdés</b> · <b>Elválasztó vonal</b>. Ha a kurzor egy dobozban, lenyílóban vagy fülön áll, felette megjelenik a hozzá tartozó kis sáv (típusváltás, új fül, megszüntetés).</p>')}
     ${H('Videók', '<p><b>Saját videófájl</b>: a NAS-ra kerül, és a bejegyzésben lejátszható, internet nélkül is. <b>YouTube</b>: a NAS-ról megnyitott oldalba a YouTube nem enged beágyazott lejátszást, ezért egy előnézeti kép jelenik meg, ami a YouTube-on nyitja meg a videót.</p>')}
