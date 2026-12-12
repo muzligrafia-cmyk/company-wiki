@@ -619,13 +619,17 @@ kbd{font:600 calc(var(--k)*13px) var(--sans);border:1px solid var(--lineb);borde
 /* komponens csempék */
 .ktiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*300px),1fr));gap:calc(var(--k)*14px);margin-bottom:calc(var(--k)*10px)}
 .ktile{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:calc(var(--k)*14px);background:var(--card);overflow:hidden;text-decoration:none;color:var(--text)}
-.ktile:hover{border-color:#8E5CD9}
+.ktile:hover{border-color:color-mix(in srgb,#8E5CD9 60%,var(--line))}
 .ktile .kt-h{display:flex;align-items:baseline;gap:calc(var(--k)*8px);padding:calc(var(--k)*10px) calc(var(--k)*14px);border-bottom:1px solid var(--line2)}
 .ktile .kt-h b{font-size:calc(var(--k)*17px);flex:1}
 .ktile .kt-h small{color:var(--muted);font-size:calc(var(--k)*13px);white-space:nowrap}
-.kprev{position:relative;height:calc(var(--k)*150px);overflow:hidden;background:var(--bg)}
-.kprev>.content{transform:scale(.72);transform-origin:top left;width:138.9%;padding:calc(var(--k)*14px) calc(var(--k)*20px);pointer-events:none}
-.kprev::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--k)*40px);background:linear-gradient(transparent,var(--bg))}
+.ktile .kt-h{color:var(--text);text-decoration:none}
+.ktile .kt-h:hover b{color:var(--link)}
+.kt-u{padding:calc(var(--k)*10px) calc(var(--k)*14px) calc(var(--k)*12px);font-size:calc(var(--k)*15px);line-height:1.5}
+.kt-more{border:1.5px solid var(--lineb);background:var(--card);border-radius:999px;min-width:calc(var(--k)*34px);height:calc(var(--k)*26px);font-weight:700;color:var(--text);cursor:pointer;line-height:1;vertical-align:middle}
+.kt-more:hover{border-color:#8E5CD9}
+#kmpop{position:fixed;z-index:50;background:var(--card);border:1px solid var(--lineb);border-radius:calc(var(--k)*14px);box-shadow:0 calc(var(--k)*12px) calc(var(--k)*30px) rgba(0,0,0,.18);font-size:calc(var(--k)*16px)}
+#kmpop a:hover{background:var(--linkbg)}
 /* kit kérdezz blokk */
 .kerdezz{border:1px solid var(--lineb);border-radius:calc(var(--k)*14px);padding:calc(var(--k)*12px) calc(var(--k)*18px);margin:0 0 calc(var(--k)*20px);background:var(--card)}
 .kerdezz::before{content:'Kit kérdezz?';display:block;font:700 calc(var(--k)*15px) var(--sans);color:var(--link);margin-bottom:calc(var(--k)*4px)}
@@ -1440,7 +1444,7 @@ function sidebar(activeCat) {
     </div>
     ${S.editor ? `<div class="sedit"><div class="lbl">Szerkesztőknek</div>
       ${a('#/komponensek', '◇', 'Komponensek', komps().length, 'komp')}
-      ${a('#/felulvizsgalat', '✓', 'Felülvizsgálandó', 0, 'check', st || '')}
+      ${a('#/felulvizsgalat', '✓', 'Felülvizsgálandó', '', 'check', st || '')}
     </div>` : ''}
     ${pl ? `<div><div class="lbl">Nálad</div>${a('#/nyomtatas', '⎙', 'Nyomtatási lista', pl, 'print')}</div>` : ''}
     ${pages().length ? `<div class="recent"><div class="lbl">Legutóbb szerkesztett</div>${recent(4).map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${esc(e.title)}</a>`).join('')}<a class="more" href="#/valtozasok">Összes változás →</a></div>` : ''}
@@ -3804,14 +3808,26 @@ function viewKomps() {
     all.filter(k => !nq || norm(k.title + ' ' + (k.group || '') + ' ' + (IX.text.get(k.id) || '')).includes(nq)).forEach(k => { const key = k.group || ''; if (!g.has(key)) g.set(key, []); g.get(key).push(k); });
     const keys = [...g.keys()].sort((a, b) => !a ? 1 : !b ? -1 : collator.compare(a, b));
     const box = $('#kgroups'); if (!box) return;
-    box.innerHTML = keys.map(key => `<h2 class="h2" style="margin:calc(var(--k)*22px) 0 calc(var(--k)*12px)">${esc(key || 'Csoport nélkül')}</h2><div class="ktiles">${g.get(key).map(k => { const n = kompUses(k.id).length; return `<a class="ktile" href="#/b/${encodeURIComponent(k.id)}"><div class="kt-h"><b>◇ ${esc(k.title)}</b><small>${n ? n + ' helyen' : 'nincs beszúrva'}</small></div><div class="kprev"><div class="content">${renderContent(k.html) || '<p class="muted">Üres</p>'}</div></div></a>`; }).join('')}</div>`).join('') || '<p class="muted">Nincs találat.</p>';
+    box.innerHTML = keys.map(key => `<h2 class="h2" style="margin:calc(var(--k)*22px) 0 calc(var(--k)*12px)">${esc(key || 'Csoport nélkül')}</h2><div class="ktiles">${g.get(key).map(k => { const n = kompUses(k.id).length; const us = kompUses(k.id); return `<div class="ktile"><a class="kt-h" href="#/b/${encodeURIComponent(k.id)}"><b>◇ ${esc(k.title)}</b><small>${n ? n + ' helyen' : 'nincs beszúrva'}</small></a><div class="kt-u">${us.length ? `<span class="muted">Az alábbi cikkekben:</span> ${us.slice(0, 2).map(o => `<a href="#/b/${encodeURIComponent(o.id)}">${esc(o.title)}</a>`).join(', ')}${us.length > 2 ? ` <button type="button" class="kt-more" data-km="${esc(k.id)}" aria-label="Mind a ${us.length} hely mutatása" title="Mind a ${us.length} hely">…</button>` : ''}` : '<span class="muted">Még egy cikkben sincs beszúrva.</span>'}</div></div>`; }).join('')}</div>`).join('') || '<p class="muted">Nincs találat.</p>';
   };
-  draw(); const q = $('#kq2'); if (q) q.oninput = draw;
+  draw(); const q = $('#kq2'); if (q) q.oninput = () => { draw(); kmClose(); };
   const nb = $('#newKomp'); if (nb) nb.onclick = async () => {
     const r = await askKompName(); if (!r) return;
     const id = await createKomp(r.name, '', r.group); if (id) location.hash = '#/szerk/' + encodeURIComponent(id);
   };
   document.title = 'Komponensek — Tudástár';
+}
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('.kt-more'); if (!b) return; ev.preventDefault(); kmOpen(b); });
+function kmClose() { const p = $('#kmpop'); if (p) p.remove(); document.removeEventListener('mousedown', kmOut, true); }
+function kmOut(ev) { if (!ev.target.closest('#kmpop,.kt-more')) kmClose(); }
+function kmOpen(btn) {
+  const was = $('#kmpop'); kmClose(); if (was && was.dataset.k === btn.dataset.km) return;
+  const k = IX.byId.get(btn.dataset.km), us = kompUses(k.id), p = mk('div', 'float'); p.id = 'kmpop'; p.dataset.k = k.id; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Hol szerepel?');
+  p.innerHTML = `<div style="font-weight:600;margin-bottom:calc(var(--k)*6px)">◇ ${esc(k.title)} — ${us.length} helyen</div><div style="display:flex;flex-direction:column;gap:calc(var(--k)*2px);max-height:calc(var(--k)*320px);overflow:auto">${us.map(o => `<a href="#/b/${encodeURIComponent(o.id)}" style="padding:calc(var(--k)*6px) calc(var(--k)*8px);border-radius:calc(var(--k)*8px)">${esc(o.title)}</a>`).join('')}</div>`;
+  p.style.cssText += ';position:fixed;max-width:calc(var(--k)*360px);padding:calc(var(--k)*12px) calc(var(--k)*14px)';
+  placeFloat(p, btn.getBoundingClientRect(), true);
+  p.addEventListener('click', ev => { if (ev.target.closest('a')) kmClose(); });
+  setTimeout(() => document.addEventListener('mousedown', kmOut, true), 0);
 }
 function askKompName(def = '') {
   const gs = [...new Set(komps().map(k => k.group).filter(Boolean))].sort(collator.compare);
@@ -4182,11 +4198,14 @@ function diffHTML(oldE, newE) {
 
 /* ====================== súgó ====================== */
 function viewHelp() {
-  const H = (t, b) => `<section class="card"><h2>${t}</h2>${b}</section>`;
-  app().innerHTML = layout(`<div class="card" style="padding:calc(var(--k)*30px) calc(var(--k)*36px)"><h1 style="margin:0 0 calc(var(--k)*6px);font-size:calc(var(--k)*42px)">Súgó</h1><p class="sub" style="margin:0">Minden, amit a Tudástár tud. Olvasni bárki tud bármelyik böngészőben; szerkeszteni Chrome-ban vagy Edge-ben, jelszóval.</p></div>
-  <div class="helpgrid">
+  const HG = { o: ["Keresés és böngészés", "Belépés", "Gyors ugrás és kiemelt bejegyzések", "Fogalomtár", "Kapcsolatok és „Kit kérdezz?”", "Onboarding és nyomtatási lista", "Sötét mód", "Rendezés", "Tartalomjegyzék és lapozás", "Pipálós lista", "Nyomtatás, PDF", "Változások és összehasonlítás"], a: ["Admin panel", "Sablonok", "Kiemelés, Onboarding, felülvizsgálat", "Mintaadatok"] };
+  const B = { o: [], sz: [], a: [] };
+  const H = (t, b) => { const g = HG.o.includes(t) ? 'o' : HG.a.includes(t) ? 'a' : 'sz'; B[g].push(`<section class="card" data-ht="${esc(norm(t))}"><h2>${t}</h2>${b}</section>`); return ''; };
+  `
     ${H('Keresés és böngészés', '<p>Fent a keresőbe írj bármit — az ékezetek nem számítanak. Bal oldalt a kategóriák. A <b>kék</b> link létező, a <b>piros</b> még meg nem írt bejegyzésre mutat. Ha valaki közben szerkesztett, nyomj F5-öt.</p>')}
     ${H('Belépés', '<p>Az oldal alján: <b>Szerkesztői belépés</b> (tartalom szerkesztése) vagy <b>Admin belépés</b> (külön jelszó). Első alkalommal válaszd ki a NAS-on a <b>Tudastar</b> mappát, és engedélyezd a módosításokat. Mentés: gomb vagy <b>Ctrl+S</b>. Kilépés: jobb fent a neved melletti menüben.</p>')}
+    ${H('Kiemelés, Onboarding, felülvizsgálat', '<p>Az Admin panelen: <b>Kiemelt bejegyzések</b> a kezdőlap tetejére (vagy a bejegyzésen a ☆ Kiemelés gombbal), sorrenddel. <b>Onboarding oldal</b>: melyik adatmező és érték kerüljön oda (alapból Fázis → Onboarding); a sorrendet az Onboarding oldalon a nyilakkal állíthatod. <b>Felülvizsgálat</b>: hány hónap után jelezzen a rendszer (0 = soha).</p>')}
+    ${H('Mintaadatok', '<p>Az Admin panel alján: <b>Mintaadatok betöltése</b> — kipróbáláshoz minta kollégák, szervezeti ábra, fogalmak, komponensek és egy teljes gép-bejegyzés, mind „(minta)” jelöléssel. <b>Mintaadatok törlése</b> egy kattintással eltávolítja őket; a saját tartalmaidhoz nem nyúl.</p>')}
     ${H('Admin panel', '<p>Csak adminnak: szerkesztői és admin jelszó, megjelenés (betűtípusok, betűméret, színek), kategóriák, mentett színek és sablonok. Ezek mindenkire vonatkoznak. A szerkesztők csak tartalmat szerkesztenek.</p>')}
     ${H('Hivatkozás', '<p>Jelöld ki a szöveget → <b>Bejegyzésre hivatkozás</b>. Ha a bejegyzésnek vannak címsorai, választhatsz egy <b>szakaszt</b> is, és a link pont oda ugrik. Gyorsan: írd be, hogy <b>[[</b>.</p>')}
     ${H('Egy kép', '<p>A <b>Kép</b> gombbal egyetlen képet szúrhatsz be. Méret: 25/50/75% vagy teljes szélesség — vagy húzd a kép szélén lévő kék fogantyút. A <b>Hely</b> gombokkal balra, középre vagy jobbra teheted. A képaláírás a szokásos igazítás-gombokkal (balra, középre, jobbra) igazítható, kijelölve félkövér/dőlt is lehet.</p>')}
@@ -4226,9 +4245,24 @@ function viewHelp() {
     ${H('Táblázatok: egyesítés', '<p>Jelölj ki több cellát (húzás vagy Shift+kattintás), majd <b>Cellák egyesítése</b>. Egyesített cellánál: <b>Szétválasztás</b>. A − Sor / − Oszlop a kijelölt összes sort/oszlopot törli; a <b>Tartalom törlése</b> csak kiüríti a cellákat.</p>')}
     ${H('Beillesztés Excelből', '<p>Excelből vagy Google Táblázatból másolt cellák <b>táblázatként</b> kerülnek be (az első sor fejléc lesz, az igazítás megmarad). Ha egy meglévő táblázat cellájában állsz, a cellákba tölti. Csak szövegként: <b>Ctrl+Shift+V</b>.</p>')}
     ${H('Nyomtatás, PDF', '<p>A bejegyzés tetején: <b>Nyomtatás</b>. Menük nélkül nyomtat; a lenyílók kinyílnak, a fülek egymás alá kerülnek. PDF-hez a nyomtatási ablakban válaszd a „Mentés PDF-ként” lehetőséget.</p>')}
-    ${H('Változások és összehasonlítás', '<p>Bal oldalt: <b>Legutóbbi változások</b> — ki, mikor, mit módosított. Szerkesztőknek: az Előzményekben a <b>Mi változott utána?</b> gomb pirossal/zölddel mutatja a különbséget.</p>')}
+    ${H('Változások és összehasonlítás', '<p>Bal oldalt, a „Legutóbb szerkesztett” lista alján: <b>Összes változás →</b> — ki, mikor, mit módosított. Szerkesztőknek: az Előzményekben a <b>Mi változott utána?</b> gomb pirossal/zölddel mutatja a különbséget.</p>')}
     ${H('Előzmények és törlés', '<p>Minden mentés előtt a régi változat bekerül az <b>Előzmények</b> közé, onnan visszaállítható. A törölt bejegyzéseket a Beállítások alján hozhatod vissza. Naponta egy teljes mentés is készül.</p>')}
-  </div>`, '?');
+  `;
+  const TABS = [['o', 'Olvasóknak', 'Keresés, böngészés, nyomtatás — bárkinek, bármelyik böngészőben.'], ['sz', 'Szerkesztőknek', 'Írás és szerkesztés: blokkok, képek, táblázatok, komponensek. Chrome-ban vagy Edge-ben, szerkesztői jelszóval.'], ['a', 'Adminoknak', 'Jelszavak, megjelenés, kategóriák, sablonok — külön admin jelszóval.']];
+  let cur = LS.get('tudastar-sugo') || (S.role === 'admin' ? 'a' : S.editor ? 'sz' : 'o'); if (!B[cur]) cur = 'o';
+  app().innerHTML = layout(`<div class="card" style="padding:calc(var(--k)*30px) calc(var(--k)*36px)"><h1 style="margin:0 0 calc(var(--k)*6px);font-size:calc(var(--k)*42px)">Súgó</h1><p class="sub" style="margin:0 0 calc(var(--k)*16px)">Minden, amit a Tudástár tud. Olvasni bárki tud bármelyik böngészőben; szerkeszteni Chrome-ban vagy Edge-ben, jelszóval.</p>
+    <div style="display:flex;gap:calc(var(--k)*12px);flex-wrap:wrap;align-items:center"><span class="seg2" role="tablist" aria-label="Súgó részei">${TABS.map(([k, l]) => `<button type="button" role="tab" data-hs="${k}" aria-selected="${k === cur}" class="${k === cur ? 'on' : ''}">${l} (${B[k].length})</button>`).join('')}</span>
+    <input id="hq" type="search" placeholder="Keresés a súgóban…" aria-label="Keresés a súgóban" style="flex:1 1 calc(var(--k)*220px);height:calc(var(--k)*40px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);padding:0 calc(var(--k)*12px);font-size:calc(var(--k)*16px);background:var(--card);color:var(--text)"></div>
+    <p class="muted" id="hsub" style="margin:calc(var(--k)*12px) 0 0;font-size:calc(var(--k)*16px)"></p></div>
+  <div class="helpgrid" id="hgrid"></div>`, '?');
+  const draw = () => {
+    const nq = norm($('#hq').value.trim());
+    $$('[data-hs]').forEach(b => { b.classList.toggle('on', !nq && b.dataset.hs === cur); b.setAttribute('aria-selected', String(!nq && b.dataset.hs === cur)); });
+    if (nq) { const all = [...B.o, ...B.sz, ...B.a].filter(h => norm(h.replace(/<[^>]+>/g, ' ')).includes(nq)); $('#hgrid').innerHTML = all.join('') || '<p class="muted">Nincs találat.</p>'; $('#hsub').textContent = `${all.length} találat mindhárom részben`; return; }
+    $('#hgrid').innerHTML = B[cur].join(''); $('#hsub').textContent = TABS.find(t => t[0] === cur)[2];
+  };
+  $$('[data-hs]').forEach(b => b.onclick = () => { cur = b.dataset.hs; LS.set('tudastar-sugo', cur); $('#hq').value = ''; draw(); });
+  $('#hq').oninput = draw; draw();
   document.title = 'Súgó — Tudástár';
 }
 
@@ -4244,7 +4278,7 @@ async function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
   const q = new URLSearchParams(qs || '');
-  hideFloats(); closeModal(); frClose(); gtipHide(); document.body.classList.remove('pbreak');
+  hideFloats(); closeModal(); frClose(); gtipHide(); if (typeof kmClose === 'function') kmClose(); document.body.classList.remove('pbreak');
   document.title = 'Tudástár';
   renderTop();
   window.scrollTo(0, 0);
