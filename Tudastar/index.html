@@ -1072,7 +1072,7 @@ const layout = (main, activeCat) => `<div class="wrap">${sidebar(activeCat)}<mai
 function viewHome() {
   const cats = S.data.settings.categories, w = wanted();
   app().innerHTML = `<div class="wrap" style="flex-direction:column;align-items:stretch;gap:calc(var(--k)*44px);padding-top:calc(var(--k)*44px)">
-    <section class="hero"><h1>Hogyan csináljuk nálunk?</h1><p>Minden, amit a műhely tud — gépek, papírok, fájlszabályok és ügyfélkérések — egy helyen.</p><div class="search" id="herosearch">${searchBox('q-hero', true)}</div></section>
+    <section class="hero"><h1>Hogyan csináljuk?</h1><p>Minden, amit érdemes tudni, egy helyen.</p><div class="search" id="herosearch">${searchBox('q-hero', true)}</div></section>
     <section aria-label="Kategóriák"><h2 class="h2" style="font-size:calc(var(--k)*30px);margin-bottom:calc(var(--k)*18px)">Böngéssz kategóriák szerint</h2>
       <div class="grid3">${cats.map(c => { const n = entriesIn(c.id).length; return `<a class="tile" href="#/k/${encodeURIComponent(c.id)}"><b>${esc(c.name)}</b>${c.desc ? `<span>${esc(c.desc)}</span>` : ''}<span class="cnt">${n ? n + ' bejegyzés' : 'Még üres'}</span></a>`; }).join('')}</div>
     </section>
