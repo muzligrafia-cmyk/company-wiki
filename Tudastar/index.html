@@ -50,6 +50,11 @@ h1,h2,h3{font-family:var(--serif);line-height:1.2;letter-spacing:-.01em}
 .side a{display:flex;align-items:center;gap:calc(var(--k)*10px);min-height:calc(var(--k)*48px);padding:calc(var(--k)*6px) calc(var(--k)*14px);border-radius:calc(var(--k)*10px);color:var(--ink);text-decoration:none;line-height:1.3}
 .side a:hover{background:var(--chip)}
 .side a.on{background:var(--chip);font-weight:600}
+.side .sic{flex:none;color:var(--muted)}
+.side a.on .sic{color:var(--ink)}
+.side .sdiv{height:1px;background:var(--line);margin:calc(var(--k)*6px) calc(var(--k)*14px)}
+.side .sedit{border:1.5px dashed color-mix(in srgb,#8E5CD9 45%,transparent);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*10px) calc(var(--k)*4px) calc(var(--k)*6px);background:var(--card)}
+.side .recent a.more{color:var(--muted);font-size:calc(var(--k)*15px)}
 .side a .n{margin-left:auto;font-size:calc(var(--k)*15px);color:var(--muted);font-weight:400}
 .side .recent a{font-size:calc(var(--k)*17px);color:var(--link);min-height:calc(var(--k)*44px)}
 .main{flex:999 1 calc(var(--k)*560px);min-width:0;display:flex;flex-direction:column;gap:calc(var(--k)*24px)}
@@ -778,7 +783,7 @@ html.dark .notice svg{stroke:#F2C76E}
 <header id="top"><div class="in">
 <a class="logo" href="#/" aria-label="Tudástár kezdőlap"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg><span>Tudástár</span></a>
 <div class="search" id="topsearch"></div>
-<button class="btn icon" id="modeBtn" type="button"></button>
+<a class="btn icon" id="helpBtn" href="#/sugo" aria-label="Súgó" title="Súgó" style="font-weight:700;text-decoration:none">?</a><button class="btn icon" id="modeBtn" type="button"></button>
 <div id="topbtns" style="display:flex;flex-wrap:wrap;gap:calc(var(--k)*10px);align-items:center"></div>
 </div></header>
 <div id="app"></div>
@@ -1409,22 +1414,36 @@ function renderFoot() {
 
 /* ====================== oldalak ====================== */
 const app = () => $('#app');
+const SIC = {
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  print: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+  komp: '<path d="m12 2 4 4-4 4-4-4zM6 8l4 4-4 4-4-4zM18 8l4 4-4 4-4-4zM12 14l4 4-4 4-4-4z"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'
+};
+const sic = k => `<svg class="sic" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SIC[k]}</svg>`;
 function sidebar(activeCat) {
-  const cats = S.data.settings.categories;
-  return `<nav class="side" aria-label="Kategóriák">
+  const cats = S.data.settings.categories, ol = onbList(), rd = readGet(), st = S.editor ? staleList().length : 0, pl = plGet().length;
+  const a = (href, key, label, n, icon, badge) => `<a href="${href}" class="${activeCat === key ? 'on' : ''}">${icon ? sic(icon) : ''}${label}${badge ? `<span class="badge regi" style="margin-left:auto">${badge}</span>` : n !== undefined && n !== '' ? `<span class="n">${n}</span>` : ''}</a>`;
+  return `<nav class="side" aria-label="Oldalsáv">
     <div><div class="lbl">Kategóriák</div>
-      ${cats.map(c => `<a href="#/k/${encodeURIComponent(c.id)}" class="${c.id === activeCat ? 'on' : ''}">${esc(c.name)}<span class="n">${entriesIn(c.id).length}</span></a>`).join('')}
-      <a href="#/osszes" class="${activeCat === '*' ? 'on' : ''}">Összes bejegyzés<span class="n">${pages().length}</span></a>
-      ${S.editor ? `<a href="#/komponensek" class="${activeCat === '◇' ? 'on' : ''}">Komponensek<span class="n">${komps().length}</span></a>` : ''}
-      ${onbList().length ? `<a href="#/kezdoknek" class="${activeCat === '★' ? 'on' : ''}">Kezdőknek<span class="n">${onbList().length}</span></a>` : ''}
-      <a href="#/fogalomtar" class="${activeCat === '§' ? 'on' : ''}">Fogalomtár<span class="n">${S.data.glossary.length}</span></a>
-      <a href="#/kapcsolatok" class="${activeCat === '☎' ? 'on' : ''}">Kapcsolatok<span class="n">${S.data.people.filter(p => !p.gone).length}</span></a>
-      ${plGet().length ? `<a href="#/nyomtatas" class="${activeCat === '⎙' ? 'on' : ''}">Nyomtatási lista<span class="n">${plGet().length}</span></a>` : ''}
-      <a href="#/valtozasok" class="${activeCat === '~' ? 'on' : ''}">Legutóbbi változások</a>
-      ${S.editor && staleList().length ? `<a href="#/felulvizsgalat" class="${activeCat === '✓' ? 'on' : ''}">Felülvizsgálandó<span class="n">${staleList().length}</span></a>` : ''}
-      <a href="#/sugo" class="${activeCat === '?' ? 'on' : ''}">Súgó</a>
+      ${cats.map(c => a('#/k/' + encodeURIComponent(c.id), c.id, esc(c.name), entriesIn(c.id).length)).join('')}
+      <div class="sdiv"></div>
+      ${a('#/osszes', '*', 'Összes bejegyzés', pages().length, 'list').replace('<a ', '<a style="color:var(--muted)" ')}
     </div>
-    ${pages().length ? `<div class="recent"><div class="lbl">Legutóbb szerkesztett</div>${recent(4).map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${esc(e.title)}</a>`).join('')}</div>` : ''}
+    <div><div class="lbl">Gyűjtemények</div>
+      ${ol.length ? a('#/onboarding', '★', 'Onboarding', `${ol.filter(e => rd.has(e.id)).length}/${ol.length}`, 'star') : ''}
+      ${a('#/fogalomtar', '§', 'Fogalomtár', S.data.glossary.length, 'book')}
+      ${a('#/kapcsolatok', '☎', 'Kapcsolatok', S.data.people.filter(p => !p.gone).length, 'user')}
+    </div>
+    ${S.editor ? `<div class="sedit"><div class="lbl">Szerkesztőknek</div>
+      ${a('#/komponensek', '◇', 'Komponensek', komps().length, 'komp')}
+      ${a('#/felulvizsgalat', '✓', 'Felülvizsgálandó', 0, 'check', st || '')}
+    </div>` : ''}
+    ${pl ? `<div><div class="lbl">Nálad</div>${a('#/nyomtatas', '⎙', 'Nyomtatási lista', pl, 'print')}</div>` : ''}
+    ${pages().length ? `<div class="recent"><div class="lbl">Legutóbb szerkesztett</div>${recent(4).map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${esc(e.title)}</a>`).join('')}<a class="more" href="#/valtozasok">Összes változás →</a></div>` : ''}
   </nav>`;
 }
 const layout = (main, activeCat) => `<div class="wrap">${sidebar(activeCat)}<main class="main">${main}</main></div>`;
@@ -1434,7 +1453,7 @@ function viewHome() {
   app().innerHTML = `<div class="wrap" style="flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:calc(var(--k)*44px);padding-top:calc(var(--k)*44px)">
     <section class="hero"><h1>Hogyan csináljuk?</h1><p>Minden, amit érdemes tudni, egy helyen.</p><div class="search" id="herosearch">${searchBox('q-hero', true)}</div><p class="muted" style="font-size:calc(var(--k)*15px);margin:calc(var(--k)*10px) 0 0">Gyors ugrás bárhonnan: <kbd>Ctrl</kbd> + <kbd>K</kbd></p></section>
     ${(() => { const pin = S.data.settings.pinned.map(id => IX.byId.get(id)).filter(e => e && !isKomp(e)); return pin.length ? `<section aria-label="Kiemelt bejegyzések"><h2 class="h2" style="font-size:calc(var(--k)*30px);margin-bottom:calc(var(--k)*18px)">Kiemelt</h2><div class="pintiles">${pin.map(e => `<a class="pintile" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e)}<b>${esc(e.title)}</b></a>`).join('')}</div></section>` : ''; })()}
-    ${onbList().length ? `<a class="onbtile" href="#/kezdoknek"><span style="font-size:calc(var(--k)*30px)">👋</span><span><b>Új vagy itt? Kezdd itt.</b><br><span class="muted">${onbList().length} bejegyzés, amit érdemes elsőként elolvasni${(() => { const r = readGet(), d2 = onbList().filter(e => r.has(e.id)).length; return d2 ? ` — ${d2} kész` : ''; })()}</span></span></a>` : ''}
+    ${onbList().length ? `<a class="onbtile" href="#/onboarding"><span style="font-size:calc(var(--k)*30px)">👋</span><span><b>Új vagy itt? Kezdd itt.</b><br><span class="muted">${onbList().length} bejegyzés, amit érdemes elsőként elolvasni${(() => { const r = readGet(), d2 = onbList().filter(e => r.has(e.id)).length; return d2 ? ` — ${d2} kész` : ''; })()}</span></span></a>` : ''}
     ${tipPool().length ? `<section class="tudtad" id="tudtad" aria-label="Tudtad?"><span class="ic" aria-hidden="true">💡</span><div><h2>Tudtad?</h2><p></p></div><button class="btn small" id="tipNext">Másikat</button></section>` : ''}
     ${(() => { const sn = seenList(6); return sn.length ? `<section aria-label="Legutóbb megnézett"><h2 class="h2" style="font-size:calc(var(--k)*22px);margin-bottom:calc(var(--k)*12px)">Legutóbb megnézted</h2><div class="rowchips">${sn.map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e, 'sm')}${esc(e.title)}</a>`).join('')}</div></section>` : ''; })()}
     <section aria-label="Kategóriák"><h2 class="h2" style="font-size:calc(var(--k)*30px);margin-bottom:calc(var(--k)*18px)">Böngéssz kategóriák szerint</h2>
@@ -3596,14 +3615,14 @@ const onbList = () => { const o = S.data.settings.onb; const l = pages().filter(
 const readGet = () => { try { const a = JSON.parse(LS.get('tudastar-olvasott') || '[]'); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); } };
 function viewOnb() {
   const l = onbList(), rd = readGet(), done = l.filter(e => rd.has(e.id)).length, o = S.data.settings.onb, adm = S.role === 'admin';
-  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*40px)">Kezdőknek</h1>
+  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*40px)">Onboarding</h1>
     <p class="sub">Új vagy itt? Ezeket érdemes sorban elolvasni. Pipáld ki, amivel megvagy — ezt csak ez a gép jegyzi meg.${S.editor ? ` <br><span class="muted">Ide minden bejegyzés bekerül, amelynek adatai között ez szerepel: <b>${esc(o.k)} → ${esc(o.v)}</b>.${adm ? ' A sorrendet a nyilakkal állíthatod; a mezőnevet az Admin panelen módosíthatod.' : ''}</span>` : ''}</p>
     ${l.length ? `<div style="font-weight:600">${done} / ${l.length} elolvasva${done === l.length ? ' — szép munka! 🎉' : ''}</div><div class="onbbar"><i style="width:${Math.round(done / l.length * 100)}%"></i></div>
     <div>${l.map((e, i) => `<div class="onbrow ${rd.has(e.id) ? 'done' : ''}"><span class="num">${i + 1}.</span><input type="checkbox" data-rd="${esc(e.id)}" ${rd.has(e.id) ? 'checked' : ''} aria-label="Elolvastam: ${esc(e.title)}"><a href="#/b/${encodeURIComponent(e.id)}">${esc(e.title)}</a>${adm ? `<button class="ib" data-ou="${i}" aria-label="Feljebb" ${i ? '' : 'disabled'}>↑</button><button class="ib" data-od="${i}" aria-label="Lejjebb" ${i < l.length - 1 ? '' : 'disabled'}>↓</button>` : ''}</div>`).join('')}</div>` : `<p class="muted">Még nincs ilyen bejegyzés. Szerkesztéskor add hozzá az adatokhoz: <b>${esc(o.k)} → ${esc(o.v)}</b>.</p>`}</div>`, '★');
   $$('[data-rd]').forEach(c => c.onchange = () => { const s2 = readGet(); if (c.checked) s2.add(c.dataset.rd); else s2.delete(c.dataset.rd); LS.set('tudastar-olvasott', JSON.stringify([...s2])); viewOnb(); });
   const move = async (i, d2) => { const ids = l.map(e => e.id); [ids[i], ids[i + d2]] = [ids[i + d2], ids[i]]; try { await commit(d => { d.settings.onb.order = ids; }); viewOnb(); } catch (e) { toast('Nem sikerült menteni: ' + e.message); } };
   $$('[data-ou]').forEach(b => b.onclick = () => move(+b.dataset.ou, -1)); $$('[data-od]').forEach(b => b.onclick = () => move(+b.dataset.od, 1));
-  document.title = 'Kezdőknek — Tudástár';
+  document.title = 'Onboarding — Tudástár';
 }
 
 /* ====================== nyomtatási lista ====================== */
@@ -3966,7 +3985,7 @@ async function viewSettings(mode) {
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Kiemelt bejegyzések<span class="autost" id="st-pin"></span></h2><p class="sub">Nagy csempeként jelennek meg a kezdőlap tetején. Egy bejegyzés oldalán a <b>☆ Kiemelés</b> gombbal is hozzáadhatod.</p>
     <div id="pinrows"></div>
     <div class="fieldrow"><div><label for="pin-add">Bejegyzés hozzáadása</label><input id="pin-add" type="text" list="pin-dl" placeholder="Kezdd el gépelni a címet…"><datalist id="pin-dl">${pages().map(p => `<option value="${esc(p.title)}">`).join('')}</datalist></div><button class="btn" id="pin-go">${IC.plus('currentColor')}Hozzáadás</button></div>
-    <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Kezdőknek oldal<span class="autost" id="st-onb"></span></h2><p class="sub">Azok a bejegyzések kerülnek a „Kezdőknek” oldalra, amelyek adatai között ez a mező és érték szerepel.</p>
+    <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Onboarding oldal<span class="autost" id="st-onb"></span></h2><p class="sub">Azok a bejegyzések kerülnek az „Onboarding” oldalra, amelyek adatai között ez a mező és érték szerepel.</p>
     <div class="fieldrow"><div><label for="onb-k">Adatmező neve</label><input id="onb-k" type="text" value="${esc(S.data.settings.onb.k)}"></div><div><label for="onb-v">Értéke</label><input id="onb-v" type="text" value="${esc(S.data.settings.onb.v)}"></div></div>
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Mintaadatok</h2><p class="sub">Kipróbáláshoz: minta kollégák (szervezeti ábrával), szerviz-kapcsolat, fogalmak, csoportosított komponensek, egy „Dömpi” gép-bejegyzés (Kit kérdezz?, lépések, hibakereső, napló, névjegy) és egy „Munkatársak” oldal. Mind „(minta)” jelölésű, és egy kattintással törölhető.</p>
     <p style="display:flex;gap:calc(var(--k)*12px);flex-wrap:wrap"><button class="btn" id="smp-load">Mintaadatok betöltése</button><button class="btn danger" id="smp-del" ${S.data.entries.some(e => isSample(e.id)) || S.data.people.some(p => isSample(p.id)) ? '' : 'disabled'}>Mintaadatok törlése</button></p>
@@ -4182,7 +4201,7 @@ function viewHelp() {
     ${H('Napló', '<p><b>Beszúrás › Napló</b>: dátummal és névvel jelölt sorok, a legújabb felül (pl. karbantartás, beállítás-változások, megjegyzések). Szerkesztői módban olvasás közben is hozzáírhatsz a napló alatti mezőben, a szerkesztő megnyitása nélkül.</p>')}
     ${H('Kit kérdezz? blokk, csapat, szervezeti ábra', '<p><b>Beszúrás › Kit kérdezz?</b>: témánként egy-egy kolléga (pl. „Lézerbeállítások → Anna”). A „Röviden” doboz „Kit kérdezz?” sora magától összegyűjti a bejegyzésben megnevezett kollégákat; a külsős szerviz és beszállító „Kapcsolatok” sorba kerül. <b>Csapat / munkatársak</b>: munkatárs-kártyák (fotó, beosztás, részleg, mihez ért) — mindenki, egy részleg, vagy kiválasztott emberek. <b>Szervezeti ábra</b>: a Kapcsolatoknál megadott „Felettese” mezőkből épül fel magától.</p>')}
     ${H('Kapcsolatok és „Kit kérdezz?”', '<p>Bal oldalt, <b>Kapcsolatok</b>: kollégák, beszállítók, szerviz. A szerkesztőben <b>Beszúrás › Személy / kapcsolat</b>: névként (a szövegben) vagy névjegyként (telefon, e-mail). Ezek példányok: ha a kapcsolatot módosítod, mindenhol frissül. Ha valaki elmegy, a névjegyén a <b>Csere mindenhol…</b> egy lépésben átírja az utódjára. A „Kit kérdezz?” jobb oldalt, szerkesztéskor állítható.</p>')}
-    ${H('Kezdőknek és nyomtatási lista', '<p>A <b>Kezdőknek</b> oldalra azok a bejegyzések kerülnek, amelyeknél az adatok között <i>Fázis → Onboarding</i> szerepel (az admin módosíthatja), sorrendben, kipipálható haladással. A bejegyzéseknél a <b>＋ Nyomtatási lista</b> gombbal gyűjthetsz, majd a bal oldali <b>Nyomtatási lista</b> oldalon egyben nyomtathatod vagy mentheted PDF-be.</p>')}
+    ${H('Onboarding és nyomtatási lista', '<p>Az <b>Onboarding</b> oldalra azok a bejegyzések kerülnek, amelyeknél az adatok között <i>Fázis → Onboarding</i> szerepel (az admin módosíthatja), sorrendben, kipipálható haladással. A bejegyzéseknél a <b>＋ Nyomtatási lista</b> gombbal gyűjthetsz, majd a bal oldali <b>Nyomtatási lista</b> oldalon egyben nyomtathatod vagy mentheted PDF-be.</p>')}
     ${H('Hasábok', '<p>A <b>Hasábok</b> gomb láthatatlan oszlopokat hoz létre (2–4), így pl. egy kép és a hozzá tartozó szöveg egymás mellé kerülhet. A szerkesztőben szaggatott vonal jelzi őket, olvasáskor nem látszanak. Ha a kurzor egy hasábban van, felül megjelenik a hasábsáv: új hasáb, hasáb törlése, egyenlő szélesség, megszüntetés. Telefonon a hasábok egymás alá kerülnek.</p>')}
     ${H('Szélességek húzása', '<p>Hasáboknál és táblázatoknál vidd az egeret két oszlop határára: megjelenik egy kék csík. Húzd el a szélesség állításához. <b>Dupla kattintás</b> a csíkon: egyenlő szélességek.</p>')}
     ${H('Képek és borítókép', '<p><b>Képrács</b>: oszlopok, sorok, képaláírások; képet húzhatsz rá vagy bemásolhatsz. A <b>Borítókép</b> a listákban látszik; ha nem választasz, az első kép lesz az.</p>')}
@@ -4239,7 +4258,7 @@ async function route() {
     case 'komponensek': viewKomps(); break;
     case 'fogalomtar': viewGlossary(q); break;
     case 'kapcsolatok': viewPeople(q); break;
-    case 'kezdoknek': viewOnb(); break;
+    case 'kezdoknek': case 'onboarding': viewOnb(); break;
     case 'nyomtatas': viewPrintList(); break;
     case 'felulvizsgalat': viewReview(); break;
     case 'kereses': viewSearch(q.get('q') || ''); break;
