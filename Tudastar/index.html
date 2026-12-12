@@ -392,6 +392,136 @@ figure.egykep.dragover{background:var(--linkbg)}
 .kr-tools .seg button:disabled{opacity:.35}
 .kr-meret{position:absolute;right:calc(var(--k)*-7px);top:50%;width:calc(var(--k)*14px);height:calc(var(--k)*56px);margin-top:calc(var(--k)*-28px);border-radius:calc(var(--k)*7px);background:var(--link);border:2px solid #fff;cursor:ew-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 figure.egykep[data-hely=r] .kr-meret{right:auto;left:calc(var(--k)*-7px)}
+/* pontok a képen */
+.kepbox,.kr-box{position:relative;display:block;line-height:0}
+.pont{position:absolute;transform:translate(-50%,-50%);z-index:2}
+button.pont{width:calc(var(--k)*44px);height:calc(var(--k)*44px);border-radius:50%;border:3px solid #fff;background:#E5484D;color:#fff;font:700 calc(var(--k)*20px)/1 var(--sans);padding:0;cursor:help;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+button.pont:hover,button.pont:focus-visible{background:#C2262E;outline:none;z-index:3}
+.pont .bub{display:none;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:calc(var(--k)*300px);background:#1D1C1A;border:1px solid #4A4740;color:#F4F2ED;font:400 calc(var(--k)*16px)/1.4 var(--sans);padding:calc(var(--k)*10px) calc(var(--k)*14px);border-radius:calc(var(--k)*10px);box-shadow:0 6px 20px rgba(0,0,0,.3);text-align:left;white-space:normal;pointer-events:none}
+.pont.lent .bub{bottom:auto;top:calc(100% + 10px)}
+.pont.bal .bub{left:auto;right:-10px;transform:none}
+.pont.jobb .bub{left:-10px;transform:none}
+button.pont:hover .bub,button.pont:focus .bub{display:block}
+.pontlista{display:none}
+#ed .kr-box{counter-reset:pont}
+#ed span.pont{counter-increment:pont;width:calc(var(--k)*44px);height:calc(var(--k)*44px);border-radius:50%;border:3px solid #fff;background:#E5484D;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.4);font-size:0;color:transparent;overflow:hidden;cursor:grab;display:flex;align-items:center;justify-content:center;user-select:none}
+#ed span.pont::before{content:counter(pont);font:700 calc(var(--k)*20px)/1 var(--sans);color:#fff}
+#ed span.pont.ures{background:#9A948A}
+#ed figure.kr-pontmod .kr-box img{cursor:crosshair;outline:3px solid #E5484D;outline-offset:-3px}
+.kr-tools button.on{background:var(--link);color:#fff;border-color:var(--link)}
+/* jó / rossz */
+figure.jorossz{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--k)*20px);margin:calc(var(--k)*24px) 0}
+figure.jorossz>.kep{position:relative;display:flex;flex-direction:column;gap:calc(var(--k)*8px);border:3px solid #2E8540;border-radius:calc(var(--k)*14px);padding:calc(var(--k)*44px) calc(var(--k)*12px) calc(var(--k)*12px);background:color-mix(in srgb,#2E8540 7%,var(--card));min-width:0}
+figure.jorossz>.kep+.kep{border-color:#D13438;background:color-mix(in srgb,#D13438 7%,var(--card))}
+figure.jorossz>.kep::before{content:'✓ Így jó';position:absolute;left:calc(var(--k)*12px);top:calc(var(--k)*10px);font:700 calc(var(--k)*17px) var(--sans);color:#2E8540}
+figure.jorossz>.kep+.kep::before{content:'✗ Így ne';color:#D13438}
+figure.jorossz img{width:100%;height:auto;border-radius:calc(var(--k)*8px);display:block;cursor:zoom-in}
+figure.jorossz figcaption{font-size:calc(var(--k)*16px);color:var(--text);line-height:1.4}
+figure.jorossz[data-captions="0"] figcaption{display:none}
+figure.jorossz .nincs{aspect-ratio:4/3;border-radius:calc(var(--k)*8px);background:var(--bg)}
+#ed figure.jorossz{grid-template-columns:1fr 1fr;border:2px solid var(--link);border-radius:calc(var(--k)*14px);padding:calc(var(--k)*12px);user-select:none}
+#ed figure.jorossz>.kr-tools{grid-column:1/-1}
+#ed figure.jorossz .kr-ures{aspect-ratio:4/3;width:100%}
+.kr-slot{display:flex;gap:calc(var(--k)*6px);flex-wrap:wrap}
+.kr-slot button{height:calc(var(--k)*36px);padding:0 calc(var(--k)*12px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*8px);background:var(--card);font-size:calc(var(--k)*15px)}
+/* lépések */
+.lepesek{counter-reset:lepes;margin:0 0 calc(var(--k)*22px)}
+.lepes{counter-increment:lepes;position:relative;padding:0 0 calc(var(--k)*22px) calc(var(--k)*58px);display:grid;grid-template-columns:minmax(0,1fr);column-gap:calc(var(--k)*24px);align-items:start;min-height:calc(var(--k)*44px)}
+.lepes::before{content:counter(lepes);position:absolute;left:0;top:0;width:calc(var(--k)*40px);height:calc(var(--k)*40px);border-radius:50%;background:var(--ink);color:var(--bg);font:700 calc(var(--k)*19px)/1 var(--serif);display:flex;align-items:center;justify-content:center}
+.lepes:not(:last-child)::after{content:'';position:absolute;left:calc(var(--k)*19px);top:calc(var(--k)*48px);bottom:calc(var(--k)*6px);width:2px;background:var(--lineb)}
+.lepes>*{grid-column:1}
+.lepes>:first-child{margin-top:calc(var(--k)*6px)}
+.lepes>:last-child{margin-bottom:0}
+.lepes:has(>figure.egykep){grid-template-columns:minmax(0,1fr) minmax(0,42%)}
+.lepes>figure.egykep{grid-column:2;grid-row:1/span 40;margin:0}
+#ed .lepesek{outline:1.5px dashed var(--lineb);outline-offset:calc(var(--k)*8px);border-radius:calc(var(--k)*4px);margin:calc(var(--k)*10px) 0 calc(var(--k)*30px)}
+@media (max-width:700px){.lepes:has(>figure.egykep){grid-template-columns:minmax(0,1fr)}.lepes>figure.egykep{grid-column:1;grid-row:auto;margin-top:calc(var(--k)*10px)}figure.jorossz{grid-template-columns:1fr}}
+/* képszerkesztő */
+.imged{display:flex;flex-direction:column;gap:calc(var(--k)*12px)}
+.imged .cv{position:relative;align-self:center;line-height:0;touch-action:none}
+.imged canvas{max-width:100%;border-radius:calc(var(--k)*8px);cursor:crosshair;background:#222}
+.imged .row{display:flex;gap:calc(var(--k)*10px);flex-wrap:wrap;align-items:center}
+/* komponensek */
+#ed div.komp{position:relative;border:2px solid #8E5CD9;border-radius:calc(var(--k)*12px);padding:calc(var(--k)*8px) calc(var(--k)*14px) calc(var(--k)*12px);margin:0 0 calc(var(--k)*18px);background:color-mix(in srgb,#8E5CD9 5%,var(--card));user-select:none}
+.kr-kfej{display:flex;align-items:center;gap:calc(var(--k)*8px);flex-wrap:wrap;font-size:calc(var(--k)*15px);color:#6B3FB8;margin-bottom:calc(var(--k)*8px);padding-bottom:calc(var(--k)*8px);border-bottom:1px dashed color-mix(in srgb,#8E5CD9 40%,transparent)}
+.kr-kfej b{color:var(--text)}
+.kr-kfej button{height:calc(var(--k)*36px);padding:0 calc(var(--k)*12px);border:1.5px solid color-mix(in srgb,#8E5CD9 45%,transparent);border-radius:calc(var(--k)*8px);background:var(--card);font-size:calc(var(--k)*15px);color:var(--text)}
+.kr-kfej .sp{margin-left:auto}
+.kr-ktart{pointer-events:none}
+#ed .kr-ktart .doboz::before,#ed .kr-ktart .lenyilo::before,#ed .kr-ktart .fulek::before,#ed .kr-ktart pre::before{content:none;display:none}
+.kr-ktart>:last-child{margin-bottom:0}
+.komphint{display:flex;gap:calc(var(--k)*12px);align-items:flex-start;background:color-mix(in srgb,#8E5CD9 8%,var(--card));border:1px solid color-mix(in srgb,#8E5CD9 35%,transparent);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*14px) calc(var(--k)*18px);margin:0 0 calc(var(--k)*20px);font-size:calc(var(--k)*17px)}
+.kplist{display:flex;flex-direction:column;gap:calc(var(--k)*6px);max-height:calc(var(--k)*380px);overflow:auto;margin:calc(var(--k)*8px) 0}
+.kplist button{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--k)*12px);text-align:left;min-height:calc(var(--k)*50px);padding:calc(var(--k)*8px) calc(var(--k)*14px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);background:var(--card);font-size:calc(var(--k)*17px)}
+.kplist button:hover{border-color:#8E5CD9}
+.kplist small{color:var(--muted);font-size:calc(var(--k)*14px)}
+/* keresés és csere */
+::highlight(kr-find){background:#FFE38A;color:#1D1C1A}
+::highlight(kr-cur){background:#F59F00;color:#000}
+#frbar{position:fixed;z-index:45;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--k)*8px);background:var(--card);border:1px solid var(--lineb);border-radius:calc(var(--k)*14px);box-shadow:0 calc(var(--k)*12px) calc(var(--k)*30px) rgba(0,0,0,.18);padding:calc(var(--k)*10px) calc(var(--k)*12px);width:min(calc(var(--k)*760px),calc(100vw - 24px))}
+#frbar input[type=text]{flex:1 1 calc(var(--k)*180px);min-width:0;height:calc(var(--k)*44px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);padding:0 calc(var(--k)*12px);font-size:calc(var(--k)*17px);background:var(--card);color:var(--text)}
+#frbar button{height:calc(var(--k)*44px);min-width:calc(var(--k)*44px);padding:0 calc(var(--k)*12px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);background:var(--card);font-size:calc(var(--k)*16px);color:var(--text)}
+#frbar .cnt{min-width:calc(var(--k)*64px);text-align:center;color:var(--muted);font-size:calc(var(--k)*15px)}
+#frbar label{display:flex;align-items:center;gap:calc(var(--k)*6px);font-size:calc(var(--k)*15px)}
+/* navigáció, állapot, fogalomtár */
+.badge{display:inline-flex;align-items:center;gap:calc(var(--k)*4px);font:600 calc(var(--k)*13px)/1 var(--sans);padding:calc(var(--k)*5px) calc(var(--k)*9px);border-radius:999px;vertical-align:middle;white-space:nowrap;margin-left:calc(var(--k)*8px)}
+.badge.vazlat{background:#E3ECFA;color:#1F4F9F}
+.badge.elavult{background:#FDECC8;color:#7A4E00}
+.badge.regi{background:#F1E7FB;color:#6B3FB8}
+html.dark .badge.vazlat{background:#1E3256;color:#B8CFF5}
+html.dark .badge.elavult{background:#4A3510;color:#F5D9A3}
+html.dark .badge.regi{background:#3A2858;color:#DCC8F5}
+h1 .badge{font-size:calc(var(--k)*15px);transform:translateY(-3px)}
+.stbanner{display:flex;gap:calc(var(--k)*10px);align-items:flex-start;border-radius:calc(var(--k)*12px);padding:calc(var(--k)*12px) calc(var(--k)*16px);margin:0 0 calc(var(--k)*20px);font-size:calc(var(--k)*17px)}
+.stbanner.elavult{background:#FDF3DC;border:1px solid #F0D49A;color:#5C3B00}
+.stbanner.vazlat{background:#EEF3FC;border:1px solid #C5D6F2;color:#1F3F7A}
+html.dark .stbanner.elavult{background:#3A2A0E;border-color:#6B4E1A;color:#F5D9A3}
+html.dark .stbanner.vazlat{background:#1A2740;border-color:#2F4670;color:#C9DAF7}
+.facts .row.regi .k{color:#6B3FB8;font-weight:600}
+.facts .revbtn{margin-top:calc(var(--k)*8px)}
+.pintiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*320px),1fr));gap:calc(var(--k)*14px)}
+.pintile{display:flex;align-items:center;gap:calc(var(--k)*14px);background:var(--card);border:1px solid var(--line);border-radius:calc(var(--k)*14px);padding:calc(var(--k)*12px);color:var(--text);text-decoration:none;min-height:calc(var(--k)*76px)}
+.pintile:hover{border-color:var(--link)}
+.pintile b{font-size:calc(var(--k)*19px);line-height:1.25}
+.rowchips{display:flex;flex-wrap:wrap;gap:calc(var(--k)*8px)}
+.rowchips a{display:inline-flex;align-items:center;gap:calc(var(--k)*8px);border:1px solid var(--lineb);border-radius:999px;padding:calc(var(--k)*6px) calc(var(--k)*14px) calc(var(--k)*6px) calc(var(--k)*6px);color:var(--text);text-decoration:none;background:var(--card);font-size:calc(var(--k)*17px)}
+.rowchips a:hover{border-color:var(--link)}
+.rowchips .tn{width:calc(var(--k)*32px);height:calc(var(--k)*32px);border-radius:50%}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*260px),1fr));gap:calc(var(--k)*10px)}
+.rel a{display:flex;align-items:center;gap:calc(var(--k)*12px);padding:calc(var(--k)*8px);border-radius:calc(var(--k)*12px);border:1px solid var(--line);color:var(--text);text-decoration:none}
+.rel a:hover{border-color:var(--link)}
+.rel small{display:block;color:var(--muted);font-size:calc(var(--k)*14px)}
+#qj .dlg{width:min(calc(var(--k)*680px),calc(100vw - 24px))}
+#qjin{width:100%;height:calc(var(--k)*56px);font-size:calc(var(--k)*20px);border:2px solid var(--link);border-radius:calc(var(--k)*12px);padding:0 calc(var(--k)*16px);background:var(--card);color:var(--text)}
+.qjl{display:flex;flex-direction:column;gap:calc(var(--k)*2px);margin-top:calc(var(--k)*10px);max-height:min(calc(var(--k)*460px),60vh);overflow:auto}
+.qjl a{display:flex;align-items:center;gap:calc(var(--k)*12px);padding:calc(var(--k)*8px) calc(var(--k)*12px);border-radius:calc(var(--k)*10px);color:var(--text);text-decoration:none;min-height:calc(var(--k)*52px)}
+.qjl a.on{background:var(--linkbg)}
+.qjl small{display:block;color:var(--muted);font-size:calc(var(--k)*14px)}
+.qjl .kind{margin-left:auto;font-size:calc(var(--k)*13px);color:var(--muted);white-space:nowrap}
+.qjh{color:var(--muted);font-size:calc(var(--k)*14px);margin-top:calc(var(--k)*10px)}
+kbd{font:600 calc(var(--k)*13px) var(--sans);border:1px solid var(--lineb);border-bottom-width:2px;border-radius:calc(var(--k)*5px);padding:0 calc(var(--k)*5px);background:var(--card)}
+.fogalom{border-bottom:2px dotted var(--link);cursor:help}
+.fogalom:focus{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+#gtip{position:fixed;z-index:60;max-width:min(calc(var(--k)*380px),calc(100vw - 20px));background:#1D1C1A;border:1px solid #4A4740;color:#F4F2ED;border-radius:calc(var(--k)*12px);padding:calc(var(--k)*12px) calc(var(--k)*16px);box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:calc(var(--k)*16px);line-height:1.45}
+#gtip b{font-family:var(--serif);font-size:calc(var(--k)*18px)}
+#gtip p{margin:calc(var(--k)*4px) 0 calc(var(--k)*8px);white-space:pre-line}
+#gtip a{color:#9CC2FF}
+.gtools{display:flex;gap:calc(var(--k)*12px);flex-wrap:wrap;align-items:center;margin:calc(var(--k)*16px) 0}
+.gtools input{flex:1 1 calc(var(--k)*260px);height:calc(var(--k)*50px);font-size:calc(var(--k)*18px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*12px);padding:0 calc(var(--k)*14px);background:var(--card);color:var(--text)}
+.gaz{display:flex;flex-wrap:wrap;gap:calc(var(--k)*4px);margin-bottom:calc(var(--k)*16px)}
+.gaz a{min-width:calc(var(--k)*36px);height:calc(var(--k)*36px);display:inline-flex;align-items:center;justify-content:center;border-radius:calc(var(--k)*8px);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600}
+.gaz a:hover{border-color:var(--link);color:var(--link)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*280px),1fr));gap:calc(var(--k)*14px)}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--k)*14px);padding:calc(var(--k)*16px) calc(var(--k)*18px);display:flex;flex-direction:column;gap:calc(var(--k)*6px);scroll-margin-top:calc(var(--k)*100px)}
+.gcard.hl{border-color:var(--link);box-shadow:0 0 0 3px var(--linkbg)}
+.gcard h3{margin:0;font-family:var(--serif);font-size:calc(var(--k)*21px)}
+.gcard .forms{color:var(--muted);font-size:calc(var(--k)*14px)}
+.gcard p{margin:0;white-space:pre-line;font-size:calc(var(--k)*17px);line-height:1.5}
+.gcard .ga{display:flex;gap:calc(var(--k)*10px);align-items:center;margin-top:auto;padding-top:calc(var(--k)*6px);font-size:calc(var(--k)*15px)}
+.gcard .ga .btn{margin-left:auto}
+.gletter{grid-column:1/-1;font-family:var(--serif);font-size:calc(var(--k)*26px);font-weight:700;margin:calc(var(--k)*10px) 0 0;scroll-margin-top:calc(var(--k)*100px)}
+.pinrow{display:flex;align-items:center;gap:calc(var(--k)*8px);margin-bottom:calc(var(--k)*8px)}
+.pinrow span{flex:1}
 /* hasábok */
 .hasabok{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:calc(var(--k)*28px);margin:0 0 calc(var(--k)*22px);align-items:start}
 .hasab{min-width:0}
@@ -440,6 +570,9 @@ body.imgsz,body.imgsz *{cursor:ew-resize!important;user-select:none!important}
 .chlist .ch .act{font-size:calc(var(--k)*15px);border-radius:calc(var(--k)*999px);padding:2px calc(var(--k)*10px);background:var(--chip)}
 .chlist .ch .act.uj{background:#E7F2E9;color:#1E5B2C}.chlist .ch .act.del{background:#FCEBEA;color:#9B1C14}
 @media print{
+  .pontlista{display:block;font-size:13px;margin:6px 0 0;padding-left:20px}
+  button.pont .bub{display:none!important}
+
   :root{--k:.8 !important;--bg:#fff !important;--card:#fff !important;--ink:#1D1C1A !important;--muted:#5E5A53 !important;--line:#E0DCD3 !important}
   html.dark .doboz{background:#fff !important}
   body{background:var(--card)}
@@ -541,6 +674,10 @@ const IC = {
   checklist: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.5"/><path d="m4.5 7 1.2 1.2L8 6M12 7h9M3 15h6v6H3zM12 18h9"/></svg>',
   play: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>',
   dl: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  i_steps: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1C1A" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><path d="M5 8.5v7M10 6h10M10 18h10"/></svg>',
+  i_jr: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2" stroke="#2E8540"/><rect x="13" y="5" width="9" height="14" rx="2" stroke="#D13438"/><path d="m4.5 12 2 2 3-4" stroke="#2E8540"/><path d="m15.5 10 4 4m0-4-4 4" stroke="#D13438"/></svg>',
+  i_komp: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8E5CD9" stroke-width="2" stroke-linejoin="round"><path d="m12 2 4 4-4 4-4-4zM6 8l4 4-4 4-4-4zM18 8l4 4-4 4-4-4zM12 14l4 4-4 4-4-4z"/></svg>',
+  find: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
   i_box: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A4E00" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5"/></svg>',
   i_fold: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5FBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 4 4 4-4"/></svg>',
   i_tabs: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5FBF" stroke-width="2" stroke-linejoin="round"><path d="M3 20V6h6v3h12v11z"/><path d="M9 6h6v3"/></svg>',
@@ -628,9 +765,12 @@ function normalizeData(d) {
   if (!Array.isArray(d.settings.colors)) d.settings.colors = DEFAULT_COLORS.map(c => ({ ...c }));
   if (!Array.isArray(d.settings.templates)) d.settings.templates = DEFAULT_TEMPLATES.map(t => ({ id: t.id, name: t.name, fields: t.fields.slice(), html: t.html, category: (d.settings.categories.find(c => c.name === t.catName) || {}).id || '' }));
   d.settings.templates.forEach(t => { if (OLD_TPL_HTML[t.id] && t.html === OLD_TPL_HTML[t.id]) { const nt = DEFAULT_TEMPLATES.find(x => x.id === t.id); if (nt) t.html = nt.html; } });
+  if (!Array.isArray(d.settings.pinned)) d.settings.pinned = [];
+  d.settings.reviewMonths = clampInt(d.settings.reviewMonths, 0, 60, 12);
+  d.glossary = Array.isArray(d.glossary) ? d.glossary.filter(g => g && typeof g.term === 'string' && g.term.trim()).map(g => ({ id: g.id || uid('g'), term: g.term.trim(), forms: Array.isArray(g.forms) ? g.forms.filter(x => typeof x === 'string' && x.trim()) : [], def: String(g.def || ''), entry: typeof g.entry === 'string' ? g.entry : '', updated: g.updated || '', by: g.by || '' })) : [];
   d.entries = Array.isArray(d.entries) ? d.entries : [];
   d.log = Array.isArray(d.log) ? d.log.filter(x => x && x.at && x.id) : [];
-  d.entries.forEach(e => { e.tags = Array.isArray(e.tags) ? e.tags : []; e.attachments = Array.isArray(e.attachments) ? e.attachments : []; e.html = e.html || ''; e.rev = e.rev || 1; e.thumb = typeof e.thumb === 'string' ? e.thumb : ''; e.fields = Array.isArray(e.fields) ? e.fields.filter(f => f && typeof f.k === 'string').map(f => ({ k: f.k, v: String(f.v ?? '') })) : []; });
+  d.entries.forEach(e => { e.tags = Array.isArray(e.tags) ? e.tags : []; e.attachments = Array.isArray(e.attachments) ? e.attachments : []; e.html = e.html || ''; e.rev = e.rev || 1; e.thumb = typeof e.thumb === 'string' ? e.thumb : ''; e.fields = Array.isArray(e.fields) ? e.fields.filter(f => f && typeof f.k === 'string').map(f => ({ k: f.k, v: String(f.v ?? '') })) : []; if (e.kind !== 'komp') delete e.kind; e.aliases = Array.isArray(e.aliases) ? e.aliases.filter(a => typeof a === 'string' && a.trim()) : []; if (!['vazlat', 'elavult'].includes(e.status)) delete e.status; if (!(e.reviewed && e.reviewed.at)) delete e.reviewed; });
   return d;
 }
 const S = {
@@ -642,16 +782,23 @@ const S = {
 };
 let IX = { byId: new Map(), byTitle: new Map(), text: new Map(), links: new Map(), first: new Map(), heads: new Map() };
 const parseBody = html => new DOMParser().parseFromString('<!doctype html><body>' + (html || '') + '</body>', 'text/html').body;
+function expandKomps(b, byId, depth = 0) {
+  const ds = $$('div.komp:not(.kx)', b); if (!ds.length) return;
+  if (depth > 2) { ds.forEach(d => d.remove()); return; }
+  ds.forEach(d => { const k = (byId || IX.byId).get(d.dataset.komp); if (isKomp(k)) { d.innerHTML = k.html; d.classList.add('kx'); } else d.remove(); });
+  expandKomps(b, byId, depth + 1);
+}
 function buildIndex() {
   const byId = new Map(), byTitle = new Map(), text = new Map(), links = new Map(), first = new Map(), heads = new Map();
-  for (const e of S.data.entries) { byId.set(e.id, e); byTitle.set(norm(e.title), e); }
+  for (const e of S.data.entries) { byId.set(e.id, e); if (!isKomp(e)) byTitle.set(norm(e.title), e); }
+  for (const e of S.data.entries) if (!isKomp(e)) for (const a of e.aliases) if (!byTitle.has(norm(a))) byTitle.set(norm(a), e);
   for (const e of S.data.entries) {
-    const b = parseBody(e.html);
+    const b = parseBody(e.html); expandKomps(b, byId);
     heads.set(e.id, headSlugs(b).map(h => ({ text: h.text, slug: h.slug, level: h.level })));
     $$('figcaption', b).forEach(f => f.append(' '));
     $$('p,li,h2,h3,td,th,blockquote', b).forEach(el => el.append(' '));
     text.set(e.id, (b.textContent + ' ' + e.fields.map(f => f.v).join(' ')).replace(/\s+/g, ' ').trim());
-    const fi = $('figure.kepracs img,figure.egykep img', b); if (fi) first.set(e.id, fi.getAttribute('src'));
+    const fi = $('figure.kepracs img,figure.egykep img,figure.jorossz img', b); if (fi) first.set(e.id, fi.getAttribute('src'));
     links.set(e.id, $$('a[data-entry],a[data-title]', b).map(a => ({ id: a.dataset.entry || '', title: a.dataset.title || a.textContent })));
   }
   IX = { byId, byTitle, text, links, first, heads };
@@ -662,10 +809,10 @@ function slugify(t) { return norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+
 function headSlugs(root) { const used = new Map(); return $$('h2,h3', root).map(h => { let sl = slugify(h.textContent); const n = (used.get(sl) || 0) + 1; used.set(sl, n); if (n > 1) sl += '-' + n; return { el: h, text: h.textContent.trim(), slug: sl, level: h.tagName === 'H2' ? 2 : 3 }; }).filter(h => h.text); }
 const resolve = l => (l.id && IX.byId.get(l.id)) || (l.title && IX.byTitle.get(norm(l.title))) || null;
 const catById = id => S.data.settings.categories.find(c => c.id === id);
-const entriesIn = cid => S.data.entries.filter(e => e.category === cid).sort((a, b) => collator.compare(a.title, b.title));
-const recent = n => [...S.data.entries].sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, n);
+const entriesIn = cid => pages().filter(e => e.category === cid).sort((a, b) => collator.compare(a.title, b.title));
+const recent = n => pages().sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, n);
 function backlinks(e) {
-  return S.data.entries.filter(o => o.id !== e.id && (IX.links.get(o.id) || []).some(l => { const r = resolve(l); return r && r.id === e.id; })).sort((a, b) => collator.compare(a.title, b.title));
+  return pages().filter(o => o.id !== e.id && (IX.links.get(o.id) || []).some(l => { const r = resolve(l); return r && r.id === e.id; })).sort((a, b) => collator.compare(a.title, b.title));
 }
 function wanted() {
   const m = new Map();
@@ -681,19 +828,20 @@ function search(q, limit = 50) {
   const toks = norm(q).split(' ').filter(Boolean);
   if (!toks.length) return [];
   const out = [];
-  for (const e of S.data.entries) {
-    const t = norm(e.title), tg = norm(e.tags.join(' ') + ' ' + e.fields.map(f => f.v).join(' ')), tx = norm(IX.text.get(e.id) || ''), cat = norm(catById(e.category)?.name || '');
+  for (const e of pages()) {
+    const t = norm(e.title), al = norm(e.aliases.join(' ')), tg = norm(e.tags.join(' ') + ' ' + e.fields.map(f => f.v).join(' ')), tx = norm(IX.text.get(e.id) || ''), cat = norm(catById(e.category)?.name || '');
     let score = 0, ok = true;
     for (const k of toks) {
       let s = 0;
       if (t.includes(k)) s += t.startsWith(k) ? 14 : 10;
+      else if (al.includes(k)) s += 9;
       if (tg.includes(k)) s += 6;
       if (cat.includes(k)) s += 2;
       if (tx.includes(k)) s += 1 + Math.min(4, tx.split(k).length - 2);
       if (!s) { ok = false; break; }
       score += s;
     }
-    if (ok) out.push({ e, score });
+    if (ok) out.push({ e, score: e.status === 'elavult' ? score * 0.6 : score });
   }
   return out.sort((a, b) => b.score - a.score || collator.compare(a.e.title, b.e.title)).slice(0, limit).map(x => x.e);
 }
@@ -722,10 +870,10 @@ function snippet(e, q, len = 170) {
 }
 
 /* ====================== tisztítás (sanitize) ====================== */
-const ALLOWED = { P: ['data-al', 'data-hint'], BR: [], H2: ['data-al', 'data-hint'], H3: ['data-al', 'data-hint'], STRONG: [], B: [], EM: [], I: [], U: [], UL: ['class'], OL: [], LI: ['data-al', 'data-hint'], BLOCKQUOTE: ['data-al'], HR: [], PRE: ['class'], SPAN: ['class', 'data-szin', 'data-nev'], A: ['href', 'data-entry', 'data-title', 'data-anchor', 'target', 'class'], TABLE: ['data-w'], THEAD: [], TBODY: [], TR: [], TH: ['colspan', 'rowspan', 'data-al', 'data-hint'], TD: ['colspan', 'rowspan', 'data-al', 'data-hint'], FIGURE: ['class', 'data-cols', 'data-rows', 'data-captions', 'data-src', 'data-yt', 'data-w', 'data-hely'], DIV: ['class', 'data-tipus', 'data-w', 'data-hint'], IMG: ['src', 'alt'], FIGCAPTION: ['data-al'] };
+const ALLOWED = { P: ['data-al', 'data-hint'], BR: [], H2: ['data-al', 'data-hint'], H3: ['data-al', 'data-hint'], STRONG: [], B: [], EM: [], I: [], U: [], UL: ['class'], OL: [], LI: ['data-al', 'data-hint'], BLOCKQUOTE: ['data-al'], HR: [], PRE: ['class'], SPAN: ['class', 'data-szin', 'data-nev', 'data-x', 'data-y'], A: ['href', 'data-entry', 'data-title', 'data-anchor', 'target', 'class'], TABLE: ['data-w'], THEAD: [], TBODY: [], TR: [], TH: ['colspan', 'rowspan', 'data-al', 'data-hint'], TD: ['colspan', 'rowspan', 'data-al', 'data-hint'], FIGURE: ['class', 'data-cols', 'data-rows', 'data-captions', 'data-src', 'data-yt', 'data-w', 'data-hely'], DIV: ['class', 'data-tipus', 'data-w', 'data-hint', 'data-komp'], IMG: ['src', 'alt'], FIGCAPTION: ['data-al'] };
 const SAN = { keepColor: true };
 function cssColor(v) { v = String(v || '').trim(); if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) return v; const m = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(v); if (m && (m[4] === undefined || +m[4] > 0)) return `rgb(${m[1]}, ${m[2]}, ${m[3]})`; return ''; }
-const DIVCLS = ['hasabok', 'hasab', 'kep', 'doboz', 'lenyilo', 'lenyilo-cim', 'lenyilo-tart', 'fulek', 'ful', 'ful-cim', 'ful-tart'];
+const DIVCLS = ['komp', 'lepesek', 'lepes', 'hasabok', 'hasab', 'kep', 'doboz', 'lenyilo', 'lenyilo-cim', 'lenyilo-tart', 'fulek', 'ful', 'ful-cim', 'ful-tart'];
 const HEXRE = /^#[0-9a-f]{6}$/i;
 const WRE = /^\d{1,2}(\.\d)?(,\d{1,2}(\.\d)?){1,49}$/;
 const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'TITLE', 'HEAD', 'NOSCRIPT', 'SVG', 'MATH', 'TEMPLATE', 'INPUT', 'BUTTON', 'SELECT', 'TEXTAREA', 'FORM', 'VIDEO', 'AUDIO', 'CANVAS']);
@@ -746,9 +894,10 @@ function cleanNode(root) {
       if ([...n.children].some(c => BLOCKS.test(c.tagName))) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
       const p = doc.createElement('p'); p.append(...n.childNodes); n.replaceWith(p); n = p; tag = 'P';
     }
-    if (tag === 'FIGURE' && !n.classList.contains('kepracs') && !n.classList.contains('video') && !n.classList.contains('egykep')) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
+    if (tag === 'FIGURE' && !n.classList.contains('kepracs') && !n.classList.contains('video') && !n.classList.contains('egykep') && !n.classList.contains('jorossz')) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     if (divCls === 'kep' && !(n.parentNode && n.parentNode.tagName === 'FIGURE')) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     if (divCls === 'hasab' && !(n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('hasabok'))) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
+    if (divCls === 'lepes' && !(n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('lepesek'))) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
     if (tag === 'PRE') {
       const cls = n.classList.contains('htmlblokk') ? 'htmlblokk' : 'kod';
       $$('br', n).forEach(br => br.replaceWith('\n'));
@@ -756,6 +905,13 @@ function cleanNode(root) {
       const txt = n.textContent.replace(/^\n/, '');
       for (const a of [...n.attributes]) n.removeAttribute(a.name);
       n.className = cls; n.textContent = txt; continue;
+    }
+    if (tag === 'SPAN' && n.classList.contains('pont')) {
+      const x = parseFloat(n.getAttribute('data-x')), y = parseFloat(n.getAttribute('data-y')), t = n.textContent.replace(/\s+/g, ' ').trim().slice(0, 300);
+      const okPar = n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('kep') && n.parentNode.parentNode && n.parentNode.parentNode.classList && n.parentNode.parentNode.classList.contains('egykep');
+      if (!okPar || !(x >= 0 && x <= 100) || !(y >= 0 && y <= 100)) { n.remove(); continue; }
+      for (const a of [...n.attributes]) n.removeAttribute(a.name);
+      n.className = 'pont'; n.setAttribute('data-x', Math.round(x * 10) / 10); n.setAttribute('data-y', Math.round(y * 10) / 10); n.textContent = t; continue;
     }
     if (tag === 'SPAN' || tag === 'FONT') {
       if (tag === 'FONT' || !n.classList.contains('szin') || !HEXRE.test(n.getAttribute('data-szin') || '')) {
@@ -805,12 +961,23 @@ function cleanNode(root) {
       let seen = false; [...n.childNodes].forEach(c => { if (c.nodeType === 1 && c.classList.contains('kep') && !seen) seen = true; else c.remove(); });
       cleanNode(n); if (!n.querySelector('img')) n.remove(); continue;
     }
+    if (tag === 'FIGURE' && n.classList.contains('jorossz')) {
+      const cap = n.dataset.captions === '0' ? '0' : '1';
+      for (const a of [...n.attributes]) n.removeAttribute(a.name);
+      n.className = 'jorossz'; n.dataset.captions = cap;
+      let k = 0; [...n.childNodes].forEach(c => { if (c.nodeType === 1 && c.tagName === 'DIV' && c.classList.contains('kep') && k < 2) k++; else c.remove(); });
+      while (k < 2) { n.append(doc.createElement('div')); n.lastChild.className = 'kep'; k++; }
+      cleanNode(n); if (!n.querySelector('img')) n.remove(); continue;
+    }
     if (tag === 'FIGURE') { n.className = 'kepracs'; n.dataset.cols = clampInt(n.dataset.cols, 1, 6, 3); n.dataset.rows = clampInt(n.dataset.rows, 1, 20, 1); n.dataset.captions = n.dataset.captions === '0' ? '0' : '1'; }
     if (tag === 'DIV' && (divCls !== 'hasabok' || !WRE.test(n.getAttribute('data-w') || ''))) n.removeAttribute('data-w');
+    if (tag === 'DIV' && divCls !== 'komp') n.removeAttribute('data-komp');
+    if (divCls === 'komp') { const id = n.getAttribute('data-komp') || ''; for (const a of [...n.attributes]) n.removeAttribute(a.name); if (!/^[a-z][a-z0-9]{4,40}$/.test(id)) { n.remove(); continue; } n.className = 'komp'; n.setAttribute('data-komp', id); n.textContent = ''; continue; }
     if (tag === 'DIV') { n.className = divCls; if (divCls === 'doboz') { if (!BOX[n.getAttribute('data-tipus')]) n.setAttribute('data-tipus', 'info'); } else n.removeAttribute('data-tipus'); }
     cleanNode(n);
     if (tag === 'FIGURE' && !n.querySelector('img')) { n.remove(); continue; }
-    if (divCls === 'kep' && !n.querySelector('img')) { n.remove(); continue; }
+    if (divCls === 'kep' && !n.querySelector('img') && !(n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('jorossz'))) { n.remove(); continue; }
+    if (divCls === 'lepesek' && !n.querySelector(':scope > div.lepes')) { n.replaceWith(...n.childNodes); continue; }
     if (divCls === 'hasabok') { const k = n.querySelectorAll(':scope > div.hasab').length; if (!k) { n.replaceWith(...n.childNodes); continue; } if (n.hasAttribute('data-w') && n.getAttribute('data-w').split(',').length !== k) n.removeAttribute('data-w'); }
   }
 }
@@ -863,7 +1030,21 @@ async function listHistory(id) {
   return out.sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
 }
 const safeName = n => { const m = /\.([a-z0-9]{1,8})$/i.exec(n || ''); const ext = m ? m[1].toLowerCase() : ''; let base = (m ? n.slice(0, -m[0].length) : (n || 'fajl')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 60) || 'fajl'; return base + (ext ? '.' + ext : ''); };
+async function shrinkBig(file) {
+  try {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type || '')) return file;
+    const bmp = await createImageBitmap(file), MAX = 2400, big = Math.max(bmp.width, bmp.height);
+    if (big <= MAX && file.size < 1.5e6) return file;
+    const k = Math.min(1, MAX / big), png = file.type === 'image/png';
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const g = c.getContext('2d'); if (!png) { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.86));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], (file.name || 'kep').replace(/\.[^.]+$/, '') + (png ? '.png' : '.jpg'), { type: blob.type });
+  } catch (e) { return file; }
+}
 async function saveUpload(dirName, file) {
+  if (dirName === 'kepek') file = await shrinkBig(file);
   const fname = Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '-' + safeName(file.name);
   await writeFile([dirName], fname, file);
   return fname;
@@ -1060,26 +1241,31 @@ function sidebar(activeCat) {
   return `<nav class="side" aria-label="Kategóriák">
     <div><div class="lbl">Kategóriák</div>
       ${cats.map(c => `<a href="#/k/${encodeURIComponent(c.id)}" class="${c.id === activeCat ? 'on' : ''}">${esc(c.name)}<span class="n">${entriesIn(c.id).length}</span></a>`).join('')}
-      <a href="#/osszes" class="${activeCat === '*' ? 'on' : ''}">Összes bejegyzés<span class="n">${S.data.entries.length}</span></a>
+      <a href="#/osszes" class="${activeCat === '*' ? 'on' : ''}">Összes bejegyzés<span class="n">${pages().length}</span></a>
+      ${S.editor ? `<a href="#/komponensek" class="${activeCat === '◇' ? 'on' : ''}">Komponensek<span class="n">${komps().length}</span></a>` : ''}
+      <a href="#/fogalomtar" class="${activeCat === '§' ? 'on' : ''}">Fogalomtár<span class="n">${S.data.glossary.length}</span></a>
       <a href="#/valtozasok" class="${activeCat === '~' ? 'on' : ''}">Legutóbbi változások</a>
+      ${S.editor && staleList().length ? `<a href="#/felulvizsgalat" class="${activeCat === '✓' ? 'on' : ''}">Felülvizsgálandó<span class="n">${staleList().length}</span></a>` : ''}
       <a href="#/sugo" class="${activeCat === '?' ? 'on' : ''}">Súgó</a>
     </div>
-    ${S.data.entries.length ? `<div class="recent"><div class="lbl">Legutóbb szerkesztett</div>${recent(4).map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${esc(e.title)}</a>`).join('')}</div>` : ''}
+    ${pages().length ? `<div class="recent"><div class="lbl">Legutóbb szerkesztett</div>${recent(4).map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${esc(e.title)}</a>`).join('')}</div>` : ''}
   </nav>`;
 }
 const layout = (main, activeCat) => `<div class="wrap">${sidebar(activeCat)}<main class="main">${main}</main></div>`;
 
 function viewHome() {
   const cats = S.data.settings.categories, w = wanted();
-  app().innerHTML = `<div class="wrap" style="flex-direction:column;align-items:stretch;gap:calc(var(--k)*44px);padding-top:calc(var(--k)*44px)">
-    <section class="hero"><h1>Hogyan csináljuk?</h1><p>Minden, amit érdemes tudni, egy helyen.</p><div class="search" id="herosearch">${searchBox('q-hero', true)}</div></section>
+  app().innerHTML = `<div class="wrap" style="flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:calc(var(--k)*44px);padding-top:calc(var(--k)*44px)">
+    <section class="hero"><h1>Hogyan csináljuk?</h1><p>Minden, amit érdemes tudni, egy helyen.</p><div class="search" id="herosearch">${searchBox('q-hero', true)}</div><p class="muted" style="font-size:calc(var(--k)*15px);margin:calc(var(--k)*10px) 0 0">Gyors ugrás bárhonnan: <kbd>Ctrl</kbd> + <kbd>K</kbd></p></section>
+    ${(() => { const pin = S.data.settings.pinned.map(id => IX.byId.get(id)).filter(e => e && !isKomp(e)); return pin.length ? `<section aria-label="Kiemelt bejegyzések"><h2 class="h2" style="font-size:calc(var(--k)*30px);margin-bottom:calc(var(--k)*18px)">Kiemelt</h2><div class="pintiles">${pin.map(e => `<a class="pintile" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e)}<b>${esc(e.title)}</b></a>`).join('')}</div></section>` : ''; })()}
+    ${(() => { const sn = seenList(6); return sn.length ? `<section aria-label="Legutóbb megnézett"><h2 class="h2" style="font-size:calc(var(--k)*22px);margin-bottom:calc(var(--k)*12px)">Legutóbb megnézted</h2><div class="rowchips">${sn.map(e => `<a href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e, 'sm')}${esc(e.title)}</a>`).join('')}</div></section>` : ''; })()}
     <section aria-label="Kategóriák"><h2 class="h2" style="font-size:calc(var(--k)*30px);margin-bottom:calc(var(--k)*18px)">Böngéssz kategóriák szerint</h2>
       <div class="grid3">${cats.map(c => { const n = entriesIn(c.id).length; return `<a class="tile" href="#/k/${encodeURIComponent(c.id)}"><b>${esc(c.name)}</b>${c.desc ? `<span>${esc(c.desc)}</span>` : ''}<span class="cnt">${n ? n + ' bejegyzés' : 'Még üres'}</span></a>`; }).join('')}</div>
     </section>
     <div style="display:flex;flex-wrap:wrap;gap:calc(var(--k)*24px);align-items:flex-start">
       <section class="card" style="flex:2 1 calc(var(--k)*480px);min-width:0;padding:calc(var(--k)*28px) calc(var(--k)*32px)"><h2 class="h2">Legutóbb szerkesztett</h2>
-        <div class="list">${S.data.entries.length ? recent(6).map(e => `<a class="li th" style="align-items:center;padding:calc(var(--k)*10px) 0" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e, 'sm')}<span class="tx"><b>${esc(e.title)}</b><span class="r" style="font-size:calc(var(--k)*16px);color:var(--muted)">${esc(e.updatedBy || '')}${e.updatedBy ? ' · ' : ''}${esc(fmtDay(e.updated))}</span></span></a>`).join('') : '<p class="muted">Még nincs bejegyzés.</p>'}</div>
-        <p style="margin:calc(var(--k)*12px) 0 0;display:flex;flex-wrap:wrap;gap:calc(var(--k)*6px) calc(var(--k)*22px)"><a href="#/osszes">Összes bejegyzés (${S.data.entries.length}) →</a><a href="#/valtozasok">Összes változás →</a></p>
+        <div class="list">${pages().length ? recent(6).map(e => `<a class="li th" style="align-items:center;padding:calc(var(--k)*10px) 0" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e, 'sm')}<span class="tx"><b>${esc(e.title)}${badges(e)}</b><span class="r" style="font-size:calc(var(--k)*16px);color:var(--muted)">${esc(e.updatedBy || '')}${e.updatedBy ? ' · ' : ''}${esc(fmtDay(e.updated))}</span></span></a>`).join('') : '<p class="muted">Még nincs bejegyzés.</p>'}</div>
+        <p style="margin:calc(var(--k)*12px) 0 0;display:flex;flex-wrap:wrap;gap:calc(var(--k)*6px) calc(var(--k)*22px)"><a href="#/osszes">Összes bejegyzés (${pages().length}) →</a><a href="#/valtozasok">Összes változás →</a></p>
       </section>
       <section class="card" style="flex:1 1 calc(var(--k)*320px);min-width:0;padding:calc(var(--k)*28px) calc(var(--k)*32px)"><h2 class="h2">Hiányzó bejegyzések</h2><p class="sub">Valahol már hivatkoznak rájuk, de még senki nem írta meg őket.</p>
         <div class="list">${w.length ? w.slice(0, 8).map(x => `<a class="li red" href="#/uj/${encodeURIComponent(x.title)}"><span>${esc(x.title)}</span></a>`).join('') : '<p class="muted" style="margin:0">Minden hivatkozott bejegyzés megvan. 🙂</p>'}</div>
@@ -1101,6 +1287,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); } cat
 function markLowLum(root) { $$('span[style]', root).forEach(sp => { const c = sp.style.color; if (!c || sp.style.backgroundColor) { sp.classList.remove('lowlum'); return; } const m = /rgb\((\d+),\s*(\d+),\s*(\d+)/.exec(c); let v = null; if (m) v = [m[1], m[2], m[3]].map(Number); else if (/^#[0-9a-f]{6}$/i.test(c)) v = hexRgb(c); if (v) sp.classList.toggle('lowlum', (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255 < 0.33); }); }
 function renderContent(html, eid) {
   const b = parseBody(html), doc = b.ownerDocument;
+  expandKomps(b);
   markLowLum(b);
   $$('a[data-entry],a[data-title]', b).forEach(a => {
     const t = resolve({ id: a.dataset.entry, title: a.dataset.title });
@@ -1117,6 +1304,22 @@ function renderContent(html, eid) {
   $$('figure.egykep', b).forEach(f => {
     f.style.setProperty('--w', clampInt(f.dataset.w, 10, 100, 100));
     $$('figcaption', f).forEach(fc => { if (f.dataset.captions === '0' || !fc.textContent.trim()) fc.remove(); });
+    $$('img', f).forEach(i => i.loading = 'lazy');
+  });
+  $$('figure.egykep .kep', b).forEach(k => {
+    const pts = $$(':scope > span.pont', k), img = $(':scope > img', k); if (!pts.length || !img) { pts.forEach(p => p.remove()); return; }
+    const box = doc.createElement('div'); box.className = 'kepbox'; img.before(box); box.append(img);
+    const ol = doc.createElement('ol'); ol.className = 'pontlista';
+    pts.forEach((p, i) => {
+      const x = +p.dataset.x, y = +p.dataset.y, t = p.textContent;
+      const bt = doc.createElement('button'); bt.type = 'button'; bt.className = 'pont' + (y < 22 ? ' lent' : '') + (x > 72 ? ' bal' : x < 28 ? ' jobb' : ''); bt.style.left = x + '%'; bt.style.top = y + '%';
+      bt.setAttribute('aria-label', (i + 1) + '. ' + t); bt.innerHTML = `${i + 1}<span class="bub"><b>${i + 1}.</b> ${esc(t)}</span>`; box.append(bt); p.remove();
+      const li = doc.createElement('li'); li.textContent = t; ol.append(li);
+    });
+    box.after(ol);
+  });
+  $$('figure.jorossz', b).forEach(f => {
+    $$(':scope > .kep', f).forEach(k => { if (!$('img', k)) { const d = doc.createElement('div'); d.className = 'nincs'; k.prepend(d); } $$('figcaption', k).forEach(fc => { if (f.dataset.captions === '0' || !fc.textContent.trim()) fc.remove(); }); });
     $$('img', f).forEach(i => i.loading = 'lazy');
   });
   $$('div.hasabok', b).forEach(applyColW);
@@ -1159,39 +1362,46 @@ function renderContent(html, eid) {
 function activateTab(fulek, i) { $$(':scope > .ful-sav .ful-gomb', fulek).forEach((x, j) => x.classList.toggle('on', j === i)); $$(':scope > .ful', fulek).forEach((x, j) => x.classList.toggle('on', j === i)); }
 function viewEntry(id, anchor) {
   const e = IX.byId.get(id);
+  if (isKomp(e)) return viewKomp(e);
   if (!e) { app().innerHTML = layout(`<div class="card"><h1 style="margin-top:0">Nincs ilyen bejegyzés</h1><p>Lehet, hogy törölték vagy átnevezték. <a href="#/">Vissza a kezdőlapra</a></p></div>`); return; }
   const cat = catById(e.category), bl = backlinks(e);
   app().innerHTML = layout(`
     <article class="card">
       <div class="crumb">${cat ? `<a href="#/k/${encodeURIComponent(cat.id)}">${esc(cat.name)}</a>` : 'Kategória nélkül'}</div>
-      <div class="titlerow"><h1>${esc(e.title)}</h1><div class="acts">
+      <div class="titlerow"><h1>${esc(e.title)}${badges(e)}</h1><div class="acts">
+        ${S.role === 'admin' ? `<button class="btn small" id="pinBtn" title="Kiemelés a kezdőlapon">${S.data.settings.pinned.includes(e.id) ? '★ Kiemelve' : '☆ Kiemelés'}</button>` : ''}
         <button class="btn small" id="printBtn" title="Nyomtatás vagy mentés PDF-ként">Nyomtatás</button>
         ${S.editor ? `<a class="btn small" href="#/elozmenyek/${encodeURIComponent(e.id)}">${IC.clock}Előzmények</a>` : ''}
         ${S.editor ? `<a class="btn line" href="#/szerk/${encodeURIComponent(e.id)}">${IC.pen('currentColor')}Szerkesztés</a>` : ''}</div></div>
-      <div class="meta">Utoljára szerkesztette: ${esc(e.updatedBy || 'ismeretlen')} · ${esc(fmtDate(e.updated))}</div>
+      <div class="meta">Utoljára szerkesztette: ${esc(e.updatedBy || 'ismeretlen')} · ${esc(fmtDate(e.updated))}${e.aliases.length ? ` · Más néven: ${esc(e.aliases.join(', '))}` : ''}</div>
       <div class="artbody">
-        <div class="content" id="content">${renderContent(e.html, e.id) || '<p class="muted">Ez a bejegyzés még üres.</p>'}</div>
+        <div class="content" id="content">${e.status === 'elavult' ? `<div class="stbanner elavult">${IC.warn}<span><b>Elavult bejegyzés.</b> Lehet, hogy már nem így csináljuk — kérdezz rá, mielőtt követed.</span></div>` : e.status === 'vazlat' ? '<div class="stbanner vazlat">✎<span><b>Vázlat</b> — ez a bejegyzés még készül, hiányos lehet.</span></div>' : ''}${renderContent(e.html, e.id) || '<p class="muted">Ez a bejegyzés még üres.</p>'}</div>
         <aside class="facts" aria-label="Röviden">${thumbOf(e) ? `<img class="factthumb" src="${esc(thumbOf(e))}" alt="${esc(e.title)} — borítókép">` : ''}<div class="h">Röviden</div>
           <div class="row"><div class="k">Kategória</div>${cat ? `<a href="#/k/${encodeURIComponent(cat.id)}">${esc(cat.name)}</a>` : '—'}</div>
           ${e.fields.filter(f => f.k && f.v).map(f => `<div class="row"><div class="k">${esc(f.k)}</div>${cat ? `<a href="#/k/${encodeURIComponent(cat.id)}?f=${encodeURIComponent(f.k + '::' + f.v)}" title="Hasonlók ebben a kategóriában">${esc(f.v)}</a>` : esc(f.v)}</div>`).join('')}
           ${e.tags.length ? `<div class="row"><div class="k">Címkék</div><div class="chips">${e.tags.map(t => `<a class="chip" href="#/kereses?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div></div>` : ''}
           ${e.attachments.length ? `<div class="row"><div class="k">Mellékletek</div>${e.attachments.map(a => `<a class="att" href="mellekletek/${encodeURIComponent(a.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(a.name)}</span></a>`).join('')}</div>` : ''}
           <div class="row"><div class="k">Létrehozva</div>${esc(fmtDay(e.created))}</div>
+          <div class="row ${isStale(e) ? 'regi' : ''}"><div class="k">${isStale(e) ? 'Felülvizsgálandó — utoljára ellenőrizve' : 'Ellenőrizve'}</div>${esc(fmtDay(lastRev(e)))}${e.reviewed && e.reviewed.by ? ' · ' + esc(e.reviewed.by) : ''}${S.editor ? `<div class="revbtn"><button class="btn small" id="revBtn" title="Átnézted, és minden stimmel?">✓ Még naprakész</button></div>` : ''}</div>
         </aside>
       </div>
     </article>
     ${(() => { const sib = entriesIn(e.category), ix = sib.findIndex(x => x.id === e.id), pv = sib[ix - 1], nx = sib[ix + 1]; return (pv || nx) ? `<nav class="card pn" aria-label="Lapozás a kategóriában">${pv ? `<a href="#/b/${encodeURIComponent(pv.id)}"><small>← Előző</small>${esc(pv.title)}</a>` : ''}${nx ? `<a class="next" href="#/b/${encodeURIComponent(nx.id)}"><small>Következő →</small>${esc(nx.title)}</a>` : ''}</nav>` : ''; })()}
+    ${(() => { const rl = related(e); return rl.length ? `<section class="card noprint" aria-label="Kapcsolódó bejegyzések" style="padding:calc(var(--k)*28px) calc(var(--k)*44px)"><h2 class="h2" style="font-size:calc(var(--k)*24px)">Kapcsolódó bejegyzések</h2><p class="sub">Közös címkék, adatok vagy hivatkozások alapján.</p><div class="rel">${rl.map(o => `<a href="#/b/${encodeURIComponent(o.id)}">${thumbHTML(o, 'sm')}<span><b>${esc(o.title)}</b>${badges(o)}<small>${esc(catById(o.category)?.name || '')}</small></span></a>`).join('')}</div></section>` : ''; })()}
     <section class="card" aria-label="Erre hivatkozik" style="padding:calc(var(--k)*28px) calc(var(--k)*44px)"><h2 class="h2" style="font-size:calc(var(--k)*24px)">Erre hivatkozik</h2>
       <p class="sub">Más bejegyzések, amelyek ezt említik — magától frissül.</p>
       ${bl.length ? `<div class="pills">${bl.map(o => `<a class="pill" href="#/b/${encodeURIComponent(o.id)}">${esc(o.title)}</a>`).join('')}</div>` : '<p class="muted" style="margin:0">Még egy bejegyzés sem hivatkozik erre.</p>'}
     </section>`, e.category);
   $('#printBtn').onclick = () => window.print();
+  const pb = $('#pinBtn'); if (pb) pb.onclick = () => togglePin(e.id);
+  const rb = $('#revBtn'); if (rb) rb.onclick = () => markReviewed(e.id);
+  linkGlossary($('#content')); seenAdd(e.id);
   const ft = $('.factthumb'); if (ft) ft.onclick = () => lightbox(ft.getAttribute('src'), e.title);
   $('#content').addEventListener('click', ev => {
     const tb = ev.target.closest('.ful-gomb'); if (tb) { activateTab(tb.closest('.fulek'), +tb.dataset.i); return; }
     const cp = ev.target.closest('.masol'); if (cp) { copyText(cp.parentNode.querySelector('pre').textContent).then(() => { cp.textContent = 'Másolva ✓'; setTimeout(() => cp.textContent = 'Másolás', 1600); }); return; }
     const li = ev.target.closest('ul.pipalista > li'); if (li && !ev.target.closest('a')) { li.classList.toggle('kesz'); return; }
-    const img = ev.target.closest('figure.kepracs img,figure.egykep img');
+    const img = ev.target.closest('figure.kepracs img,figure.egykep img,figure.jorossz img');
     if (img) lightbox(img.getAttribute('src'), img.closest('.kep')?.querySelector('figcaption')?.textContent || '');
   });
   document.title = e.title + ' — Tudástár';
@@ -1217,7 +1427,7 @@ function sortSel(key, cur, withRel) {
 }
 function wireSort() { $$('[data-sortkey]').forEach(sl => sl.onchange = () => { LS.set(sl.dataset.sortkey, sl.value); route(); }); }
 function entryListHTML(list, q) {
-  return `<div class="list">${list.map(e => `<a class="li th" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e)}<span class="tx"><b>${esc(e.title)}</b><span class="snip">${snippet(e, q, 150)}</span></span><span class="r">${esc(fmtDay(e.updated))}</span></a>`).join('')}</div>`;
+  return `<div class="list">${list.map(e => `<a class="li th" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e)}<span class="tx"><b>${esc(e.title)}${badges(e)}</b><span class="snip">${snippet(e, q, 150)}</span></span><span class="r">${esc(fmtDay(e.updated))}</span></a>`).join('')}</div>`;
 }
 function viewCategory(id, q) {
   const c = catById(id);
@@ -1238,14 +1448,14 @@ function viewCategory(id, q) {
 }
 function viewAll() {
   const srt = getSort('tudastar-rend', 'az');
-  const list = sortList(S.data.entries, srt);
+  const list = sortList(pages(), srt);
   let html = '';
   if (srt === 'az' || srt === 'za') {
     let last = '';
     for (const e of list) {
       const L = (e.title.trim()[0] || '#').toLocaleUpperCase('hu');
       if (L !== last) { html += `${last ? '</div>' : ''}<div class="letter">${esc(L)}</div><div class="list">`; last = L; }
-      html += `<a class="li" href="#/b/${encodeURIComponent(e.id)}"><b>${esc(e.title)}</b><span class="r">${esc(catById(e.category)?.name || '')}</span></a>`;
+      html += `<a class="li" href="#/b/${encodeURIComponent(e.id)}"><b>${esc(e.title)}${badges(e)}</b><span class="r">${esc(catById(e.category)?.name || '')}</span></a>`;
     }
     if (last) html += '</div>';
   } else {
@@ -1259,6 +1469,7 @@ function viewSearch(q) {
   const srt = getSort('tudastar-rend-kereses', 'rel');
   const list = sortList(search(q, 200), srt);
   app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*40px)">Keresés: „${esc(q)}”</h1><p class="sub">${list.length ? list.length + ' találat' : 'Nincs találat.'} Az ékezetek nem számítanak.</p>${list.length > 1 ? `<div class="listbar"><span></span>${sortSel('tudastar-rend-kereses', srt, true)}</div>` : ''}
+    ${(() => { const nq = norm(q); const gs = nq ? S.data.glossary.filter(g => norm(g.term).includes(nq) || g.forms.some(f => norm(f).includes(nq))).slice(0, 6) : []; return gs.length ? `<div class="komphint" style="flex-direction:column;gap:calc(var(--k)*6px)"><b>Fogalomtár</b>${gs.map(g => `<div><a href="#/fogalomtar?g=${encodeURIComponent(g.id)}"><b>${esc(g.term)}</b></a> — ${esc(g.def.slice(0, 140))}${g.def.length > 140 ? '…' : ''}</div>`).join('')}</div>` : ''; })()}
     ${list.length ? entryListHTML(list, q) : ''}
     ${S.editor ? `<p style="margin:calc(var(--k)*18px) 0 0"><a class="btn" href="#/uj/${encodeURIComponent(q)}">${IC.plus('currentColor')}Új bejegyzés „${esc(q)}” címmel</a></p>` : ''}</div>`);
   wireSort();
@@ -1282,18 +1493,19 @@ async function viewEdit(id, newTitle, catId) {
     if (ex) { location.replace('#/szerk/' + encodeURIComponent(ex.id)); return; }
     e = { id: uid('b'), title: t, fields: [], category: catId && catById(catId) ? catId : S.data.settings.categories[0].id, tags: [], html: '', attachments: [], rev: 0 };
   }
-  S.ed = { id: e.id, isNew: !id, baseRev: id ? e.rev : 0, attachments: e.attachments.slice(), thumb: e.thumb || '', fields: e.fields && e.fields.length ? e.fields.map(f => ({ ...f })) : (!id ? (catById(e.category)?.fields || []).map(k => ({ k, v: '' })) : []), hash };
+  const KP = isKomp(e);
+  S.ed = { kind: KP ? 'komp' : '', id: e.id, isNew: !id, baseRev: id ? e.rev : 0, attachments: e.attachments.slice(), thumb: e.thumb || '', fields: e.fields && e.fields.length ? e.fields.map(f => ({ ...f })) : (!id ? (catById(e.category)?.fields || []).map(k => ({ k, v: '' })) : []), hash };
   S.dirty = false;
   const cats = S.data.settings.categories;
   app().innerHTML = `<div class="wrap">
     <main class="main" style="gap:calc(var(--k)*16px)">
-      <div class="edbar"><div class="t">${id ? 'Szerkesztés' : 'Új bejegyzés'}: <b id="edname">${esc(e.title || 'Névtelen')}</b></div><span id="edstatus" class="edstatus" role="status">Nincs változás</span>
+      <div class="edbar"><div class="t">${KP ? '◇ Komponens szerkesztése' : id ? 'Szerkesztés' : 'Új bejegyzés'}: <b id="edname">${esc(e.title || 'Névtelen')}</b></div><span id="edstatus" class="edstatus" role="status">Nincs változás</span>
         <a class="btn" id="cancelEd" href="${id ? '#/b/' + encodeURIComponent(id) : '#/'}">Mégse</a>
         <button class="btn dark" id="saveEd">${IC.check}Mentés</button></div>
-      <div id="lockwarn"></div>
+      <div id="lockwarn"></div>${KP ? `<div class="komphint">◇<span>Komponenst szerkesztesz: a mentés után <b>${kompUses(e.id).length} bejegyzésben</b> frissül.</span></div>` : ''}
       <div class="card edcard">
         ${!id && S.data.settings.templates.length ? `<div class="tplbar" id="tplbar"><span>Kezdés sablonból:</span><button type="button" data-tpl="" class="on">Üres</button>${S.data.settings.templates.map((t, i) => `<button type="button" data-tpl="${i}">${esc(t.name)}</button>`).join('')}</div>` : ''}
-        <div class="edtitle"><label for="f-title">Cím</label><input id="f-title" type="text" value="${esc(e.title)}" placeholder="A bejegyzés címe"></div>
+        <div class="edtitle"><label for="f-title">${KP ? 'A komponens neve' : 'Cím'}</label><input id="f-title" type="text" value="${esc(e.title)}" placeholder="A bejegyzés címe"></div>
         <div class="tb" role="toolbar" aria-label="Formázás">
           <button data-cmd="undo" aria-label="Visszavonás" title="Visszavonás (Ctrl+Z)" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
           <button data-cmd="redo" aria-label="Mégis" title="Mégis (Ctrl+Y)" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
@@ -1321,16 +1533,24 @@ async function viewEdit(id, newTitle, catId) {
           <button data-cmd="grid" title="Több kép rácsban">${IC.grid}Képrács</button>
           <button data-cmd="hasab" title="Hasábok: szöveg és kép egymás mellett">${IC.cols}Hasábok</button>
           <button data-cmd="table" title="Táblázat beszúrása">${IC.table}Táblázat</button>
+          <button data-cmd="find" title="Keresés és csere a bejegyzésben (Ctrl+H)">${IC.find}Keresés</button>
           <button data-cmd="insert" title="Doboz, lenyíló, fülek, videó, gomb, színminta, kód…" style="background:var(--linkbg);color:var(--link);font-weight:600">${IC.plus('#1F5FBF')}Beszúrás</button>
         </div>
         <div id="ed" class="content" contenteditable="true" spellcheck="true" lang="hu"></div>
       </div>
     </main>
-    <aside class="edside" aria-label="Bejegyzés beállításai">
+    <aside class="edside" aria-label="Bejegyzés beállításai">${KP ? `<div class="card"><b>Hol szerepel?</b><div class="hint" style="margin-top:calc(var(--k)*8px)">${kompUses(e.id).map(o => esc(o.title)).join('<br>') || 'Még sehol.'}</div></div>
+      <button class="btn danger" id="delEntry">${IC.trash}Komponens törlése</button></aside></div>
+    <input type="file" id="imgpick" accept="image/*" multiple hidden><input type="file" id="attpick" multiple hidden><input type="file" id="thumbpick" accept="image/*" hidden><input type="file" id="vidpick" accept="video/*" hidden><input type="file" id="gombpick" hidden>` : `
       <div class="card"><div style="font-size:calc(var(--k)*16px);font-weight:600;margin-bottom:calc(var(--k)*10px)">Borítókép</div><div id="thumbbox"></div></div>
       <div class="card" style="display:flex;flex-direction:column;gap:calc(var(--k)*18px)">
         <div><label class="f" for="f-cat">Kategória</label><select id="f-cat">${cats.map(c => `<option value="${esc(c.id)}" ${c.id === e.category ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
         <div><label class="f" for="f-tags">Címkék</label><input id="f-tags" type="text" value="${esc(e.tags.join(', '))}" placeholder="pl. lézer, színek"><div class="hint">Vesszővel elválasztva.</div></div>
+        <div><label class="f" for="f-alias">Más nevek</label><input id="f-alias" type="text" value="${esc((e.aliases || []).join(', '))}" placeholder="pl. Ruby, vágószoftver"><div class="hint">Ezekre keresve is megtalálható, és a rájuk mutató hivatkozások is ide vezetnek.</div></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:calc(var(--k)*14px)">
+        <div><label class="f" for="f-status">Állapot</label><select id="f-status"><option value="" ${!e.status ? 'selected' : ''}>Kész</option><option value="vazlat" ${e.status === 'vazlat' ? 'selected' : ''}>Vázlat — még készül</option><option value="elavult" ${e.status === 'elavult' ? 'selected' : ''}>Elavult — már nem így csináljuk</option></select></div>
+        <div><div class="f" style="font-size:calc(var(--k)*16px);font-weight:600">Ellenőrzés</div><div class="hint" style="margin:calc(var(--k)*4px) 0 calc(var(--k)*8px)">${id ? `Utoljára ellenőrizve: ${esc(fmtDay(lastRev(e)))}${e.reviewed && e.reviewed.by ? ' · ' + esc(e.reviewed.by) : ''}${isStale(e) ? ' — <b>felülvizsgálandó</b>' : ''}` : 'Új bejegyzés: mentéskor ellenőrzöttnek számít.'}</div>${id ? '<label style="display:flex;gap:calc(var(--k)*8px);align-items:flex-start;font-size:calc(var(--k)*16px)"><input type="checkbox" id="f-rev" style="margin-top:3px">Átnéztem: a tartalom naprakész</label>' : ''}</div>
       </div>
       <div class="card"><div style="font-size:calc(var(--k)*16px);font-weight:600;margin-bottom:calc(var(--k)*4px)">Adatok a „Röviden” dobozba</div><div class="hint" style="margin:0 0 calc(var(--k)*10px)">Pl. Gyártó → Munken. A kategóriában ezek szerint szűrni is lehet.</div><div id="fieldrows"></div><button type="button" class="btn small" id="f-add">${IC.plus('currentColor')}Új adat</button><datalist id="dl-keys"></datalist><datalist id="dl-vals"></datalist></div>
       <div class="card"><div class="f" style="font-size:calc(var(--k)*16px);font-weight:600;margin-bottom:calc(var(--k)*10px)">Mellékletek</div>
@@ -1345,7 +1565,7 @@ async function viewEdit(id, newTitle, catId) {
     <input type="file" id="attpick" multiple hidden>
     <input type="file" id="thumbpick" accept="image/*" hidden>
     <input type="file" id="vidpick" accept="video/*" hidden>
-    <input type="file" id="gombpick" hidden>`;
+    <input type="file" id="gombpick" hidden>`}`;
   document.title = (e.title || 'Új bejegyzés') + ' — szerkesztés';
   const ed = $('#ed');
   try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (x) {}
@@ -1379,22 +1599,26 @@ async function endEditSession() {
 }
 const PH_RULES = [
   ['.doboz > :only-child', 'Írd ide a szöveget…'], ['.lenyilo-cim', 'A lenyíló címe (erre kattintanak)'], ['.lenyilo-tart > :only-child', 'Ide jönnek a részletek…'],
-  ['.ful-cim', 'Fül neve'], ['.ful-tart > :only-child', 'A fül tartalma…'], ['.hasab > :only-child', 'Hasáb — írj ide, vagy szúrj be képet'],
+  ['.ful-cim', 'Fül neve'], ['.ful-tart > :only-child', 'A fül tartalma…'], ['.hasab > :only-child', 'Hasáb — írj ide, vagy szúrj be képet'], ['.lepes > p:only-of-type', 'Írd le ezt a lépést…'],
   ['thead th', 'Oszlop'], ['pre.kod', '// ide jön a kód'], ['pre.htmlblokk', '<p>Saját HTML</p>'], ['[data-hint]', '']
 ];
+const isKomp = e => !!e && e.kind === 'komp';
+const pages = () => S.data.entries.filter(e => !isKomp(e));
+const komps = () => S.data.entries.filter(isKomp).sort((a, b) => collator.compare(a.title, b.title));
+const kompUses = id => pages().filter(p => (p.html || '').includes('data-komp="' + id + '"'));
 const isBlank = el => !el.textContent.replace(/\u200b/g, '').trim() && !el.querySelector('img,figure,table,hr,.szin,pre,iframe,video');
 function updPh() {
   const ed = $('#ed'); if (!ed) return;
   const want = new Map();
-  PH_RULES.forEach(([sel, txt]) => $$(sel, ed).forEach(el => { if (el.matches('ul,ol,table,figure,div.doboz,div.lenyilo,div.fulek,div.hasabok') || el.closest('figure')) return; want.set(el, el.dataset.hint || txt || want.get(el)); }));
+  PH_RULES.forEach(([sel, txt]) => $$(sel, ed).forEach(el => { if (el.matches('ul,ol,table,figure,div.doboz,div.lenyilo,div.fulek,div.hasabok,div.lepesek,div.komp') || el.closest('div.komp') || (el.closest('figure') && !el.matches('figcaption[data-hint]'))) return; want.set(el, el.dataset.hint || txt || want.get(el)); }));
   $$('[data-ph]', ed).forEach(el => { if (!want.has(el) || !isBlank(el)) el.removeAttribute('data-ph'); });
   want.forEach((txt, el) => { if (txt && isBlank(el)) { if (el.dataset.ph !== txt) el.dataset.ph = txt; } else el.removeAttribute('data-ph'); });
 }
-function markDirty(typing) { updPh(); S.dirty = true; snap(!typing); scheduleDraft(); }
+function markDirty(typing) { updPh(); if (FR.open) { clearTimeout(FR.t); FR.t = setTimeout(frFind, 250); } S.dirty = true; snap(!typing); scheduleDraft(); }
 /* --- visszavonás / mégis --- */
 const H = { stack: [], i: -1, t: null };
-const DECO = '.kr-tools,.kr-ures,.kr-del,.kr-vid,.kr-mv,.kr-meret,.kr-cols';
-function histHTML() { const c = $('#ed').cloneNode(true); $$(DECO, c).forEach(x => x.remove()); $$('[contenteditable]', c).forEach(x => x.removeAttribute('contenteditable')); $$('.tsel,.lowlum', c).forEach(x => x.classList.remove('tsel', 'lowlum')); $$('[data-ph]', c).forEach(x => x.removeAttribute('data-ph')); $$('[class=""]', c).forEach(x => x.removeAttribute('class')); return c.innerHTML; }
+const DECO = '.kr-tools,.kr-ures,.kr-del,.kr-vid,.kr-mv,.kr-meret,.kr-cols,.kr-slot,.kr-kfej,.kr-ktart';
+function histHTML() { const c = $('#ed').cloneNode(true); $$(DECO, c).forEach(x => x.remove()); $$('[contenteditable]', c).forEach(x => x.removeAttribute('contenteditable')); $$('.tsel,.lowlum', c).forEach(x => x.classList.remove('tsel', 'lowlum')); $$('[data-ph]', c).forEach(x => x.removeAttribute('data-ph')); $$('.kr-pontmod', c).forEach(x => x.classList.remove('kr-pontmod')); $$('[class=""]', c).forEach(x => x.removeAttribute('class')); return c.innerHTML; }
 function textNodes(root) { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest(DECO) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let n; while ((n = w.nextNode())) out.push(n); return out; }
 function caretOffset() {
   const r = selRangeInEd(); if (!r) return null;
@@ -1426,7 +1650,7 @@ const DRAFT_DIR = ['adatok', 'piszkozatok'];
 function setStatus(k, t) { const el = $('#edstatus'); if (!el) return; el.className = 'edstatus ' + k; el.textContent = t; }
 function scheduleDraft() { if (!S.ed) return; setStatus('dirty', '● Nem mentett változások'); clearTimeout(S.ed.draftT); S.ed.draftT = setTimeout(saveDraft, 4000); }
 function collectDraft() {
-  return { id: S.ed.id, title: $('#f-title').value.trim(), category: $('#f-cat').value, tags: $('#f-tags').value.split(',').map(t => t.trim()).filter(Boolean), html: editorHTML(), attachments: S.ed.attachments.slice(), thumb: S.ed.thumb || '', fields: S.ed.fields.map(f => ({ k: f.k.trim(), v: f.v.trim() })).filter(f => f.k) };
+  return { id: S.ed.id, aliases: $('#f-alias') ? $('#f-alias').value.split(',').map(t => t.trim()).filter(Boolean) : [], status: $('#f-status') ? $('#f-status').value : '', title: $('#f-title').value.trim(), category: $('#f-cat') ? $('#f-cat').value : '', tags: $('#f-tags') ? $('#f-tags').value.split(',').map(t => t.trim()).filter(Boolean) : [], html: editorHTML(), attachments: S.ed.attachments.slice(), thumb: S.ed.thumb || '', fields: S.ed.fields.map(f => ({ k: f.k.trim(), v: f.v.trim() })).filter(f => f.k) };
 }
 async function saveDraft() {
   if (!S.ed || !S.dirty || !S.dir) return;
@@ -1456,8 +1680,10 @@ async function offerDraft(e, isNew) {
   if (isNew && x.id !== S.ed.id) { S.ed.id = x.id; }
   S.ed.baseRev = isNew ? 0 : d.baseRev;
   $('#f-title').value = x.title || ''; $('#edname').textContent = x.title || 'Névtelen';
-  if (x.category && catById(x.category)) $('#f-cat').value = x.category;
-  $('#f-tags').value = (x.tags || []).join(', ');
+  if (x.category && catById(x.category) && $('#f-cat')) $('#f-cat').value = x.category;
+  if ($('#f-tags')) $('#f-tags').value = (x.tags || []).join(', ');
+  if ($('#f-alias')) $('#f-alias').value = (x.aliases || []).join(', ');
+  if ($('#f-status')) $('#f-status').value = x.status || '';
   S.ed.fields = (x.fields || []).map(f => ({ ...f })); S.ed.attachments = (x.attachments || []).slice(); S.ed.thumb = x.thumb || '';
   $('#ed').innerHTML = sanitizeHTML(x.html) || '<p><br></p>';
   decorateEditor(); renderFields(); renderAtt(); renderThumb();
@@ -1500,6 +1726,9 @@ function popAt(html) {
   return { pop, close };
 }
 const INS = [
+  ['lepesek', 'i_steps', 'Lépések', 'Számozott lépések, lépésenként képpel'],
+  ['jorossz', 'i_jr', 'Jó / Rossz', 'Két kép egymás mellett: így jó, így ne'],
+  ['komp', 'i_komp', 'Komponens', 'Újrahasznosítható tartalom — mindenhol frissül'],
   ['doboz', 'i_box', 'Figyelmeztető doboz', 'Figyelem, Tipp, Tilos vagy Infó'],
   ['lenyilo', 'i_fold', 'Lenyíló szakasz', 'Kattintásra nyíló részletek'],
   ['fulek', 'i_tabs', 'Fülek', 'Pl. gépenként külön fül'],
@@ -1543,7 +1772,7 @@ function openColorPop(kind) {
 const SLASH = [
   ['h2', null, 'Címsor', 'nagy cim heading'], ['h3', null, 'Alcím', 'kis cim'], ['p', null, 'Normál szöveg', 'bekezdes'],
   ['ul', 'ul', 'Felsorolás', 'lista pontok'], ['ol', 'ol', 'Számozott lista', 'lista szamok'], ['check', 'checklist', 'Pipálós lista', 'ellenorzo checklist'],
-  ['kep', 'img', 'Kép', 'kep foto image egy'], ['grid', 'grid', 'Képrács', 'kepek foto racs galeria'], ['hasab', 'cols', 'Hasábok', 'oszlop egymas mellett columns'], ['table', 'table', 'Táblázat', 'tabla excel'], ['elink', null, 'Hivatkozás bejegyzésre', 'link'],
+  ['kep', 'img', 'Kép', 'kep foto image egy'], ['grid', 'grid', 'Képrács', 'kepek foto racs galeria'], ['hasab', 'cols', 'Hasábok', 'oszlop egymas mellett columns'], ['lepesek', 'i_steps', 'Lépések', 'lepes lepesek step folyamat'], ['komp', 'i_komp', 'Komponens', 'komponens ujrahasznosithato snippet sablon'], ['jorossz', 'i_jr', 'Jó / Rossz', 'jo rossz pelda helyes hibas'], ['table', 'table', 'Táblázat', 'tabla excel'], ['elink', null, 'Hivatkozás bejegyzésre', 'link'],
   ['doboz', 'i_box', 'Figyelmeztető doboz', 'figyelem tipp tilos info'], ['lenyilo', 'i_fold', 'Lenyíló szakasz', 'reszletek'], ['fulek', 'i_tabs', 'Fülek', 'ful tabs'],
   ['video', 'i_video', 'Videó', 'youtube film'], ['gomb', 'i_btn', 'Letöltés gomb', 'gomb letoltes button'], ['szin', 'i_swatch', 'Színminta', 'szin color lezer'],
   ['kod', 'i_code', 'Kód', 'script szkript code'], ['html', 'i_html', 'HTML-blokk', 'html'], ['quote', 'i_quote', 'Kiemelt bekezdés', 'idezet'], ['hr', 'i_hr', 'Elválasztó vonal', 'vonal'],
@@ -1724,13 +1953,15 @@ function showBlockBar(blk, node, rect) {
   if (blk.classList.contains('doboz')) bb.innerHTML = Object.entries(BOX).map(([k, v]) => `<button type="button" data-b="t:${k}" class="${blk.dataset.tipus === k ? 'on' : ''}">${v.label}</button>`).join('') + '<button type="button" data-b="unwrap" class="d">Doboz megszüntetése</button>';
   else if (blk.classList.contains('lenyilo')) bb.innerHTML = '<span class="lab">Lenyíló szakasz</span><button type="button" data-b="unwrap" class="d">Megszüntetés</button>';
   else if (blk.classList.contains('fulek')) bb.innerHTML = '<span class="lab">Fülek</span><button type="button" data-b="tab+">+ Új fül</button><button type="button" data-b="tab-">Ez a fül törlése</button><button type="button" data-b="unwrap" class="d">Fülek megszüntetése</button>';
+  else if (blk.classList.contains('lepesek')) bb.innerHTML = `<span class="lab">Lépések (${blk.querySelectorAll(':scope > .lepes').length})</span><button type="button" data-b="lep+">+ Lépés</button><button type="button" data-b="lepup" aria-label="Lépés feljebb">↑</button><button type="button" data-b="lepdn" aria-label="Lépés lejjebb">↓</button><button type="button" data-b="lepimg">Kép a lépéshez</button><button type="button" data-b="lep-">− Ez a lépés</button><button type="button" data-b="unwrap" class="d">Megszüntetés</button>`;
   else if (blk.classList.contains('hasabok')) bb.innerHTML = `<span class="lab">Hasábok (${blk.querySelectorAll(':scope > .hasab').length})</span><button type="button" data-b="col+">+ Hasáb</button><button type="button" data-b="col-">− Ez a hasáb</button><button type="button" data-b="coleq">Egyenlő szélesség</button><button type="button" data-b="unwrap" class="d">Hasábok megszüntetése</button>`;
   else bb.innerHTML = `<span class="lab">${blk.classList.contains('htmlblokk') ? 'HTML-blokk' : 'Kód'}</span><button type="button" data-b="del" class="d">Törlés</button>`;
   $$('button', bb).forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => blockAct(b.dataset.b, blk, node); });
-  placeFloat(bb, blk.classList.contains('hasabok') ? blk.getBoundingClientRect() : rect, false);
+  placeFloat(bb, blk.matches('.hasabok,.lepesek') ? blk.getBoundingClientRect() : rect, false);
 }
 function blockAct(act, blk, node) {
   if (blk.classList.contains('hasabok')) return hasabAct(act, blk, node);
+  if (blk.classList.contains('lepesek')) return lepesAct(act, blk, node);
   if (act.startsWith('t:')) blk.dataset.tipus = act.slice(2);
   else if (act === 'del') { const pp = mk('p'); pp.innerHTML = '<br>'; blk.replaceWith(pp); caretTo(pp, true); }
   else if (act === 'tab+') { const u = mk('div', 'ful'); u.innerHTML = '<div class="ful-cim"><br></div><div class="ful-tart"><p><br></p></div>'; blk.append(u); caretTo(u.firstChild, true); }
@@ -1773,7 +2004,7 @@ async function saveAsTemplate() {
     toast('Sablon mentve: ' + name);
   } catch (e) { alertModal('Nem sikerült', `<p>${esc(e.message)}</p>`); }
 }
-function firstEditorImg() { const i = $('#ed figure.kepracs img,#ed figure.egykep img'); return i ? i.getAttribute('src') : ''; }
+function firstEditorImg() { const i = $('#ed figure.kepracs img,#ed figure.egykep img,#ed figure.jorossz img'); return i ? i.getAttribute('src') : ''; }
 function renderThumb() {
   const box = $('#thumbbox'); if (!box) return;
   if (S.ed.thumb) {
@@ -1807,6 +2038,7 @@ async function setThumb(file) {
   catch (e) { toast('Nem sikerült menteni a képet: ' + e.message, 6000); }
 }
 function renderAtt() {
+  if (!$('#attlist')) return;
   $('#attlist').innerHTML = S.ed.attachments.map((a, i) => `<div class="attrow">${IC.file}<a href="mellekletek/${encodeURIComponent(a.file)}" target="_blank" rel="noopener">${esc(a.name)}</a><button class="x" data-i="${i}" aria-label="${esc(a.name)} eltávolítása" title="Eltávolítás">×</button></div>`).join('');
   $$('#attlist .x').forEach(b => b.onclick = () => { S.ed.attachments.splice(+b.dataset.i, 1); markDirty(); renderAtt(); });
 }
@@ -1838,7 +2070,7 @@ function decorateGrid(f) {
     fc.contentEditable = 'true';
     const d = document.createElement('button'); d.type = 'button'; d.className = 'kr-del'; d.dataset.act = 'rm'; d.setAttribute('aria-label', 'Kép eltávolítása'); d.title = 'Kép eltávolítása'; d.textContent = '×';
     const mv = mk('div', 'kr-mv'); const isFirst = !(k.previousElementSibling && k.previousElementSibling.classList.contains('kep')), isLast = !(k.nextElementSibling && k.nextElementSibling.classList.contains('kep'));
-    mv.innerHTML = `<button type="button" data-act="kl" aria-label="Kép előrébb" title="Előrébb" ${isFirst ? 'disabled' : ''}>◀</button><button type="button" data-act="kr" aria-label="Kép hátrébb" title="Hátrébb" ${isLast ? 'disabled' : ''}>▶</button>`;
+    mv.innerHTML = `<button type="button" data-act="kl" aria-label="Kép előrébb" title="Előrébb" ${isFirst ? 'disabled' : ''}>◀</button><button type="button" data-act="iedit" aria-label="Kép vágása, forgatása" title="Vágás, forgatás">✎</button><button type="button" data-act="kr" aria-label="Kép hátrébb" title="Hátrébb" ${isLast ? 'disabled' : ''}>▶</button>`;
     k.append(mv); k.draggable = true;
     k.append(d);
   });
@@ -1849,6 +2081,8 @@ function decorateEditor() {
   $$('figure.kepracs', ed).forEach(decorateGrid);
   $$('figure.video', ed).forEach(decorateVideo);
   $$('figure.egykep', ed).forEach(decorateSingle);
+  $$('figure.jorossz', ed).forEach(decorateJR);
+  $$('div.komp', ed).forEach(decorateKomp);
   $$('div.hasabok', ed).forEach(applyColW);
   $$('table', ed).forEach(applyTableW);
   $$('span.szin', ed).forEach(x => { x.contentEditable = 'false'; x.style.background = x.dataset.szin; x.title = (x.dataset.nev ? x.dataset.nev + ' — ' : '') + x.dataset.szin; });
@@ -1871,12 +2105,16 @@ function decorateSingle(f) {
     <span class="step">Méret ${seg('w', [[25, '25%'], [50, '50%'], [75, '75%'], [100, 'Teljes', 'Teljes szélesség']], w)}${[25, 50, 75, 100].includes(w) ? '' : `<span class="v">${w}%</span>`}</span>
     <span class="step">Hely ${seg('hely', [['l', 'Bal', 'Balra'], ['c', 'Közép', 'Középre'], ['r', 'Jobb', 'Jobbra']], h, w === 100)}</span>
     <label><input type="checkbox" data-act="cap" ${capOn ? 'checked' : ''}>Képaláírás</label>
+    ${k ? `<button type="button" data-act="pmod" class="${f.classList.contains('kr-pontmod') ? 'on' : ''}" title="Számozott pontok a képen — kattints a képre a pont helyén">● Pontok</button><button type="button" data-act="iedit" title="Vágás és forgatás">✎ Vágás, forgatás</button>` : ''}
     <button type="button" class="add" data-act="add">${IC.img}${k ? 'Csere' : 'Kép kiválasztása'}</button>
     <button type="button" class="ib sp" data-act="del" aria-label="Kép törlése" title="Kép törlése">${IC.trash}</button>`;
   f.prepend(t);
   if (k) {
     const fc = $('figcaption', k) || k.appendChild(document.createElement('figcaption'));
     fc.contentEditable = 'true';
+    $$('.kr-box', k).forEach(x => x.replaceWith(...x.childNodes));
+    const im = $(':scope > img', k);
+    if (im) { const box = mk('div', 'kr-box'); im.before(box); box.append(im, ...$$(':scope > span.pont', k)); $$('span.pont', box).forEach((p, i) => { p.title = (i + 1) + '. ' + (p.textContent || '(üres)'); p.classList.toggle('ures', !p.textContent.trim()); p.style.left = p.dataset.x + '%'; p.style.top = p.dataset.y + '%'; }); }
     const hd = mk('span', 'kr-meret'); hd.title = 'Húzd a kép átméretezéséhez'; hd.setAttribute('aria-hidden', 'true'); k.append(hd);
   } else { const u = document.createElement('button'); u.type = 'button'; u.className = 'kr-ures'; u.dataset.act = 'add'; u.innerHTML = `${IC.plus('#5E5A53')}Kép kiválasztása<small>vagy húzd ide</small>`; f.append(u); }
 }
@@ -1886,6 +2124,8 @@ function singleAct(btn, f) {
   else if (act === 'hely') { if (btn.dataset.v === 'c') delete f.dataset.hely; else f.dataset.hely = btn.dataset.v; }
   else if (act === 'cap') { f.dataset.captions = btn.checked ? '1' : '0'; markDirty(); return; }
   else if (act === 'add') { S.pendingGrid = f; $('#imgpick').click(); return; }
+  else if (act === 'pmod') { f.classList.toggle('kr-pontmod'); if (f.classList.contains('kr-pontmod')) toast('Kattints a képre ott, ahová pontot szeretnél. A pontokat húzással mozgathatod, kattintással szerkesztheted.', 5000); }
+  else if (act === 'iedit') { const im = $('.kep img', f); if (im) editImage(im).then(r => { if (r) { remapPoints(f, r); decorateSingle(f); markDirty(); } }); return; }
   else if (act === 'del') { confirmModal('Törlöd a képet?', '<p>A kép kikerül ebből a bejegyzésből (a NAS-on megmarad).</p>', 'Törlés', true).then(y => { if (y) { f.remove(); markDirty(); } }); return; }
   else return;
   decorateSingle(f); markDirty();
@@ -1993,9 +2233,176 @@ function hasabAct(act, box, node) {
   }
   markDirty(); setTimeout(updateFloats, 0);
 }
+/* --- pontok a képen --- */
+function pontPop(f, sp, isNew) {
+  hideFloats();
+  const n = $$('span.pont', f).indexOf(sp) + 1;
+  const pop = mk('div', 'float'); pop.id = 'linkpop';
+  pop.innerHTML = `<div class="lbl" style="padding:0 0 calc(var(--k)*6px)">${n}. pont — mit jelöl?</div><div class="box"><input id="pt-t" type="text" value="${esc(sp.textContent)}" placeholder="pl. Vészleállító gomb" maxlength="300"></div><div style="display:flex;gap:calc(var(--k)*10px);margin-top:calc(var(--k)*10px)"><button type="button" class="btn small dark" data-p="ok">Kész</button><button type="button" class="btn small danger" data-p="del">Pont törlése</button></div>`;
+  placeFloat(pop, sp.getBoundingClientRect(), true);
+  const inp = $('#pt-t', pop); inp.focus(); inp.select();
+  const done = del => { document.removeEventListener('mousedown', out, true); pop.remove(); if (del || (isNew && !inp.value.trim())) sp.remove(); else sp.textContent = inp.value.trim(); decorateSingle(f); markDirty(); };
+  const out = ev => { if (!pop.contains(ev.target)) done(false); };
+  setTimeout(() => document.addEventListener('mousedown', out, true), 0);
+  inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); done(false); } if (ev.key === 'Escape') { ev.preventDefault(); done(isNew); } });
+  $('[data-p=ok]', pop).onclick = () => done(false); $('[data-p=del]', pop).onclick = () => done(true);
+}
+function pontDown(ev) {
+  const sp = ev.target.closest && ev.target.closest('#ed span.pont'), box = ev.target.closest && ev.target.closest('#ed .kr-box');
+  if (!box) return false;
+  const f = box.closest('figure.egykep'), r = box.getBoundingClientRect();
+  if (sp) {
+    ev.preventDefault(); ev.stopPropagation();
+    const x0 = ev.clientX, y0 = ev.clientY; let moved = false;
+    const mv = e => { if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 3) moved = true; if (!moved) return; const x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), y = Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)); sp.dataset.x = Math.round(x * 10) / 10; sp.dataset.y = Math.round(y * 10) / 10; sp.style.left = sp.dataset.x + '%'; sp.style.top = sp.dataset.y + '%'; };
+    const up = () => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); if (moved) markDirty(); else pontPop(f, sp, false); };
+    document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+    return true;
+  }
+  if (f.classList.contains('kr-pontmod') && ev.target.tagName === 'IMG') {
+    ev.preventDefault(); ev.stopPropagation();
+    const p = document.createElement('span'); p.className = 'pont';
+    p.dataset.x = Math.round((ev.clientX - r.left) / r.width * 1000) / 10; p.dataset.y = Math.round((ev.clientY - r.top) / r.height * 1000) / 10;
+    p.style.left = p.dataset.x + '%'; p.style.top = p.dataset.y + '%'; box.append(p);
+    setTimeout(() => pontPop(f, p, true), 0);
+    return true;
+  }
+  return false;
+}
+function remapPoints(f, r) {
+  $$('span.pont', f).forEach(p => {
+    let x = +p.dataset.x / 100, y = +p.dataset.y / 100;
+    for (let i = 0; i < r.rot; i++) { const nx = 1 - y; y = x; x = nx; }
+    x = (x - r.crop.x) / r.crop.w; y = (y - r.crop.y) / r.crop.h;
+    if (x < 0 || x > 1 || y < 0 || y > 1) { p.remove(); return; }
+    p.dataset.x = Math.round(x * 1000) / 10; p.dataset.y = Math.round(y * 1000) / 10;
+  });
+}
+
+/* --- egyszerű képszerkesztő: vágás, forgatás --- */
+async function editImage(img) {
+  const src = img.getAttribute('src') || '';
+  if (!/^kepek\//.test(src)) { toast('Csak a NAS-ra feltöltött képek szerkeszthetők.'); return null; }
+  let file;
+  try { const fh = await (await pathDir(['kepek'], false)).getFileHandle(decodeURIComponent(src.slice(6))); file = await fh.getFile(); }
+  catch (e) { toast('A képfájl nem olvasható: ' + e.message, 6000); return null; }
+  let bmp; try { bmp = await createImageBitmap(file); } catch (e) { toast('Ezt a képformátumot nem tudom szerkeszteni.', 5000); return null; }
+  const st = { rot: 0, crop: { x: 0, y: 0, w: 1, h: 1 } };
+  return modal(`<h2>Kép vágása, forgatása</h2><div class="imged">
+      <div class="row"><button type="button" class="btn small" data-e="l">⟲ Balra</button><button type="button" class="btn small" data-e="r">⟳ Jobbra</button><button type="button" class="btn small" data-e="reset">Vágás törlése</button><span class="muted" style="font-size:calc(var(--k)*15px)">Húzz egy téglalapot a képen a vágáshoz. A téglalap belsejét húzva mozgathatod.</span></div>
+      <div class="cv"><canvas id="iecv"></canvas></div>
+      <p class="muted" style="margin:0;font-size:calc(var(--k)*14px)">Az eredeti kép megmarad a NAS-on, a vágott változat új fájlként mentődik.</p>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-v="">Mégse</button><button type="button" class="btn dark" data-e="save">${IC.check}Mentés</button></div></div>`, (m, done) => {
+    m.querySelector('.dlg').style.width = 'min(calc(var(--k)*900px), calc(100vw - 32px))';
+    const cv = $('#iecv', m), g = cv.getContext('2d');
+    const dims = () => st.rot % 2 ? [bmp.height, bmp.width] : [bmp.width, bmp.height];
+    let sc = 1;
+    const drawRot = (ctx, W, H) => { ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(st.rot * Math.PI / 2); const [w, h] = st.rot % 2 ? [H, W] : [W, H]; ctx.drawImage(bmp, -w / 2, -h / 2, w, h); ctx.restore(); };
+    const draw = () => {
+      const [W, H] = dims(); sc = Math.min(1, 840 / W, 460 / H);
+      cv.width = Math.round(W * sc); cv.height = Math.round(H * sc);
+      drawRot(g, cv.width, cv.height);
+      const c = st.crop, x = c.x * cv.width, y = c.y * cv.height, w = c.w * cv.width, h = c.h * cv.height;
+      if (c.w < 1 || c.h < 1) { g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.rect(0, 0, cv.width, cv.height); g.rect(x, y, w, h); g.fill('evenodd'); }
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.setLineDash([6, 4]); g.strokeRect(x + 1, y + 1, w - 2, h - 2); g.setLineDash([]);
+    };
+    draw();
+    const pos = e => { const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; };
+    cv.addEventListener('mousedown', e => {
+      e.preventDefault(); const [x0, y0] = pos(e), c0 = { ...st.crop };
+      const inside = (c0.w < 1 || c0.h < 1) && x0 > c0.x && x0 < c0.x + c0.w && y0 > c0.y && y0 < c0.y + c0.h;
+      const mv = ev => { const [x, y] = pos(ev);
+        if (inside) { st.crop.x = Math.max(0, Math.min(1 - c0.w, c0.x + x - x0)); st.crop.y = Math.max(0, Math.min(1 - c0.h, c0.y + y - y0)); }
+        else { st.crop = { x: Math.min(x, x0), y: Math.min(y, y0), w: Math.max(0.02, Math.abs(x - x0)), h: Math.max(0.02, Math.abs(y - y0)) }; }
+        draw(); };
+      const up = () => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); if (st.crop.w < 0.04 || st.crop.h < 0.04) { st.crop = { x: 0, y: 0, w: 1, h: 1 }; draw(); } };
+      document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+    });
+    $$('[data-e]', m).forEach(b => b.onclick = async () => {
+      const a = b.dataset.e;
+      if (a === 'l' || a === 'r') { const c = st.crop; st.crop = a === 'r' ? { x: 1 - c.y - c.h, y: c.x, w: c.h, h: c.w } : { x: c.y, y: 1 - c.x - c.w, w: c.h, h: c.w }; st.rot = (st.rot + (a === 'r' ? 1 : 3)) % 4; draw(); return; }
+      if (a === 'reset') { st.crop = { x: 0, y: 0, w: 1, h: 1 }; draw(); return; }
+      if (a === 'save') {
+        if (!st.rot && st.crop.w >= 1 && st.crop.h >= 1) { done(null); return; }
+        b.disabled = true; b.lastChild.textContent = 'Mentés…';
+        try {
+          const [W, H] = dims(), full = document.createElement('canvas'); full.width = W; full.height = H; drawRot(full.getContext('2d'), W, H);
+          const c = st.crop, out = document.createElement('canvas'); out.width = Math.max(1, Math.round(c.w * W)); out.height = Math.max(1, Math.round(c.h * H));
+          out.getContext('2d').drawImage(full, c.x * W, c.y * H, out.width, out.height, 0, 0, out.width, out.height);
+          const png = file.type === 'image/png', blob = await new Promise(r => out.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.9));
+          const nf = new File([blob], (file.name.replace(/^[a-z0-9]+-/, '').replace(/\.[^.]+$/, '') || 'kep') + '-szerk' + (png ? '.png' : '.jpg'), { type: blob.type });
+          const name = await saveUpload('kepek', nf);
+          img.setAttribute('src', 'kepek/' + name);
+          done({ rot: st.rot, crop: { ...st.crop } });
+        } catch (e) { b.disabled = false; b.lastChild.textContent = 'Mentés'; toast('Nem sikerült menteni: ' + e.message, 6000); }
+      }
+    });
+  });
+}
+
+/* --- jó / rossz --- */
+function newJR() { const f = document.createElement('figure'); f.className = 'jorossz'; f.dataset.captions = '1'; f.innerHTML = '<div class="kep"></div><div class="kep"></div>'; return f; }
+function decorateJR(f) {
+  $$('.kr-tools,.kr-ures,.kr-del,.kr-mv,.kr-slot', f).forEach(x => x.remove());
+  f.contentEditable = 'false';
+  const slots = $$(':scope > .kep', f); while (slots.length < 2) { const k = mk('div', 'kep'); f.append(k); slots.push(k); }
+  const t = mk('div', 'kr-tools');
+  t.innerHTML = `<span class="nm">Jó / Rossz</span><label><input type="checkbox" data-act="cap" ${f.dataset.captions !== '0' ? 'checked' : ''}>Képaláírások</label><button type="button" data-act="swap" title="A két oldal cseréje">⇄ Oldalak cseréje</button><button type="button" class="ib sp" data-act="del" aria-label="Jó / Rossz blokk törlése" title="Blokk törlése">${IC.trash}</button>`;
+  f.prepend(t);
+  slots.forEach((k, i) => {
+    const im = $(':scope > img', k);
+    if (!$(':scope > figcaption', k)) k.append(document.createElement('figcaption'));
+    const fc = $(':scope > figcaption', k); fc.contentEditable = 'true'; fc.dataset.hint = i ? 'Mi a hiba ezen?' : 'Mitől jó ez?';
+    if (im) { const sl = mk('div', 'kr-slot'); sl.innerHTML = `<button type="button" data-act="jadd">Csere</button><button type="button" data-act="jedit">✎ Vágás, forgatás</button><button type="button" data-act="jrm">Kép törlése</button>`; k.append(sl); }
+    else { const u = mk('button', 'kr-ures'); u.type = 'button'; u.dataset.act = 'jadd'; u.innerHTML = `${IC.plus('#5E5A53')}${i ? 'Rossz' : 'Jó'} példa képe<small>vagy húzd ide</small>`; k.prepend(u); }
+  });
+  updPh();
+}
+function jrAct(btn, f) {
+  const act = btn.dataset.act, k = btn.closest('.kep');
+  if (act === 'cap') { f.dataset.captions = btn.checked ? '1' : '0'; markDirty(); return; }
+  if (act === 'jadd') { S.pendingGrid = f; S.pendingSlot = k; $('#imgpick').click(); return; }
+  if (act === 'jedit') { const im = $('img', k); if (im) editImage(im).then(r => { if (r) { decorateJR(f); markDirty(); } }); return; }
+  if (act === 'jrm') { const im = $('img', k); if (im) im.remove(); }
+  if (act === 'swap') { const s2 = $$(':scope > .kep', f); if (s2.length === 2) s2[1].after(s2[0]); }
+  if (act === 'del') { confirmModal('Törlöd a Jó / Rossz blokkot?', '<p>A képek a NAS-on megmaradnak.</p>', 'Törlés', true).then(y => { if (y) { f.remove(); markDirty(); } }); return; }
+  decorateJR(f); markDirty();
+}
+
+/* --- lépések --- */
+function newSteps(n = 3) { const d = mk('div', 'lepesek'); d.innerHTML = Array.from({ length: n }, () => '<div class="lepes"><p><br></p></div>').join(''); return d; }
+function lepesAct(act, box, node) {
+  const steps = $$(':scope > .lepes', box), cur = node.closest('.lepes') || steps[steps.length - 1];
+  if (act === 'lep+') { const s2 = mk('div', 'lepes'); s2.innerHTML = '<p><br></p>'; cur.after(s2); caretTo(s2.firstChild, true); }
+  else if (act === 'lep-') {
+    if (steps.length <= 1) { toast('Ez az utolsó lépés. Ha az egész blokk nem kell, használd a „Lépések megszüntetése” gombot.', 4500); return; }
+    const nb = cur.previousElementSibling || cur.nextElementSibling; cur.remove(); caretTo(nb.lastElementChild || nb, false);
+  } else if (act === 'lepup' || act === 'lepdn') { const o = act === 'lepup' ? cur.previousElementSibling : cur.nextElementSibling; if (!o) return; if (act === 'lepup') o.before(cur); else o.after(cur); caretTo(cur.firstElementChild || cur, true); }
+  else if (act === 'lepimg') {
+    if ($(':scope > figure.egykep', cur)) { toast('Ennek a lépésnek már van képe — a kép eszköztárában cserélheted.'); return; }
+    const f = newSingle(); cur.append(f); decorateSingle(f); S.pendingGrid = f; $('#imgpick').click();
+  } else if (act === 'unwrap') {
+    const ol = document.createElement('ol'); const rest = [];
+    steps.forEach(st => { const li = document.createElement('li'); const ps = $$(':scope > p', st); li.innerHTML = ps.map(p => p.innerHTML).join('<br>') || '<br>'; ol.append(li); $$(':scope > :not(p)', st).forEach(x => rest.push(x)); });
+    box.replaceWith(ol, ...rest); caretTo(ol.firstChild, true);
+  }
+  markDirty(); setTimeout(updateFloats, 0);
+}
 async function addImages(f, files) {
   files = [...files].filter(x => /^image\//.test(x.type));
   if (!files.length) return;
+  if (f.classList.contains('jorossz')) {
+    const slots = $$(':scope > .kep', f); let k = S.pendingSlot && f.contains(S.pendingSlot) ? S.pendingSlot : (slots.find(x => !$('img', x)) || slots[0]); S.pendingSlot = null;
+    toast('Kép másolása a NAS-ra…', 60000);
+    try {
+      for (const file of files.slice(0, 2)) {
+        const name = await saveUpload('kepek', file); let im = $(':scope > img', k); if (!im) { im = mk('img'); k.prepend(im); } im.src = 'kepek/' + name; im.alt = '';
+        const nx = slots.find(x => x !== k && !$('img', x)); if (!nx) break; k = nx;
+      }
+      decorateJR(f); markDirty(); if (!S.ed.thumb) renderThumb(); toast('Kép hozzáadva');
+    } catch (e) { toast('Hiba a kép mentésénél: ' + e.message, 6000); }
+    return;
+  }
   if (f.classList.contains('egykep')) {
     toast('Kép másolása a NAS-ra…', 60000);
     try {
@@ -2024,8 +2431,8 @@ function insertBlock(node) {
   if (sel.rangeCount) {
     const r = sel.getRangeAt(0);
     if (ed.contains(r.startContainer)) {
-      const cont = nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart,.hasab');
-      if (cont && ed.contains(cont) && !node.matches('.fulek,.lenyilo,.hasabok')) base = cont;
+      const cont = nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart,.hasab,.lepes');
+      if (cont && ed.contains(cont) && !node.matches('.fulek,.lenyilo,.hasabok,.lepesek')) base = cont;
       if (r.startContainer === base) ref = base.childNodes[Math.max(0, r.startOffset - 1)] || null;
       else { let n = r.startContainer; while (n && n.parentNode !== base) n = n.parentNode; ref = n; }
     }
@@ -2169,7 +2576,7 @@ function updateFloats() {
   const old = ['selbar', 'tblbar', 'blkbar', 'movebar', 'linkbar'].map(i => document.getElementById(i)); old.forEach(x => x && x.remove());
   if (!r) return;
   const node = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode;
-  const fig = node.closest('figure.kepracs,figure.video,figure.egykep');
+  const fig = node.closest('figure.kepracs,figure.video,figure.egykep,figure.jorossz');
   if (fig && (r.collapsed || !node.closest('figcaption') || fig.matches('.video'))) return;
   const mb = blockOf(node); if (mb) showMoveBar(mb);
   const lk = r.collapsed && node.closest('a');
@@ -2193,7 +2600,7 @@ function updateFloats() {
     placeFloat(tb, cell.closest('table').getBoundingClientRect(), false);
     return;
   }
-  if (r.collapsed) { const blk = node.closest('.doboz,.lenyilo,.fulek,pre,.hasabok'); if (blk && $('#ed').contains(blk)) showBlockBar(blk, node, caretRect(r)); return; }
+  if (r.collapsed) { const blk = node.closest('.doboz,.lenyilo,.fulek,pre,.hasabok,.lepesek'); if (blk && $('#ed').contains(blk)) showBlockBar(blk, node, caretRect(r)); return; }
   const inLink = node.closest('a') || (r.cloneContents().querySelector && r.cloneContents().querySelector('a'));
   const sb = document.createElement('div'); sb.id = 'selbar'; sb.className = 'float'; sb.setAttribute('role', 'toolbar'); sb.setAttribute('aria-label', 'Kijelölés');
   sb.innerHTML = `<button data-s="bold" aria-label="Félkövér" style="font-size:calc(var(--k)*19px)">B</button><button data-s="italic" aria-label="Dőlt" style="font-style:italic;font-family:Georgia,serif;font-size:calc(var(--k)*19px)">I</button><button data-s="underline" aria-label="Aláhúzott" style="text-decoration:underline;font-size:calc(var(--k)*19px)">U</button><button data-s="fg" aria-label="Szövegszín" title="Szövegszín" style="font-size:calc(var(--k)*19px);text-decoration:underline;text-decoration-color:#E5484D;text-decoration-thickness:3px">A</button><button data-s="bg" aria-label="Kiemelés" title="Kiemelő" style="font-size:calc(var(--k)*17px)"><span style="background:#FFE066;color:#1D1C1A;padding:0 calc(var(--k)*4px);border-radius:3px">ab</span></button><span class="sep"></span>
@@ -2337,6 +2744,10 @@ function toolbarCmd(cmd) {
     case 'elink': { const r = selRangeInEd(); openLinkPop('entry', r && !r.collapsed ? r.toString().trim() : ''); break; }
     case 'url': openLinkPop('url'); break;
     case 'unlink': unlinkSel(); break;
+    case 'komp': openKompPicker(); break;
+    case 'find': frOpen(); break;
+    case 'lepesek': { const d = newSteps(3); insertBlock(d); caretTo($('.lepes p', d), true); break; }
+    case 'jorossz': { const f = newJR(); insertBlock(f); decorateJR(f); break; }
     case 'kep': { const f = newSingle(); insertBlock(f); decorateSingle(f); S.pendingGrid = f; $('#imgpick').click(); break; }
     case 'hasab': { const d = mk('div', 'hasabok'); d.innerHTML = '<div class="hasab"><p><br></p></div><div class="hasab"><p><br></p></div>'; insertBlock(d); applyColW(d); caretTo(d.firstChild.firstChild, true); break; }
     case 'grid': { const f = newGrid(3, 1); insertBlock(f); decorateGrid(f); S.pendingGrid = f; $('#imgpick').click(); break; }
@@ -2362,6 +2773,8 @@ function toolbarCmd(cmd) {
 function gridAct(btn) {
   if (btn.dataset.act === 'vdel') { btn.closest('figure').remove(); markDirty(); return; }
   const one = btn.closest('figure.egykep'); if (one) return singleAct(btn, one);
+  const jr = btn.closest('figure.jorossz'); if (jr) return jrAct(btn, jr);
+  const kp = btn.closest('div.komp'); if (kp) return kompAct(btn, kp);
   const f = btn.closest('figure.kepracs'); if (!f) return;
   const act = btn.dataset.act, cols = +f.dataset.cols, rows = +f.dataset.rows, n = $$('.kep', f).length;
   if (act === 'c+') f.dataset.cols = Math.min(6, cols + 1);
@@ -2371,6 +2784,7 @@ function gridAct(btn) {
   if (act === 'cap') { f.dataset.captions = btn.checked ? '1' : '0'; markDirty(); return; }
   if (act === 'add') { S.pendingGrid = f; $('#imgpick').click(); return; }
   if (act === 'rm') { btn.closest('.kep').remove(); }
+  if (act === 'iedit') { const im = $('img', btn.closest('.kep')); if (im) editImage(im).then(r => { if (r) { decorateGrid(f); markDirty(); } }); return; }
   if (act === 'kl' || act === 'kr') { const k = btn.closest('.kep'), o = act === 'kl' ? k.previousElementSibling : k.nextElementSibling; if (o && o.classList.contains('kep')) { if (act === 'kl') o.before(k); else o.after(k); } }
   if (act === 'del') { confirmModal('Törlöd a képrácsot?', '<p>A képek kikerülnek ebből a bejegyzésből (a NAS-on megmaradnak).</p>', 'Törlés', true).then(y => { if (y) { f.remove(); markDirty(); } }); return; }
   decorateGrid(f); markDirty();
@@ -2394,6 +2808,7 @@ function wireEditor() {
   ed.addEventListener('mouseleave', ev => { if (ev.relatedTarget !== RSZ.el) rszHide(); });
   ed.addEventListener('mousedown', ev => {
     const hd = ev.target.closest && ev.target.closest('.kr-meret'); if (hd) { imgResizeStart(ev, hd); return; }
+    if (pontDown(ev)) return;
     const cell = ev.target.closest && ev.target.closest('td,th');
     if (!cell || !ed.contains(cell)) { if (S.tsel) { S.tsel = null; drawTsel(); } return; }
     const t = cell.closest('table'), pos = cellPos(cell);
@@ -2420,6 +2835,7 @@ function wireEditor() {
     const k = ev.key.toLowerCase(), mod = ev.ctrlKey || ev.metaKey;
     if (ev.altKey && ev.shiftKey && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) { const r0 = selRangeInEd(); const bl = r0 && blockOf(nodeOf(r0)); if (bl) { ev.preventDefault(); S.mvBlock = bl; moveBlock(ev.key === 'ArrowUp' ? -1 : 1); } return; }
     if (mod && ev.shiftKey && k === 'v') { S.plainPaste = true; setTimeout(() => S.plainPaste = false, 400); }
+    if (mod && (k === 'h' || k === 'f') && !ev.shiftKey) { ev.preventDefault(); frOpen(); return; }
     if (mod && k === 'z' && !ev.shiftKey) { ev.preventDefault(); histGo(-1); return; }
     if (mod && (k === 'y' || (k === 'z' && ev.shiftKey))) { ev.preventDefault(); histGo(1); return; }
     if ((ev.key === 'Backspace' || ev.key === 'Delete') && !mod) {
@@ -2430,7 +2846,7 @@ function wireEditor() {
         if (n.nodeType === 3) { if (back && o === 0) sib = n.previousSibling; else if (!back && o === n.data.length) sib = n.nextSibling; if (sib && sib.nodeType === 3 && !sib.data.length) sib = back ? sib.previousSibling : sib.nextSibling; }
         else sib = back ? n.childNodes[o - 1] : n.childNodes[o];
         if (sib && sib.nodeType === 1 && sib.classList.contains('szin')) { ev.preventDefault(); sib.remove(); markDirty(); return; }
-        const hs = nodeOf(r).closest('.hasab');
+        const hs = nodeOf(r).closest('.hasab,.lepes');
         if (hs) { const g = document.createRange(); if (back) { g.setStart(hs, 0); g.setEnd(r.startContainer, r.startOffset); } else { g.setStart(r.startContainer, r.startOffset); g.setEnd(hs, hs.childNodes.length); } const fr = g.cloneContents(); if (!fr.textContent.length && !fr.querySelector('img,figure,table,hr,.szin,pre')) { ev.preventDefault(); return; } }
       }
       if (r && tselMulti() && S.tsel.table.contains(r.startContainer)) {
@@ -2472,14 +2888,14 @@ function wireEditor() {
   ed.addEventListener('dragend', () => { S.dragKep = null; $$('#ed .dropto').forEach(x => x.classList.remove('dropto')); });
   ed.addEventListener('dragover', ev => { if (S.dragKep) { const t = ev.target.closest && ev.target.closest('.kep'); $$('#ed .dropto').forEach(x => x !== t && x.classList.remove('dropto')); if (t && t !== S.dragKep && t.parentNode === S.dragKep.parentNode) { ev.preventDefault(); t.classList.add('dropto'); } return; } });
   ed.addEventListener('drop', ev => { if (!S.dragKep) return; ev.preventDefault(); ev.stopImmediatePropagation(); const k = S.dragKep, t = ev.target.closest && ev.target.closest('.kep'); S.dragKep = null; $$('#ed .dropto').forEach(x => x.classList.remove('dropto')); if (!t || t === k || t.parentNode !== k.parentNode) return; const kids = [...k.parentNode.children]; if (kids.indexOf(k) < kids.indexOf(t)) t.after(k); else t.before(k); decorateGrid(k.parentNode); markDirty(); });
-  ed.addEventListener('dragover', ev => { if ([...ev.dataTransfer.types].includes('Files')) { ev.preventDefault(); const f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep'); $$('figure.dragover', ed).forEach(x => x !== f && x.classList.remove('dragover')); if (f) f.classList.add('dragover'); } });
-  ed.addEventListener('dragleave', ev => { const f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep'); if (f && !f.contains(ev.relatedTarget)) f.classList.remove('dragover'); });
+  ed.addEventListener('dragover', ev => { if ([...ev.dataTransfer.types].includes('Files')) { ev.preventDefault(); const f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep,figure.jorossz'); $$('figure.dragover', ed).forEach(x => x !== f && x.classList.remove('dragover')); if (f) f.classList.add('dragover'); } });
+  ed.addEventListener('dragleave', ev => { const f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep,figure.jorossz'); if (f && !f.contains(ev.relatedTarget)) f.classList.remove('dragover'); });
   ed.addEventListener('drop', ev => {
     const files = [...(ev.dataTransfer.files || [])]; if (!files.length) return;
     ev.preventDefault();
     $$('figure.dragover', ed).forEach(x => x.classList.remove('dragover'));
     const imgs = files.filter(f => /^image\//.test(f.type)), other = files.filter(f => !/^image\//.test(f.type));
-    let f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep');
+    let f = ev.target.closest && ev.target.closest('figure.kepracs,figure.egykep,figure.jorossz'); if (f && f.classList.contains('jorossz')) S.pendingSlot = ev.target.closest('.kep');
     if (imgs.length) {
       if (!f) { const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(ev.clientX, ev.clientY) : null; if (r && ed.contains(r.startContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } f = imgs.length === 1 ? newSingle() : newGrid(Math.min(3, imgs.length), 1); insertBlock(f); decorateFig(f); }
       addImages(f, imgs);
@@ -2500,11 +2916,11 @@ function wireEditor() {
     const before = S.ed.attachments.length; await addAttachments([file]);
     if (S.ed.attachments.length > before) { restoreSel(); insertButton(S.pendingButton || 'Letöltés', 'mellekletek/' + S.ed.attachments[S.ed.attachments.length - 1].file); }
   });
-  $('#f-add').onclick = () => { S.ed.fields.push({ k: '', v: '' }); markDirty(); renderFields(); const ks = $$('#fieldrows [data-k]'); if (ks.length) ks[ks.length - 1].focus(); };
-  $('#f-cat').addEventListener('change', () => { if (S.ed.isNew && S.ed.fields.every(f => !f.v.trim())) { S.ed.fields = (catById($('#f-cat').value)?.fields || []).map(k => ({ k, v: '' })); renderFields(); } });
+  if ($('#f-add')) $('#f-add').onclick = () => { S.ed.fields.push({ k: '', v: '' }); markDirty(); renderFields(); const ks = $$('#fieldrows [data-k]'); if (ks.length) ks[ks.length - 1].focus(); };
+  if ($('#f-cat')) $('#f-cat').addEventListener('change', () => { if (S.ed.isNew && S.ed.fields.every(f => !f.v.trim())) { S.ed.fields = (catById($('#f-cat').value)?.fields || []).map(k => ({ k, v: '' })); renderFields(); } });
   $$('#tplbar button').forEach(b => b.onclick = () => applyTemplate(b));
   const at = $('#asTpl'); if (at) at.onclick = saveAsTemplate;
-  const z = $('#attzone');
+  const z = $('#attzone') || mk('div');
   z.onclick = () => $('#attpick').click();
   z.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#attpick').click(); } };
   z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('dragover'); });
@@ -2512,7 +2928,7 @@ function wireEditor() {
   z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('dragover'); addAttachments([...e.dataTransfer.files]); });
   $('#f-title').addEventListener('input', e => { markDirty(true); $('#edname').textContent = e.target.value.trim() || 'Névtelen'; });
   $('#f-title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ed.focus(); caretTo(ed, true); } });
-  ['#f-cat', '#f-tags'].forEach(s => $(s).addEventListener('input', () => markDirty(true)));
+  ['#f-cat', '#f-tags', '#f-alias', '#f-status', '#f-rev'].forEach(s => $(s) && ['input', 'change'].forEach(ev => $(s).addEventListener(ev, () => markDirty(true))));
   $('#saveEd').onclick = saveEntry;
   const del = $('#delEntry'); if (del) del.onclick = deleteEntry;
 }
@@ -2521,8 +2937,10 @@ document.addEventListener('selectionchange', () => { if (S.ed) { clearTimeout(S.
 window.addEventListener('scroll', () => { if (S.ed && !$('#linkpop')) hideFloats(); if (!RSZ.drag) rszHide(); }, { passive: true });
 document.addEventListener('keydown', e => { if (S.ed && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveEntry(); } });
 
-function editorHTML() {
-  const c = $('#ed').cloneNode(true);
+function editorHTML() { return cleanEdHTML($('#ed').cloneNode(true)); }
+function cleanEdHTML(c) {
+  $$('.kr-box', c).forEach(x => x.replaceWith(...x.childNodes));
+  $$('.kr-pontmod', c).forEach(x => x.classList.remove('kr-pontmod'));
   $$(DECO, c).forEach(x => x.remove());
   $$('[data-hint]', c).forEach(x => { if (!isBlank(x)) x.removeAttribute('data-hint'); });
   $$('.hasab', c).forEach(h => { let l; while ((l = h.lastElementChild) && l !== h.firstElementChild && l.tagName === 'P' && !l.textContent.trim() && !l.querySelector('img,.szin')) l.remove(); });
@@ -2536,11 +2954,13 @@ async function saveEntry() {
   if (!S.ed || saving) return;
   const title = $('#f-title').value.trim();
   if (!title) { toast('Adj címet a bejegyzésnek.'); $('#f-title').focus(); return; }
-  const same = IX.byTitle.get(norm(title));
+  const same = S.ed.kind === 'komp' ? komps().find(k => norm(k.title) === norm(title)) : IX.byTitle.get(norm(title));
   if (same && same.id !== S.ed.id) { await alertModal('Már van ilyen című bejegyzés', `<p>„${esc(same.title)}” már létezik. Adj más címet, vagy szerkeszd azt.</p>`); return; }
   clearTimeout(S.ed.draftT); saving = true; setStatus('', 'Mentés…'); const btn = $('#saveEd'); btn.disabled = true; btn.lastChild.textContent = 'Mentés…';
   const now = new Date().toISOString();
   const draft = { ...collectDraft(), title, updated: now, updatedBy: S.me };
+  if (!draft.status) draft.status = undefined;
+  if (S.ed.isNew || ($('#f-rev') && $('#f-rev').checked)) draft.reviewed = { at: now, by: S.me };
   let conflict = null;
   try {
     await commit(async d => {
@@ -2549,7 +2969,7 @@ async function saveEntry() {
       if (cur) {
         await writeHistory(cur, 'mentés előtti változat');
         if (cur.rev !== S.ed.baseRev) conflict = cur;
-        d.entries[i] = { ...cur, ...draft, rev: (cur.rev || 0) + 1 }; logChange(d, d.entries[i], 'szerk');
+        d.entries[i] = { ...cur, ...draft, rev: (cur.rev || 0) + 1 }; if (!d.entries[i].status) delete d.entries[i].status; logChange(d, d.entries[i], 'szerk');
       } else {
         if (!S.ed.isNew) conflict = { updatedBy: 'valaki', deleted: true };
         d.entries.push({ ...draft, created: now, rev: 1 }); logChange(d, draft, 'uj');
@@ -2575,6 +2995,301 @@ async function deleteEntry() {
   S.dirty = false; await endEditSession(); location.hash = '#/'; toast('Bejegyzés törölve');
 }
 
+/* ====================== állapot, ellenőrzés, kapcsolódók ====================== */
+const lastRev = e => (e.reviewed && e.reviewed.at) || e.created || e.updated || '';
+const isStale = e => { const m = S.data.settings.reviewMonths; if (!m || isKomp(e)) return false; const t = new Date(lastRev(e)).getTime(); return !isNaN(t) && Date.now() - t > m * 30.44 * 864e5; };
+const staleList = () => pages().filter(isStale).sort((a, b) => String(lastRev(a)).localeCompare(String(lastRev(b))));
+const STL = { vazlat: 'Vázlat', elavult: 'Elavult' };
+const badges = e => (e.status ? `<span class="badge ${e.status}">${STL[e.status]}</span>` : '') + (isStale(e) ? '<span class="badge regi" title="Régen volt ellenőrizve">Felülvizsgálandó</span>' : '');
+function related(e, n = 5) {
+  const mine = new Set((IX.links.get(e.id) || []).map(l => (resolve(l) || {}).id).filter(Boolean)), fk = new Set(e.fields.filter(f => f.k && f.v).map(f => f.k + '::' + f.v)), tg = new Set(e.tags.map(norm));
+  return pages().filter(o => o.id !== e.id).map(o => {
+    let sc = 0; o.tags.forEach(t => { if (tg.has(norm(t))) sc += 3; }); o.fields.forEach(f => { if (fk.has(f.k + '::' + f.v)) sc += 2; });
+    if (mine.has(o.id)) sc += 3; if ((IX.links.get(o.id) || []).some(l => (resolve(l) || {}).id === e.id)) sc += 3; if (sc && o.category === e.category) sc += 1;
+    if (o.status === 'elavult') sc -= 2;
+    return { o, sc };
+  }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc || collator.compare(a.o.title, b.o.title)).slice(0, n).map(x => x.o);
+}
+const seenGet = () => { try { const a = JSON.parse(LS.get('tudastar-latott') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+function seenAdd(id) { LS.set('tudastar-latott', JSON.stringify([id, ...seenGet().filter(x => x !== id)].slice(0, 12))); }
+const seenList = n => seenGet().map(id => IX.byId.get(id)).filter(e => e && !isKomp(e)).slice(0, n);
+async function markReviewed(id) {
+  try { await commit(d => { const x = d.entries.find(y => y.id === id); if (x) x.reviewed = { at: new Date().toISOString(), by: S.me }; }); toast('Megjelölve: ellenőrizve, naprakész ✓'); route(); }
+  catch (e) { alertModal('Nem sikerült menteni', `<p>${esc(e.message)}</p>`); }
+}
+async function togglePin(id) {
+  try { await commit(d => { const p = d.settings.pinned; const i = p.indexOf(id); if (i >= 0) p.splice(i, 1); else p.push(id); }); toast(S.data.settings.pinned.includes(id) ? 'Kiemelve a kezdőlapon ★' : 'Kiemelés megszüntetve'); route(); }
+  catch (e) { alertModal('Nem sikerült menteni', `<p>${esc(e.message)}</p>`); }
+}
+function viewReview() {
+  const l = staleList(), m = S.data.settings.reviewMonths;
+  app().innerHTML = layout(`<div class="card"><h1 style="margin:0 0 calc(var(--k)*8px);font-size:calc(var(--k)*40px)">Felülvizsgálandó bejegyzések</h1>
+    <p class="sub">${m ? `Azok a bejegyzések, amelyeket több mint ${m} hónapja nem ellenőrzött senki. Nézd át őket, és ha minden stimmel, a bejegyzés „Röviden” dobozában kattints a <b>✓ Még naprakész</b> gombra (vagy szerkesztéskor pipáld ki az „Ellenőriztem” mezőt).` : 'Az admin kikapcsolta a felülvizsgálati emlékeztetőt.'}</p>
+    ${l.length ? `<div class="list">${l.map(e => `<a class="li th" href="#/b/${encodeURIComponent(e.id)}">${thumbHTML(e, 'sm')}<span class="tx"><b>${esc(e.title)}${badges(e)}</b><span class="snip">Utoljára ellenőrizve: ${esc(fmtDay(lastRev(e)))}${e.reviewed && e.reviewed.by ? ' · ' + esc(e.reviewed.by) : ''}</span></span></a>`).join('')}</div>` : '<p class="muted">Minden bejegyzés friss. 🙂</p>'}</div>`, '✓');
+  document.title = 'Felülvizsgálandó — Tudástár';
+}
+
+/* ====================== gyors ugrás (Ctrl+K) ====================== */
+function quickJump() {
+  if ($('#qj')) return;
+  modal(`<input id="qjin" type="text" placeholder="Ugrás egy bejegyzésre, fogalomra…" aria-label="Ugrás" autocomplete="off"><div class="qjl" id="qjl" role="listbox"></div><div class="qjh"><kbd>↑</kbd> <kbd>↓</kbd> választás · <kbd>Enter</kbd> megnyitás · <kbd>Esc</kbd> bezárás</div>`, (m, done) => {
+    m.id = 'qj'; let items = [], on = 0;
+    const go = it => { done(null); location.hash = it.href; };
+    const draw = () => {
+      const q = $('#qjin', m).value.trim();
+      if (!q) items = seenList(8).map(e => ({ href: '#/b/' + encodeURIComponent(e.id), t: e.title, sub: catById(e.category)?.name || '', kind: 'nemrég', e }));
+      else {
+        const nq = norm(q);
+        items = search(q, 8).map(e => ({ href: '#/b/' + encodeURIComponent(e.id), t: e.title, sub: (e.aliases.find(a => norm(a).includes(nq)) ? 'más néven: ' + e.aliases.find(a => norm(a).includes(nq)) : catById(e.category)?.name || ''), kind: 'bejegyzés', e }))
+          .concat(S.data.glossary.filter(g => norm(g.term).includes(nq) || g.forms.some(f => norm(f).includes(nq))).slice(0, 5).map(g => ({ href: '#/fogalomtar?g=' + encodeURIComponent(g.id), t: g.term, sub: g.def.slice(0, 90), kind: 'fogalom' })))
+          .concat(S.editor ? komps().filter(k => norm(k.title).includes(nq)).slice(0, 3).map(k => ({ href: '#/b/' + encodeURIComponent(k.id), t: '◇ ' + k.title, sub: '', kind: 'komponens' })) : []);
+        items.push({ href: '#/kereses?q=' + encodeURIComponent(q), t: `Keresés mindenben: „${q}”`, sub: '', kind: '' });
+      }
+      on = Math.min(on, Math.max(0, items.length - 1));
+      $('#qjl', m).innerHTML = items.length ? items.map((it, i) => `<a href="${esc(it.href)}" data-i="${i}" class="${i === on ? 'on' : ''}" role="option">${it.e ? thumbHTML(it.e, 'sm') : ''}<span><b>${esc(it.t)}</b>${it.e ? badges(it.e) : ''}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span><span class="kind">${esc(it.kind)}</span></a>`).join('') : '<p class="muted" style="padding:calc(var(--k)*8px) calc(var(--k)*12px);margin:0">Kezdj el gépelni…</p>';
+      $$('#qjl a', m).forEach(a => a.onclick = ev => { ev.preventDefault(); go(items[+a.dataset.i]); });
+      const el = $('#qjl a.on', m); if (el) el.scrollIntoView({ block: 'nearest' });
+    };
+    const inp = $('#qjin', m); inp.oninput = () => { on = 0; draw(); };
+    inp.onkeydown = ev => { if (ev.key === 'ArrowDown') { ev.preventDefault(); on = Math.min(items.length - 1, on + 1); draw(); } else if (ev.key === 'ArrowUp') { ev.preventDefault(); on = Math.max(0, on - 1); draw(); } else if (ev.key === 'Enter') { ev.preventDefault(); if (items[on]) go(items[on]); } };
+    draw(); setTimeout(() => inp.focus(), 0);
+  });
+}
+document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && !ev.altKey && ev.key.toLowerCase() === 'k') { ev.preventDefault(); if ($('#modal') && !$('#qj')) return; quickJump(); } });
+
+/* ====================== fogalomtár ====================== */
+const GEXCL = 'a,h1,h2,h3,pre,code,button,.fogalom,.toc,.kodwrap,iframe,.ful-sav,.doboz-c,.pontlista,summary,.badge';
+function linkGlossary(root) {
+  if (!root || !S.data.glossary.length) return;
+  const gl = [...S.data.glossary].sort((a, b) => b.term.length - a.term.length);
+  for (const g of gl) {
+    const cands = [g.term, ...g.forms].map(x => x.trim()).filter(x => x.length >= 3).sort((a, b) => b.length - a.length);
+    if (!cands.length) continue;
+    const re = new RegExp('(?<![\\p{L}\\p{N}])(?:' + cands.map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (c.length >= 5 ? '\\p{L}*' : '')).join('|') + ')(?![\\p{L}\\p{N}])', 'iu');
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(GEXCL) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let n;
+    while ((n = w.nextNode())) {
+      const m = re.exec(n.data); if (!m) continue;
+      const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+      const sp = document.createElement('span'); sp.className = 'fogalom'; sp.tabIndex = 0; sp.dataset.g = g.id; sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', m[0] + ' — fogalom, magyarázat');
+      r.surroundContents(sp); break;
+    }
+  }
+}
+const GT = { t: 0 };
+function gtipShow(sp) {
+  clearTimeout(GT.t); const g = S.data.glossary.find(x => x.id === sp.dataset.g); if (!g) return;
+  let tip = $('#gtip'); if (!tip) { tip = mk('div'); tip.id = 'gtip'; tip.setAttribute('role', 'tooltip'); document.body.append(tip); tip.onmouseenter = () => clearTimeout(GT.t); tip.onmouseleave = () => gtipHide(200); }
+  const en = g.entry && IX.byId.get(g.entry);
+  tip.innerHTML = `<b>${esc(g.term)}</b><p>${esc(g.def || '—')}</p><a href="#/fogalomtar?g=${encodeURIComponent(g.id)}">Fogalomtár →</a>${en ? ` · <a href="#/b/${encodeURIComponent(en.id)}">Bővebben: ${esc(en.title)}</a>` : ''}`;
+  tip.style.display = 'block';
+  const r = sp.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + 'px';
+  tip.style.top = (r.top - h - 10 > 70 ? r.top - h - 10 : r.bottom + 10) + 'px';
+}
+function gtipHide(ms = 0) { clearTimeout(GT.t); GT.t = setTimeout(() => { const t = $('#gtip'); if (t) t.style.display = 'none'; }, ms); }
+document.addEventListener('mouseover', ev => { const sp = ev.target.closest && ev.target.closest('.fogalom'); if (sp) gtipShow(sp); });
+document.addEventListener('mouseout', ev => { const sp = ev.target.closest && ev.target.closest('.fogalom'); if (sp && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('#gtip'))) gtipHide(250); });
+document.addEventListener('focusin', ev => { const sp = ev.target.closest && ev.target.closest('.fogalom'); if (sp) gtipShow(sp); });
+document.addEventListener('focusout', ev => { if (ev.target.closest && ev.target.closest('.fogalom')) gtipHide(300); });
+document.addEventListener('click', ev => { const sp = ev.target.closest && ev.target.closest('.fogalom'); if (sp) { const t = $('#gtip'); if (t && t.style.display === 'block' && document.activeElement === sp) gtipHide(); else { sp.focus(); gtipShow(sp); } } else if (!(ev.target.closest && ev.target.closest('#gtip'))) gtipHide(); });
+window.addEventListener('scroll', () => gtipHide(), { passive: true });
+function viewGlossary(q) {
+  const gl = [...S.data.glossary].sort((a, b) => collator.compare(a.term, b.term)), focus = q.get('g') || '';
+  const letter = t => (norm(t.trim()[0] || '#').toUpperCase().replace(/[^A-Z]/, '#'));
+  const letters = [...new Set(gl.map(g => letter(g.term)))];
+  app().innerHTML = layout(`<div class="card"><div class="titlerow"><h1>Fogalomtár</h1>${S.editor ? `<button class="btn" id="gnew">${IC.plus('currentColor')}Új fogalom</button>` : ''}</div>
+    <p class="sub" style="margin-top:calc(var(--k)*10px)">A szakszavak magyarázata. A bejegyzésekben a fogalmak első előfordulása pontozott aláhúzást kap — fölé víve az egeret (vagy rákoppintva) megjelenik a magyarázat.</p>
+    ${gl.length ? `<div class="gtools"><input id="gq" type="text" placeholder="Keresés a fogalmak között…" aria-label="Keresés a fogalmak között"><span class="muted" id="gcnt"></span></div><div class="gaz">${letters.map(L => `<a href="#" data-l="${esc(L)}">${esc(L)}</a>`).join('')}</div>` : ''}
+    <div class="gcards" id="gcards"></div>
+    ${gl.length ? '' : `<p class="muted">Még nincs fogalom.${S.editor ? ' Kattints az „Új fogalom” gombra.' : ''}</p>`}</div>`, '§');
+  const draw = () => {
+    const nq = norm(($('#gq') || {}).value || ''); let last = '', html = '', n = 0;
+    for (const g of gl) {
+      if (nq && !(norm(g.term).includes(nq) || g.forms.some(f => norm(f).includes(nq)) || norm(g.def).includes(nq))) continue;
+      const L = letter(g.term); if (L !== last && !nq) { html += `<div class="gletter" id="gl-${esc(L)}">${esc(L)}</div>`; last = L; }
+      const en = g.entry && IX.byId.get(g.entry); n++;
+      html += `<article class="gcard ${g.id === focus ? 'hl' : ''}" id="g-${esc(g.id)}"><h3>${esc(g.term)}</h3>${g.forms.length ? `<div class="forms">Más alakok: ${esc(g.forms.join(', '))}</div>` : ''}<p>${esc(g.def || '—')}</p><div class="ga">${en ? `<a href="#/b/${encodeURIComponent(en.id)}">Bővebben: ${esc(en.title)}</a>` : ''}${S.editor ? `<button class="btn small" data-ge="${esc(g.id)}">${IC.pen('currentColor')}Szerkesztés</button>` : ''}</div></article>`;
+    }
+    $('#gcards').innerHTML = html || (gl.length ? '<p class="muted">Nincs találat.</p>' : '');
+    const c = $('#gcnt'); if (c) c.textContent = nq ? n + ' találat' : gl.length + ' fogalom';
+    $$('[data-ge]').forEach(b => b.onclick = () => editGlossary(S.data.glossary.find(x => x.id === b.dataset.ge)));
+  };
+  draw();
+  const gq = $('#gq'); if (gq) gq.oninput = draw;
+  $$('[data-l]').forEach(a => a.onclick = ev => { ev.preventDefault(); if (gq && gq.value) { gq.value = ''; draw(); } const el = document.getElementById('gl-' + a.dataset.l); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const nb = $('#gnew'); if (nb) nb.onclick = () => editGlossary(null);
+  if (focus) setTimeout(() => { const el = document.getElementById('g-' + focus); if (el) el.scrollIntoView({ block: 'center' }); }, 30);
+  document.title = 'Fogalomtár — Tudástár';
+}
+async function editGlossary(g) {
+  const en = g && g.entry ? IX.byId.get(g.entry) : null;
+  const res = await modal(`<h2>${g ? 'Fogalom szerkesztése' : 'Új fogalom'}</h2><form id="gf">
+      <label for="g-t">Fogalom</label><input id="g-t" type="text" value="${esc(g ? g.term : '')}" maxlength="80" placeholder="pl. bígelés">
+      <label for="g-f" style="margin-top:calc(var(--k)*12px)">Más alakok, rokon szavak <span class="muted" style="font-weight:400">(vesszővel — pl. bígelni, bígelt)</span></label><input id="g-f" type="text" value="${esc(g ? g.forms.join(', ') : '')}">
+      <div class="hint">A ragozott alakokat (bígelést, bígeléssel) magától is felismeri, ha a fogalom legalább 5 betűs.</div>
+      <label for="g-d" style="margin-top:calc(var(--k)*12px)">Magyarázat</label><textarea id="g-d" rows="5" style="width:100%;font:inherit;font-size:calc(var(--k)*17px);border:1.5px solid var(--lineb);border-radius:calc(var(--k)*10px);padding:calc(var(--k)*10px) calc(var(--k)*12px);background:var(--card);color:var(--text)">${esc(g ? g.def : '')}</textarea>
+      <label for="g-e" style="margin-top:calc(var(--k)*12px)">Bővebben ebben a bejegyzésben <span class="muted" style="font-weight:400">(nem kötelező)</span></label><input id="g-e" type="text" list="g-el" value="${esc(en ? en.title : '')}" placeholder="Kezdd el gépelni a címet…"><datalist id="g-el">${pages().map(p => `<option value="${esc(p.title)}">`).join('')}</datalist>
+      <div style="display:flex;gap:calc(var(--k)*10px);margin-top:calc(var(--k)*18px);align-items:center">${g ? '<button type="button" class="btn danger" id="g-del">Törlés</button>' : ''}<span style="flex:1"></span><button type="button" class="btn" data-v="">Mégse</button><button class="btn dark">Mentés</button></div></form>`, (m, done) => {
+    $('#gf', m).onsubmit = ev => {
+      ev.preventDefault();
+      const term = $('#g-t', m).value.trim(); if (!term) { $('#g-t', m).focus(); return; }
+      if (S.data.glossary.some(x => x.id !== (g && g.id) && norm(x.term) === norm(term))) { toast('Már van ilyen fogalom.'); return; }
+      const et = $('#g-e', m).value.trim(), e2 = et ? IX.byTitle.get(norm(et)) : null;
+      if (et && !e2) { toast('Nincs ilyen című bejegyzés — válassz a listából, vagy hagyd üresen.', 4500); return; }
+      done({ term, forms: $('#g-f', m).value.split(',').map(x => x.trim()).filter(Boolean), def: $('#g-d', m).value.trim(), entry: e2 ? e2.id : '' });
+    };
+    const del = $('#g-del', m); if (del) del.onclick = () => done('__del');
+  });
+  if (!res) return;
+  if (res === '__del' && !(await confirmModal('Törlöd a fogalmat?', `<p>„${esc(g.term)}” kikerül a Fogalomtárból.</p>`, 'Törlés', true))) return;
+  try {
+    await commit(d => {
+      const i = g ? d.glossary.findIndex(x => x.id === g.id) : -1;
+      if (res === '__del') { if (i >= 0) d.glossary.splice(i, 1); return; }
+      const v = { id: g ? g.id : uid('g'), ...res, updated: new Date().toISOString(), by: S.me };
+      if (i >= 0) d.glossary[i] = v; else d.glossary.push(v);
+    });
+    toast(res === '__del' ? 'Fogalom törölve' : 'Fogalom mentve ✓'); route();
+  } catch (e) { alertModal('Nem sikerült menteni', `<p>${esc(e.message)}</p>`); }
+}
+/* ====================== komponensek ====================== */
+function viewKomp(e) {
+  const uses = kompUses(e.id);
+  app().innerHTML = layout(`<article class="card">
+      <div class="crumb"><a href="#/komponensek">Komponensek</a></div>
+      <div class="titlerow"><h1>${esc(e.title)}</h1><div class="acts">${S.editor ? `<a class="btn small" href="#/elozmenyek/${encodeURIComponent(e.id)}">${IC.clock}Előzmények</a><a class="btn line" href="#/szerk/${encodeURIComponent(e.id)}">${IC.pen('currentColor')}Szerkesztés</a>` : ''}</div></div>
+      <div class="meta">Utoljára szerkesztette: ${esc(e.updatedBy || 'ismeretlen')} · ${esc(fmtDate(e.updated))}</div>
+      <div class="komphint">◇<span>Ez egy <b>komponens</b>: újrahasznosítható tartalom. Ha itt szerkeszted, <b>minden bejegyzésben</b> frissül, ahová be van szúrva.</span></div>
+      <div class="content" id="content">${renderContent(e.html) || '<p class="muted">Ez a komponens még üres.</p>'}</div>
+    </article>
+    <section class="card" style="padding:calc(var(--k)*28px) calc(var(--k)*44px)"><h2 class="h2" style="font-size:calc(var(--k)*24px)">Hol szerepel?</h2>
+      ${uses.length ? `<div class="pills">${uses.map(o => `<a class="pill" href="#/b/${encodeURIComponent(o.id)}">${esc(o.title)}</a>`).join('')}</div>` : '<p class="muted" style="margin:0">Még egy bejegyzésben sincs beszúrva.</p>'}
+    </section>`, '◇');
+  linkGlossary($('#content'));
+  document.title = e.title + ' — Komponens';
+}
+function viewKomps() {
+  const list = komps();
+  app().innerHTML = layout(`<div class="card"><div class="titlerow"><h1>Komponensek</h1>${S.editor ? `<button class="btn" id="newKomp">${IC.plus('currentColor')}Új komponens</button>` : ''}</div>
+    <p class="sub" style="margin-top:calc(var(--k)*10px)">Újrahasznosítható tartalmak, mint a Figmában a komponens és a példányai: egyszer írod meg, sok bejegyzésbe beszúrod, és ha itt javítod, mindenhol frissül. Beszúrás a szerkesztőben: <b>Beszúrás › Komponens</b>.</p>
+    ${list.length ? `<div class="list">${list.map(k => { const n = kompUses(k.id).length; return `<a class="li" href="#/b/${encodeURIComponent(k.id)}"><b>◇ ${esc(k.title)}</b><span class="r">${n ? n + ' helyen szerepel' : 'sehol sincs beszúrva'}</span></a>`; }).join('')}</div>` : '<p class="muted">Még nincs komponens. Készíthetsz itt, vagy a szerkesztőben jelölj ki egy részt, és Beszúrás › Komponens › „Komponens a kijelölésből”.</p>'}</div>`, '◇');
+  const nb = $('#newKomp'); if (nb) nb.onclick = async () => {
+    const name = await askKompName(); if (!name) return;
+    const id = await createKomp(name, ''); if (id) location.hash = '#/szerk/' + encodeURIComponent(id);
+  };
+  document.title = 'Komponensek — Tudástár';
+}
+function askKompName(def = '') {
+  return modal(`<h2>Új komponens</h2><p>Adj neki egy beszédes nevet, hogy később könnyen megtaláld (pl. „Elszívás figyelmeztetés”).</p><form id="kf"><label for="kn">A komponens neve</label><input id="kn" type="text" value="${esc(def)}" maxlength="80"><div style="display:flex;gap:calc(var(--k)*10px);justify-content:flex-end;margin-top:calc(var(--k)*16px)"><button type="button" class="btn" data-v="">Mégse</button><button class="btn dark">Létrehozás</button></div></form>`, (m, done) => {
+    $('#kf', m).onsubmit = ev => { ev.preventDefault(); const v = $('#kn', m).value.trim(); if (!v) { $('#kn', m).focus(); return; } if (komps().some(k => norm(k.title) === norm(v))) { toast('Már van ilyen nevű komponens.'); return; } done(v); };
+  });
+}
+async function createKomp(name, html) {
+  const id = uid('c'), now = new Date().toISOString();
+  try {
+    await commit(d => { const e = { id, kind: 'komp', title: name, category: '', tags: [], fields: [], attachments: [], thumb: '', html, created: now, updated: now, updatedBy: S.me, rev: 1 }; d.entries.push(e); logChange(d, e, 'uj'); });
+    return id;
+  } catch (e) { await alertModal('Nem sikerült létrehozni', `<p>${esc(e.message)}</p>`); return null; }
+}
+function newKompEl(id) { const d = mk('div', 'komp'); d.dataset.komp = id; return d; }
+function decorateKomp(d) {
+  $$(':scope > .kr-kfej,:scope > .kr-ktart', d).forEach(x => x.remove());
+  d.contentEditable = 'false';
+  const k = IX.byId.get(d.dataset.komp);
+  const h = mk('div', 'kr-kfej'), c = mk('div', 'kr-ktart');
+  if (isKomp(k)) {
+    h.innerHTML = `◇ Komponens: <b>${esc(k.title)}</b><button type="button" data-act="kedit" title="Megnyitja a komponenst — a változás minden bejegyzésben megjelenik">Szerkesztés (mindenhol)</button><button type="button" data-act="kdetach" title="Önálló, szabadon szerkeszthető másolattá alakítja itt">Leválasztás</button><button type="button" class="ib sp" data-act="kdel" aria-label="Komponens eltávolítása innen" title="Eltávolítás ebből a bejegyzésből">${IC.trash}</button>`;
+    c.innerHTML = renderContent(k.html);
+  } else { h.innerHTML = `◇ <b>Törölt komponens</b><button type="button" class="ib sp" data-act="kdel" aria-label="Eltávolítás" title="Eltávolítás">${IC.trash}</button>`; c.innerHTML = '<p class="muted">Ez a komponens már nem létezik.</p>'; }
+  d.append(h, c);
+}
+async function kompAct(btn, d) {
+  const act = btn.dataset.act, k = IX.byId.get(d.dataset.komp);
+  if (act === 'kdel') { d.remove(); markDirty(); return; }
+  if (act === 'kdetach' && isKomp(k)) {
+    const tmp = mk('div'); tmp.innerHTML = sanitizeHTML(k.html); const nodes = [...tmp.childNodes];
+    if (!nodes.length) { d.remove(); markDirty(); return; }
+    d.replaceWith(...nodes); decorateEditor(); markDirty(); toast('Leválasztva — ez már egy önálló másolat, a komponens változásai ide nem jutnak el.', 5000); return;
+  }
+  if (act === 'kedit' && isKomp(k)) {
+    if (S.dirty) {
+      const y = await confirmModal('Előbb mentsük ezt a bejegyzést?', `<p>A komponens szerkesztéséhez elhagyod ezt az oldalt. Mentsük a változásokat?</p>`, 'Mentés és tovább');
+      if (!y) return; await saveEntry(); if (S.dirty) return;
+    }
+    location.hash = '#/szerk/' + encodeURIComponent(k.id);
+  }
+}
+function topBlocksIn(r) { const ed = $('#ed'); return [...ed.children].filter(c => !c.matches(DECO) && r.intersectsNode(c)); }
+function openKompPicker() {
+  const r = selRangeInEd(), saved = r ? r.cloneRange() : null, blocks = r && !r.collapsed ? topBlocksIn(r) : [];
+  const own = S.ed && S.ed.kind === 'komp' ? S.ed.id : '';
+  const list = komps().filter(k => k.id !== own);
+  modal(`<h2>Komponens beszúrása</h2>
+    ${list.length ? `<input id="kq" type="text" placeholder="Keresés a komponensek között…"><div class="kplist" id="kpl"></div>` : '<p class="muted">Még nincs komponens.</p>'}
+    ${own ? '' : `<div style="border-top:1px solid var(--line);margin-top:calc(var(--k)*14px);padding-top:calc(var(--k)*14px)"><b>Új komponens a kijelölésből</b><p class="sub" style="margin:calc(var(--k)*4px) 0 calc(var(--k)*10px)">${blocks.length ? `A kijelölt ${blocks.length} bekezdés/blokk komponens lesz, és a helyére egy példány kerül.` : 'Jelölj ki előbb egy vagy több bekezdést/blokkot a szerkesztőben, és nyisd meg újra ezt az ablakot.'}</p><button type="button" class="btn" id="kfromsel" ${blocks.length ? '' : 'disabled'}>${IC.plus('currentColor')}Komponens a kijelölésből</button></div>`}
+    <div style="display:flex;justify-content:flex-end;margin-top:calc(var(--k)*14px)"><button type="button" class="btn" data-v="">Bezárás</button></div>`, (m, done) => {
+    const draw = q => { const box = $('#kpl', m); if (!box) return; const nq = norm(q || ''); const l = list.filter(k => !nq || norm(k.title).includes(nq)); box.innerHTML = l.length ? l.map(k => `<button type="button" data-k="${esc(k.id)}"><span>◇ ${esc(k.title)}</span><small>${kompUses(k.id).length} helyen</small></button>`).join('') : '<p class="muted">Nincs találat.</p>';
+      $$('[data-k]', box).forEach(b => b.onclick = () => { done(null); if (saved) { const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(saved); } const el = newKompEl(b.dataset.k); insertBlock(el); decorateKomp(el); markDirty(); }); };
+    draw(''); const q = $('#kq', m); if (q) q.oninput = () => draw(q.value);
+    const fs = $('#kfromsel', m); if (fs) fs.onclick = async () => {
+      done(null); const name = await askKompName(); if (!name) return;
+      const tmp = mk('div'); blocks.forEach(b => tmp.append(b.cloneNode(true)));
+      const id = await createKomp(name, cleanEdHTML(tmp)); if (!id) return;
+      const el = newKompEl(id); blocks[0].before(el); blocks.forEach(b => b.remove()); decorateKomp(el); markDirty(); toast('Komponens létrehozva ✓ — a helyére egy példány került.', 4500);
+    };
+  });
+}
+
+/* ====================== keresés és csere ====================== */
+const FR = { open: false, hits: [], i: -1, t: 0 };
+function frTextNodes() { const ed = $('#ed'), out = []; const w = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(DECO + ',div.komp,figure.video,.pont') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let n; while ((n = w.nextNode())) out.push(n); return out; }
+function frFind() {
+  const bar = $('#frbar'); if (!bar) return;
+  const q = $('#fr-q', bar).value, cs = $('#fr-cs', bar).checked;
+  FR.hits = [];
+  if (q) { const nq = cs ? q : q.toLocaleLowerCase('hu'); for (const n of frTextNodes()) { const d = cs ? n.data : n.data.toLocaleLowerCase('hu'); let i = d.indexOf(nq); while (i >= 0) { FR.hits.push({ n, i, len: q.length }); i = d.indexOf(nq, i + Math.max(1, nq.length)); } } }
+  if (FR.i >= FR.hits.length) FR.i = FR.hits.length - 1; if (FR.i < 0 && FR.hits.length) FR.i = 0;
+  frPaint();
+}
+function frRange(h) { const r = document.createRange(); r.setStart(h.n, h.i); r.setEnd(h.n, Math.min(h.n.data.length, h.i + h.len)); return r; }
+function frPaint(scroll) {
+  const bar = $('#frbar'); if (!bar) return;
+  if (window.CSS && CSS.highlights) {
+    CSS.highlights.set('kr-find', new Highlight(...FR.hits.map(frRange)));
+    CSS.highlights.set('kr-cur', FR.hits[FR.i] ? new Highlight(frRange(FR.hits[FR.i])) : new Highlight());
+  }
+  $('.cnt', bar).textContent = FR.hits.length ? `${FR.i + 1} / ${FR.hits.length}` : ($('#fr-q', bar).value ? 'Nincs találat' : '');
+  if (scroll && FR.hits[FR.i]) { const rc = frRange(FR.hits[FR.i]).getBoundingClientRect(); if (rc.top < 140 || rc.bottom > innerHeight - 40) window.scrollBy({ top: rc.top - innerHeight / 2, behavior: 'smooth' }); }
+}
+function frStep(d) { if (!FR.hits.length) return; FR.i = (FR.i + d + FR.hits.length) % FR.hits.length; frPaint(true); }
+function frReplace(all) {
+  const bar = $('#frbar'), rw = $('#fr-r', bar).value; if (!FR.hits.length) return;
+  const list = all ? [...FR.hits] : [FR.hits[FR.i]];
+  list.sort((a, b) => a.n === b.n ? b.i - a.i : 0).forEach(h => { h.n.data = h.n.data.slice(0, h.i) + rw + h.n.data.slice(h.i + h.len); });
+  if (all) list.reverse();
+  markDirty(); frFind(); toast(all ? `${list.length} csere kész` : 'Cserélve', 1800);
+  if (!all) frPaint(true);
+}
+function frOpen() {
+  let bar = $('#frbar');
+  const sel = getSelection(), pre = sel && sel.rangeCount && !sel.isCollapsed && $('#ed').contains(sel.anchorNode) ? sel.toString().slice(0, 100) : '';
+  if (!bar) {
+    bar = mk('div'); bar.id = 'frbar'; bar.setAttribute('role', 'search');
+    bar.innerHTML = `<input id="fr-q" type="text" placeholder="Keresés a bejegyzésben…" aria-label="Keresés"><span class="cnt" aria-live="polite"></span><button type="button" data-f="prev" aria-label="Előző találat" title="Előző (Shift+Enter)">↑</button><button type="button" data-f="next" aria-label="Következő találat" title="Következő (Enter)">↓</button>
+      <input id="fr-r" type="text" placeholder="Csere erre…" aria-label="Csere erre"><button type="button" data-f="one">Csere</button><button type="button" data-f="all">Mind cseréje</button><label><input type="checkbox" id="fr-cs">Kis/nagybetű számít</label><button type="button" data-f="x" aria-label="Bezárás" title="Bezárás (Esc)">×</button>`;
+    document.body.append(bar);
+    const tb = $('.tb'), r = tb ? tb.getBoundingClientRect() : { bottom: 80, right: innerWidth - 20 };
+    bar.style.top = Math.max(70, r.bottom + 8) + 'px'; bar.style.left = Math.max(12, Math.min(innerWidth - bar.offsetWidth - 12, (r.right || innerWidth) - bar.offsetWidth)) + 'px';
+    $('#fr-q', bar).oninput = () => { FR.i = 0; frFind(); frPaint(true); };
+    $('#fr-cs', bar).onchange = () => { FR.i = 0; frFind(); };
+    bar.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); frClose(); } if (ev.key === 'Enter') { ev.preventDefault(); if (ev.target.id === 'fr-r') frReplace(false); else frStep(ev.shiftKey ? -1 : 1); } });
+    $$('[data-f]', bar).forEach(b => b.onclick = () => { const f = b.dataset.f; if (f === 'x') frClose(); else if (f === 'next') frStep(1); else if (f === 'prev') frStep(-1); else frReplace(f === 'all'); });
+  }
+  FR.open = true;
+  const q = $('#fr-q', bar); if (pre) q.value = pre; q.focus(); q.select(); FR.i = 0; frFind(); frPaint(true);
+}
+function frClose() { const bar = $('#frbar'); if (bar) bar.remove(); FR.open = false; FR.hits = []; if (window.CSS && CSS.highlights) { CSS.highlights.delete('kr-find'); CSS.highlights.delete('kr-cur'); } }
 /* ====================== előzmények ====================== */
 async function viewHistory(id) {
   const hash = location.hash;
@@ -2633,6 +3348,11 @@ async function viewSettings(mode) {
     <p style="display:flex;gap:calc(var(--k)*12px);flex-wrap:wrap"><button class="btn" id="col-add">${IC.plus('currentColor')}Új szín</button></p>
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Sablonok<span class="autost" id="st-tpl"></span></h2><p class="sub">Új sablont egy bejegyzés szerkesztésekor, a „Mentés sablonként” gombbal készíthetsz. Itt átnevezheted vagy törölheted őket.</p>
     <div id="tplrows"></div>
+    <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Kiemelt bejegyzések<span class="autost" id="st-pin"></span></h2><p class="sub">Nagy csempeként jelennek meg a kezdőlap tetején. Egy bejegyzés oldalán a <b>☆ Kiemelés</b> gombbal is hozzáadhatod.</p>
+    <div id="pinrows"></div>
+    <div class="fieldrow"><div><label for="pin-add">Bejegyzés hozzáadása</label><input id="pin-add" type="text" list="pin-dl" placeholder="Kezdd el gépelni a címet…"><datalist id="pin-dl">${pages().map(p => `<option value="${esc(p.title)}">`).join('')}</datalist></div><button class="btn" id="pin-go">${IC.plus('currentColor')}Hozzáadás</button></div>
+    <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Felülvizsgálat<span class="autost" id="st-rev"></span></h2><p class="sub">Ennyi hónap után jelöli a bejegyzést „Felülvizsgálandó”-nak, ha senki nem ellenőrizte. 0 = kikapcsolva.</p>
+    <div class="fieldrow"><div><label for="rev-m">Hónapok</label><input id="rev-m" type="number" min="0" max="60" value="${S.data.settings.reviewMonths}" style="max-width:calc(var(--k)*140px)"></div></div>
 
     ` : `<h2 class="h2">A neved<span class="autost" id="st-name"></span></h2><p class="sub">Ezen a gépen ez jelenik meg a „Utoljára szerkesztette” sorban.</p>
     <div class="fieldrow"><div><label for="s-name">Név</label><input id="s-name" type="text" value="${esc(S.me)}"></div></div>
@@ -2682,6 +3402,20 @@ async function viewSettings(mode) {
     $$('[data-tdel]').forEach(x => x.onclick = async () => { const i = +x.dataset.tdel; if (!(await confirmModal('Törlöd a sablont?', `<p>„${esc(tpls[i].name)}” sablon törlődik. A belőle készült bejegyzések megmaradnak.</p>`, 'Törlés', true))) return; tpls.splice(i, 1); drawTpls(); saveTpls(true); });
   };
   if (adm) drawTpls();
+  if (adm) {
+    const pins = S.data.settings.pinned.filter(id => IX.byId.get(id));
+    const savePins = auto('st-pin', async () => { await commit(d => { d.settings.pinned = pins.slice(); }); });
+    const saveRev = auto('st-rev', async () => { const v = clampInt($('#rev-m').value, 0, 60, 12); await commit(d => { d.settings.reviewMonths = v; }); renderSideOnly(); });
+    const drawPins = () => {
+      $('#pinrows').innerHTML = pins.length ? pins.map((id, i) => `<div class="pinrow"><span>★ ${esc(IX.byId.get(id).title)}</span><button class="ib" data-pu="${i}" aria-label="Feljebb" ${i ? '' : 'disabled'}>↑</button><button class="ib" data-pd="${i}" aria-label="Eltávolítás">×</button></div>`).join('') : '<p class="muted">Még nincs kiemelt bejegyzés.</p>';
+      $$('[data-pu]').forEach(b => b.onclick = () => { const i = +b.dataset.pu; [pins[i - 1], pins[i]] = [pins[i], pins[i - 1]]; drawPins(); savePins(true); });
+      $$('[data-pd]').forEach(b => b.onclick = () => { pins.splice(+b.dataset.pd, 1); drawPins(); savePins(true); });
+    };
+    drawPins();
+    const addPin = () => { const t = $('#pin-add').value.trim(), e = t && IX.byTitle.get(norm(t)); if (!e) { toast('Válassz egy létező bejegyzést a listából.'); return; } if (!pins.includes(e.id)) pins.push(e.id); $('#pin-add').value = ''; drawPins(); savePins(true); };
+    $('#pin-go').onclick = addPin; $('#pin-add').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); addPin(); } };
+    $('#rev-m').oninput = () => saveRev();
+  }
   if (adm) $('#c-add').onclick = () => { cats.push({ id: uid('k'), name: '', desc: '', fields: [] }); drawCats(); $$('[data-n]').pop().focus(); };
 
   if (adm) {
@@ -2758,7 +3492,7 @@ function blocksOf(html) {
   const SEL = 'h2,h3,p,li,th,td,pre,figcaption,blockquote,.lenyilo-cim,.ful-cim';
   const walk = el => {
     for (const c of el.children) {
-      if (c.matches('figure.kepracs,figure.egykep')) { $$('img', c).forEach(i => out.push('[kép: ' + (i.getAttribute('src') || '').replace(/^kepek\/[a-z0-9]+-/, '') + ']')); $$('figcaption', c).forEach(f => f.textContent.trim() && out.push('  ' + f.textContent.trim())); continue; }
+      if (c.matches('figure.kepracs,figure.egykep,figure.jorossz')) { $$('img', c).forEach(i => out.push('[kép: ' + (i.getAttribute('src') || '').replace(/^kepek\/[a-z0-9]+-/, '') + ']')); $$('figcaption', c).forEach(f => f.textContent.trim() && out.push('  ' + f.textContent.trim())); continue; }
       if (c.matches('figure.video')) { out.push('[videó: ' + (c.dataset.src || 'YouTube ' + c.dataset.yt) + ']'); continue; }
       if (c.matches('hr')) { out.push('———'); continue; }
       if (c.matches('tr')) { const cells = [...c.children].map(x => x.textContent.replace(/\s+/g, ' ').trim()); if (cells.some(Boolean)) out.push('│ ' + cells.join(' │ ') + ' │'); continue; }
@@ -2815,6 +3549,13 @@ function viewHelp() {
     ${H('Admin panel', '<p>Csak adminnak: szerkesztői és admin jelszó, megjelenés (betűtípusok, betűméret, színek), kategóriák, mentett színek és sablonok. Ezek mindenkire vonatkoznak. A szerkesztők csak tartalmat szerkesztenek.</p>')}
     ${H('Hivatkozás', '<p>Jelöld ki a szöveget → <b>Bejegyzésre hivatkozás</b>. Ha a bejegyzésnek vannak címsorai, választhatsz egy <b>szakaszt</b> is, és a link pont oda ugrik. Gyorsan: írd be, hogy <b>[[</b>.</p>')}
     ${H('Egy kép', '<p>A <b>Kép</b> gombbal egyetlen képet szúrhatsz be. Méret: 25/50/75% vagy teljes szélesség — vagy húzd a kép szélén lévő kék fogantyút. A <b>Hely</b> gombokkal balra, középre vagy jobbra teheted. A képaláírás a szokásos igazítás-gombokkal (balra, középre, jobbra) igazítható, kijelölve félkövér/dőlt is lehet.</p>')}
+    ${H('Pontok a képen, vágás, forgatás', '<p>Egy <b>Kép</b> eszköztárán a <b>● Pontok</b> gombbal számozott pontokat tehetsz a képre: kattints oda, ahová kell, és írd be, mit jelöl. Olvasáskor a pontra víve az egeret (vagy rákoppintva) jelenik meg a magyarázat. A pontokat húzással mozgathatod, kattintással szerkesztheted. A <b>✎ Vágás, forgatás</b> gomb egy kis képszerkesztőt nyit: forgatás 90°-onként, vágás egy téglalap húzásával. Az eredeti kép megmarad. A nagy fotókat feltöltéskor a Tudástár magától kisebbre menti (legfeljebb 2400 px).</p>')}
+    ${H('Lépések és Jó / Rossz', '<p><b>Beszúrás › Lépések</b>: számozott lépések, mindegyikhez tehetsz képet (a lépéssávon „Kép a lépéshez”). <b>Beszúrás › Jó / Rossz</b>: két kép egymás mellett, zöld „Így jó” és piros „Így ne” kerettel.</p>')}
+    ${H('Komponensek', '<p>Mint a Figmában: egy tartalmat (pl. egy figyelmeztetést) egyszer megírsz, és sok bejegyzésbe beszúrod. Ha a komponenst szerkeszted, <b>mindenhol frissül</b>. Készítés: jelöld ki a részt, majd <b>Beszúrás › Komponens › Komponens a kijelölésből</b>. A <b>Leválasztás</b> önálló másolattá alakítja egy adott helyen. Az összes komponens: bal oldalt, „Komponensek” (szerkesztőknek).</p>')}
+    ${H('Keresés és csere', '<p>Szerkesztés közben <b>Ctrl+H</b> (vagy Ctrl+F, vagy a <b>Keresés</b> gomb): megkeresi a szöveget a bejegyzésben, és egyenként vagy egyszerre lecseréli.</p>')}
+    ${H('Fogalomtár', '<p>A szakszavak magyarázata, kártyákon, kereshetően. A bejegyzésekben minden fogalom <b>első</b> előfordulása pontozott aláhúzást kap, fölé víve megjelenik a magyarázat. A ragozott alakokat (bígelést, bígeléssel) magától felismeri.</p>')}
+    ${H('Állapot, ellenőrzés, más nevek', '<p>Szerkesztéskor jobb oldalt: <b>Állapot</b> (Kész / Vázlat / Elavult), <b>Más nevek</b> (ezekre keresve is megtalálható), és <b>Ellenőrzés</b>. Ha egy bejegyzést régóta (alapból 12 hónapja) nem ellenőrzött senki, „Felülvizsgálandó” jelzést kap — a „Röviden” dobozban a <b>✓ Még naprakész</b> gombbal lehet nyugtázni.</p>')}
+    ${H('Gyors ugrás és kiemelt bejegyzések', '<p><b>Ctrl+K</b> bárhonnan: gépelj néhány betűt, Enter, és már ott is vagy. Az admin a bejegyzések oldalán a <b>☆ Kiemelés</b> gombbal teheti ki a legfontosabbakat a kezdőlap tetejére.</p>')}
     ${H('Hasábok', '<p>A <b>Hasábok</b> gomb láthatatlan oszlopokat hoz létre (2–4), így pl. egy kép és a hozzá tartozó szöveg egymás mellé kerülhet. A szerkesztőben szaggatott vonal jelzi őket, olvasáskor nem látszanak. Ha a kurzor egy hasábban van, felül megjelenik a hasábsáv: új hasáb, hasáb törlése, egyenlő szélesség, megszüntetés. Telefonon a hasábok egymás alá kerülnek.</p>')}
     ${H('Szélességek húzása', '<p>Hasáboknál és táblázatoknál vidd az egeret két oszlop határára: megjelenik egy kék csík. Húzd el a szélesség állításához. <b>Dupla kattintás</b> a csíkon: egyenlő szélességek.</p>')}
     ${H('Képek és borítókép', '<p><b>Képrács</b>: oszlopok, sorok, képaláírások; képet húzhatsz rá vagy bemásolhatsz. A <b>Borítókép</b> a listákban látszik; ha nem választasz, az első kép lesz az.</p>')}
@@ -2857,7 +3598,7 @@ async function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
   const q = new URLSearchParams(qs || '');
-  hideFloats(); closeModal();
+  hideFloats(); closeModal(); frClose(); gtipHide();
   document.title = 'Tudástár';
   renderTop();
   window.scrollTo(0, 0);
@@ -2868,6 +3609,9 @@ async function route() {
     case 'sugo': viewHelp(); break;
     case 'valtozasok': viewChanges(); break;
     case 'osszes': viewAll(); break;
+    case 'komponensek': viewKomps(); break;
+    case 'fogalomtar': viewGlossary(q); break;
+    case 'felulvizsgalat': viewReview(); break;
     case 'kereses': viewSearch(q.get('q') || ''); break;
     case 'szerk': await viewEdit(parts[1]); break;
     case 'uj': await viewEdit(null, parts[1] || '', q.get('k')); break;
