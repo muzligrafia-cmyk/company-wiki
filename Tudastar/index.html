@@ -1185,6 +1185,7 @@ async function commitNow(mutator) {
   const latest = data || normalizeData(JSON.parse(JSON.stringify(S.data)));
   if (text) { const day = new Date().toISOString().slice(0, 10) + '.js'; if (!(await exists(['elozmenyek', '_teljes'], day))) await writeFile(['elozmenyek', '_teljes'], day, text); }
   const res = await mutator(latest);
+  normalizeData(latest);
   await writeFile(DATA_DIR, DATA_FILE, serialize(latest));
   S.data = latest; S.dataMissing = false; buildIndex(); applyTheme(S.data.settings.theme);
   return res;
@@ -3728,6 +3729,36 @@ async function editFa(d) {
   const c = faClean(JSON.stringify(res)); if (!c) { toast('Hibás hibakereső — nem mentettem.'); return false; }
   d.dataset.fa = c; decorateFa(d); markDirty(); return true;
 }
+const SAMPLE = {"people": [{"id": "pmintaeva", "kind": "kollega", "name": "Szabó Éva (minta)", "role": "ügyvezető", "team": "Vezetés", "skills": ["ügyfelek", "árajánlat"], "boss": ""}, {"id": "pmintaanna", "kind": "kollega", "name": "Kovács Anna (minta)", "role": "lézeres gyártás", "team": "Gyártás", "skills": ["Trotec", "anyagbeállítás"], "boss": "pmintaeva"}, {"id": "pmintakata", "kind": "kollega", "name": "Tóth Kata (minta)", "role": "lézeres gyártás", "team": "Gyártás", "skills": ["karbantartás"], "boss": "pmintaanna"}, {"id": "pmintabence", "kind": "kollega", "name": "Nagy Bence (minta)", "role": "grafikus", "team": "Grafika", "skills": ["Illustrator-szkriptek", "vágófájlok"], "boss": "pmintaeva"}, {"id": "pmintatrotec", "kind": "szerviz", "name": "Trotec Szerviz (minta)", "role": "gépszerviz", "company": "Trotec Hungary", "phone": "+36 1 234 5678", "email": "szerviz@pelda.hu", "note": "Ügyfélszám: 12345 (minta)"}], "glossary": [{"id": "gmintabigeles", "term": "bígelés", "forms": ["bígelni", "bígelt"], "def": "Hajtásvonal benyomása a papírba, hogy szépen, törés nélkül hajoljon. A lézeren piros (255, 0, 0) vonal.", "entry": "b-lezerszinek"}, {"id": "gmintagravir", "term": "gravírozás", "forms": [], "def": "A felület égetése átvágás nélkül. Fekete kitöltés = gravír.", "entry": ""}, {"id": "gmintaperfor", "term": "perforálás", "forms": ["perforált"], "def": "Szaggatott vágás, amely mentén a papír könnyen hajlik vagy kitéphető. A lézeren kék (0, 0, 255) vonal.", "entry": "b-lezerszinek"}], "entries": [{"id": "cmintaelszivas", "kind": "komp", "group": "Figyelmeztetések (minta)", "title": "Elszívás figyelmeztetés (minta)", "category": "", "tags": [], "fields": [], "attachments": [], "thumb": "", "html": "<div class=\"doboz\" data-tipus=\"tilos\"><p>Elszívás nélkül <strong>soha</strong> ne indítsd el a lézert — a füst tönkreteszi a lencsét, és tűzveszélyes.</p></div>"}, {"id": "cmintacmyk", "kind": "komp", "group": "Figyelmeztetések (minta)", "title": "CMYK tilos (minta)", "category": "", "tags": [], "fields": [], "attachments": [], "thumb": "", "html": "<div class=\"doboz\" data-tipus=\"figyelem\"><p>CMYK fájlt soha ne küldj a lézerre — a gép csak a pontos RGB-színeket ismeri fel.</p></div>"}, {"id": "cmintalezer", "kind": "komp", "group": "Lézer (minta)", "title": "Lézer alapbeállítás (minta)", "category": "", "tags": [], "fields": [], "attachments": [], "thumb": "", "html": "<table><thead><tr><th>Anyag</th><th>Teljesítmény</th><th>Sebesség</th></tr></thead><tbody><tr><td>Papír 300 g</td><td>40%</td><td>1,2 m/s</td></tr><tr><td>Karton 1 mm</td><td>65%</td><td>0,6 m/s</td></tr></tbody></table>"}, {"id": "cmintajegyzet", "kind": "komp", "group": "", "title": "Kapcsolattartó jegyzet (minta)", "category": "", "tags": [], "fields": [], "attachments": [], "thumb": "", "html": "<p>Kérdés esetén szólj <span class=\"szemely\" data-p=\"pmintaanna\"></span> kollégának.</p>"}, {"id": "bmintadompi", "title": "Dömpi (Trotec 400) (minta)", "aliases": ["Dömpi", "Trotec 400"], "category": "k4", "tags": ["lézer", "gép"], "fields": [{"k": "Típus", "v": "CO2 lézer"}, {"k": "Helye", "v": "Hátsó műhely"}, {"k": "Fázis", "v": "Onboarding"}], "attachments": [], "thumb": "", "html": "<p>A <strong>Dömpi</strong> a nagyobbik lézerünk (Trotec Speedy 400). Papírt, kartont és vékony fát vágunk vele.</p><div class=\"kerdezz\"><div class=\"kk\" data-p=\"pmintaanna\"><p>Anyagbeállítások, új papírtípus</p></div><div class=\"kk\" data-p=\"pmintakata\"><p>Karbantartás, lencsetisztítás</p></div></div><h2>Bekapcsolás</h2><div class=\"lepesek\"><div class=\"lepes\"><p>Kapcsold be az <strong>elszívást</strong>.</p></div><div class=\"lepes\"><p>Kapcsold be a gépet a jobb oldali kulccsal, és várd meg, míg a fej a kezdőpozícióba áll.</p></div><div class=\"lepes\"><p>Indítsd el a Ruby-t, és nyisd meg a munkát.</p></div></div><div class=\"komp\" data-komp=\"cmintaelszivas\"></div><h2>Ha valami nem jó</h2><div class=\"hibafa\" data-fa=\"{&quot;title&quot;: &quot;Nem vág át a lézer&quot;, &quot;start&quot;: &quot;n1&quot;, &quot;nodes&quot;: {&quot;n1&quot;: {&quot;t&quot;: &quot;Rendben van a fókusz?&quot;, &quot;o&quot;: [{&quot;l&quot;: &quot;Igen&quot;, &quot;to&quot;: &quot;n2&quot;}, {&quot;l&quot;: &quot;Nem&quot;, &quot;to&quot;: &quot;n3&quot;}]}, &quot;n2&quot;: {&quot;t&quot;: &quot;Tiszta a lencse?&quot;, &quot;o&quot;: [{&quot;l&quot;: &quot;Igen&quot;, &quot;to&quot;: &quot;n4&quot;}, {&quot;l&quot;: &quot;Nem&quot;, &quot;to&quot;: &quot;n5&quot;}]}, &quot;n3&quot;: {&quot;t&quot;: &quot;Fókuszálj újra a mérőpálcával, majd próbáld újra.&quot;, &quot;end&quot;: true}, &quot;n4&quot;: {&quot;t&quot;: &quot;Növeld a teljesítményt 5%-kal, és nézd meg az anyag beállítását a Ruby-ban.&quot;, &quot;end&quot;: true}, &quot;n5&quot;: {&quot;t&quot;: &quot;Tisztítsd meg a lencsét lencsetisztító kendővel.&quot;, &quot;end&quot;: true, &quot;e&quot;: &quot;bmintadompi&quot;}}}\"></div><h2>Szerviz</h2><div class=\"nevjegy\" data-p=\"pmintatrotec\"></div><h2>Karbantartási napló</h2><div class=\"naplo\"><div class=\"nb\" data-d=\"2026-12-10\" data-n=\"Tóth Kata\"><p>Lencse megtisztítva, fókusz beállítva.</p></div><div class=\"nb\" data-d=\"2026-11-28\" data-n=\"Kovács Anna\"><p>Új anyagprofil: Munken Pure 300 g.</p></div></div>"}, {"id": "bmintamunkatarsak", "title": "Munkatársak (minta)", "category": "k1", "tags": ["csapat"], "fields": [], "attachments": [], "thumb": "", "html": "<p>Ki kicsoda nálunk — a kártyák és az ábra a <strong>Kapcsolatok</strong> oldal adataiból frissülnek.</p><h2>Szervezeti ábra</h2><div class=\"orgchart\"></div><h2>Csapatok</h2><div class=\"csapat\" data-mod=\"mind\"></div>"}]};
+const isSample = id => /^[a-z]minta/.test(id || '');
+async function loadSamples() {
+  try {
+    let n = 0;
+    await commit(d => {
+      const now = new Date().toISOString();
+      SAMPLE.people.forEach(p => { if (!d.people.some(x => x.id === p.id)) { d.people.push({ role: '', company: '', phone: '', email: '', note: '', team: '', skills: [], boss: '', photo: '', gone: false, ...p }); n++; } });
+      SAMPLE.glossary.forEach(g => { if (!d.glossary.some(x => x.id === g.id)) { d.glossary.push({ ...g, updated: now, by: S.me }); n++; } });
+      SAMPLE.entries.forEach(e => { if (!d.entries.some(x => x.id === e.id)) { const v = { ...e, html: sanitizeHTML(e.html), created: now, updated: now, updatedBy: S.me || 'Tudástár', reviewed: { at: now, by: S.me || 'Tudástár' }, rev: 1 }; d.entries.push(v); logChange(d, v, 'uj'); n++; } });
+    });
+    toast(n ? `Mintaadatok betöltve (${n} elem) ✓` : 'A mintaadatok már be vannak töltve.', 4500); route();
+  } catch (e) { alertModal('Nem sikerült', `<p>${esc(e.message)}</p>`); }
+}
+async function removeSamples() {
+  if (!(await confirmModal('Törlöd a mintaadatokat?', '<p>Minden „(minta)” jelölésű kapcsolat, fogalom, komponens és bejegyzés törlődik. A saját tartalmaidhoz nem nyúl — de ha egy saját bejegyzésbe beszúrtál minta-komponenst vagy minta-személyt, ott „törölt” jelenik meg.</p>', 'Törlés', true))) return;
+  try {
+    let n = 0;
+    await commit(async d => {
+      for (const e of d.entries.filter(x => isSample(x.id))) { await writeHistory(e, 'mintaadat törölve'); logChange(d, e, 'torol'); n++; }
+      d.entries = d.entries.filter(x => !isSample(x.id));
+      n += d.people.filter(x => isSample(x.id)).length + d.glossary.filter(x => isSample(x.id)).length;
+      d.people = d.people.filter(x => !isSample(x.id)); d.people.forEach(p => { if (isSample(p.boss)) p.boss = ''; });
+      d.glossary = d.glossary.filter(x => !isSample(x.id));
+      d.settings.pinned = d.settings.pinned.filter(x => !isSample(x)); d.settings.onb.order = d.settings.onb.order.filter(x => !isSample(x));
+      d.entries.forEach(e => { if (Array.isArray(e.ask)) e.ask = e.ask.filter(x => !isSample(x)); });
+    });
+    toast(`Mintaadatok törölve (${n} elem)`, 4000); route();
+  } catch (e) { alertModal('Nem sikerült', `<p>${esc(e.message)}</p>`); }
+}
 /* ====================== komponensek ====================== */
 function viewKomp(e) {
   const uses = kompUses(e.id);
@@ -3937,6 +3968,8 @@ async function viewSettings(mode) {
     <div class="fieldrow"><div><label for="pin-add">Bejegyzés hozzáadása</label><input id="pin-add" type="text" list="pin-dl" placeholder="Kezdd el gépelni a címet…"><datalist id="pin-dl">${pages().map(p => `<option value="${esc(p.title)}">`).join('')}</datalist></div><button class="btn" id="pin-go">${IC.plus('currentColor')}Hozzáadás</button></div>
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Kezdőknek oldal<span class="autost" id="st-onb"></span></h2><p class="sub">Azok a bejegyzések kerülnek a „Kezdőknek” oldalra, amelyek adatai között ez a mező és érték szerepel.</p>
     <div class="fieldrow"><div><label for="onb-k">Adatmező neve</label><input id="onb-k" type="text" value="${esc(S.data.settings.onb.k)}"></div><div><label for="onb-v">Értéke</label><input id="onb-v" type="text" value="${esc(S.data.settings.onb.v)}"></div></div>
+    <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Mintaadatok</h2><p class="sub">Kipróbáláshoz: minta kollégák (szervezeti ábrával), szerviz-kapcsolat, fogalmak, csoportosított komponensek, egy „Dömpi” gép-bejegyzés (Kit kérdezz?, lépések, hibakereső, napló, névjegy) és egy „Munkatársak” oldal. Mind „(minta)” jelölésű, és egy kattintással törölhető.</p>
+    <p style="display:flex;gap:calc(var(--k)*12px);flex-wrap:wrap"><button class="btn" id="smp-load">Mintaadatok betöltése</button><button class="btn danger" id="smp-del" ${S.data.entries.some(e => isSample(e.id)) || S.data.people.some(p => isSample(p.id)) ? '' : 'disabled'}>Mintaadatok törlése</button></p>
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Felülvizsgálat<span class="autost" id="st-rev"></span></h2><p class="sub">Ennyi hónap után jelöli a bejegyzést „Felülvizsgálandó”-nak, ha senki nem ellenőrizte. 0 = kikapcsolva.</p>
     <div class="fieldrow"><div><label for="rev-m">Hónapok</label><input id="rev-m" type="number" min="0" max="60" value="${S.data.settings.reviewMonths}" style="max-width:calc(var(--k)*140px)"></div></div>
 
@@ -4001,6 +4034,7 @@ async function viewSettings(mode) {
     const addPin = () => { const t = $('#pin-add').value.trim(), e = t && IX.byTitle.get(norm(t)); if (!e) { toast('Válassz egy létező bejegyzést a listából.'); return; } if (!pins.includes(e.id)) pins.push(e.id); $('#pin-add').value = ''; drawPins(); savePins(true); };
     $('#pin-go').onclick = addPin; $('#pin-add').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); addPin(); } };
     $('#rev-m').oninput = () => saveRev();
+    $('#smp-load').onclick = loadSamples; $('#smp-del').onclick = removeSamples;
     const saveOnb = auto('st-onb', async () => { const k = $('#onb-k').value.trim(), v = $('#onb-v').value.trim(); if (!k || !v) return 'Mindkét mező kell.'; await commit(d => { d.settings.onb.k = k; d.settings.onb.v = v; }); renderSideOnly(); });
     $('#onb-k').oninput = () => saveOnb(); $('#onb-v').oninput = () => saveOnb();
   }
