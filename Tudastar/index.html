@@ -66,6 +66,16 @@ h1,h2,h3{font-family:var(--serif);line-height:1.2;letter-spacing:-.01em}
 .meta{font-size:calc(var(--k)*16px);color:var(--muted);margin-top:calc(var(--k)*10px);padding-bottom:calc(var(--k)*22px);border-bottom:1px solid var(--line2)}
 .artbody{display:flex;flex-wrap:wrap;gap:calc(var(--k)*40px);margin-top:calc(var(--k)*26px);align-items:flex-start}
 .artbody .content{flex:999 1 calc(var(--k)*420px);min-width:0}
+.factcol{flex:1 1 calc(var(--k)*250px);max-width:calc(var(--k)*310px);display:flex;flex-direction:column;gap:calc(var(--k)*16px);min-width:0}
+.factcol .facts{max-width:none}
+.attbox{border:2px solid var(--link);background:color-mix(in srgb,var(--link) 8%,var(--card));border-radius:calc(var(--k)*12px);padding:calc(var(--k)*18px) calc(var(--k)*20px);font-size:calc(var(--k)*17px)}
+.attbox .h{display:flex;align-items:center;gap:calc(var(--k)*8px);font-family:var(--serif);font-weight:700;font-size:calc(var(--k)*21px);color:var(--link);margin-bottom:calc(var(--k)*10px)}
+.attbox .h svg{width:calc(var(--k)*24px);height:calc(var(--k)*24px)}
+.attbox .h .n{margin-left:auto;background:var(--link);color:var(--card);font-family:var(--sans);font-size:calc(var(--k)*14px);font-weight:700;min-width:calc(var(--k)*28px);height:calc(var(--k)*28px);border-radius:calc(var(--k)*999px);display:inline-flex;align-items:center;justify-content:center;padding:0 calc(var(--k)*8px)}
+.attbox .att{color:var(--ink);font-weight:600;text-decoration:none;padding:calc(var(--k)*6px) calc(var(--k)*10px);margin:0 calc(var(--k)*-10px);border-radius:calc(var(--k)*8px)}
+.attbox svg{stroke:var(--link)}
+.attbox .att svg{flex:none}
+.attbox .att:hover{background:color-mix(in srgb,var(--link) 14%,var(--card));color:var(--link)}
 .facts{flex:1 1 calc(var(--k)*250px);max-width:calc(var(--k)*310px);background:var(--bg);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*22px) calc(var(--k)*24px);font-size:calc(var(--k)*17px)}
 .facts .h{font-family:var(--serif);font-weight:700;font-size:calc(var(--k)*21px);margin-bottom:calc(var(--k)*14px)}
 .facts .row{margin-bottom:calc(var(--k)*14px)}
@@ -749,7 +759,8 @@ body.imgsz,body.imgsz *{cursor:ew-resize!important;user-select:none!important}
   .main{display:block}
   .card{border:0;padding:0;border-radius:0}
   .artbody{display:block;margin-top:calc(var(--k)*12px)}
-  .facts{max-width:none;margin:0 0 calc(var(--k)*16px);break-inside:avoid}
+  .factcol{max-width:none;display:block}
+  .facts,.attbox{max-width:none;margin:0 0 calc(var(--k)*16px);break-inside:avoid}
   .factthumb{display:none !important}
   .facts .row{display:inline-block;margin:0 24px 8px 0;vertical-align:top}
   .fulek{border:0}.fulek>.ful{display:block !important;padding:calc(var(--k)*6px) 0}
@@ -912,7 +923,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.8M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.9M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -1600,15 +1611,14 @@ function viewEntry(id, anchor) {
       <div class="meta">Utoljára szerkesztette: ${esc(e.updatedBy || 'ismeretlen')} · ${esc(fmtDate(e.updated))}${e.aliases.length ? ` · Más néven: ${esc(e.aliases.join(', '))}` : ''}</div>
       <div class="artbody">
         <div class="content" id="content">${e.status === 'elavult' ? `<div class="stbanner elavult">${IC.warn}<span><b>Elavult bejegyzés.</b> Lehet, hogy már nem így csináljuk — kérdezz rá, mielőtt követed.</span></div>` : e.status === 'vazlat' ? '<div class="stbanner vazlat">✎<span><b>Vázlat</b> — ez a bejegyzés még készül, hiányos lehet.</span></div>' : ''}${renderContent(e.html, e.id) || '<p class="muted">Ez a bejegyzés még üres.</p>'}</div>
-        <aside class="facts" aria-label="Röviden">${thumbOf(e) ? `<img class="factthumb" src="${esc(thumbOf(e))}" alt="${esc(e.title)} — borítókép">` : ''}<div class="h">Röviden</div>
+        <div class="factcol"><aside class="facts" aria-label="Röviden">${thumbOf(e) ? `<img class="factthumb" src="${esc(thumbOf(e))}" alt="${esc(e.title)} — borítókép">` : ''}<div class="h">Röviden</div>
           <div class="row"><div class="k">Kategória</div>${cat ? `<a href="#/k/${encodeURIComponent(cat.id)}">${esc(cat.name)}</a>` : '—'}</div>
           ${e.fields.filter(f => f.k && f.v).map(f => `<div class="row"><div class="k">${esc(f.k)}</div>${cat ? `<a href="#/k/${encodeURIComponent(cat.id)}?f=${encodeURIComponent(f.k + '::' + f.v)}" title="Hasonlók ebben a kategóriában">${esc(f.v)}</a>` : esc(f.v)}</div>`).join('')}
           ${e.tags.length ? `<div class="row"><div class="k">Címkék</div><div class="chips">${e.tags.map(t => `<a class="chip" href="#/kereses?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div></div>` : ''}
-          ${e.attachments.length ? `<div class="row"><div class="k">Mellékletek</div>${e.attachments.map(a => `<a class="att" href="mellekletek/${encodeURIComponent(a.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(a.name)}</span></a>`).join('')}</div>` : ''}
           ${(() => { const ap = askPeople(e); return (ap.inh.length ? `<div class="row"><div class="k">Kit kérdezz?</div><div class="askchips">${ap.inh.map(chipHTML).join('')}</div></div>` : '') + (ap.ext.length ? `<div class="row"><div class="k">Kapcsolatok</div><div class="askchips">${ap.ext.map(chipHTML).join('')}</div></div>` : ''); })()}
           <div class="row"><div class="k">Létrehozva</div>${esc(fmtDay(e.created))}</div>
           <div class="row ${isStale(e) ? 'regi' : ''}"><div class="k">${isStale(e) ? 'Felülvizsgálandó — utoljára ellenőrizve' : 'Ellenőrizve'}</div>${esc(fmtDay(lastRev(e)))}${e.reviewed && e.reviewed.by ? ' · ' + esc(e.reviewed.by) : ''}${S.editor ? `<div class="revbtn"><button class="btn small" id="revBtn" title="Átnézted, és minden stimmel?">✓ Még naprakész</button></div>` : ''}</div>
-        </aside>
+        </aside>${e.attachments.length ? `<section class="attbox" aria-label="Mellékletek"><div class="h">${IC.file}Mellékletek <span class="n">${e.attachments.length}</span></div>${e.attachments.map(a => `<a class="att" href="mellekletek/${encodeURIComponent(a.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(a.name)}</span></a>`).join('')}</section>` : ''}</div>
       </div>
     </article>
     ${(() => { const sib = entriesIn(e.category), ix = sib.findIndex(x => x.id === e.id), pv = sib[ix - 1], nx = sib[ix + 1]; return (pv || nx) ? `<nav class="card pn" aria-label="Lapozás a kategóriában">${pv ? `<a href="#/b/${encodeURIComponent(pv.id)}"><small>← Előző</small>${esc(pv.title)}</a>` : ''}${nx ? `<a class="next" href="#/b/${encodeURIComponent(nx.id)}"><small>Következő →</small>${esc(nx.title)}</a>` : ''}</nav>` : ''; })()}
