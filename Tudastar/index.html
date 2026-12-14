@@ -940,7 +940,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.12M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.13M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -4190,9 +4190,17 @@ async function viewSettings(mode) {
     const go = async () => { const el2 = $('#' + id); try { if (el2) el2.textContent = 'mentés…'; const msg = await fn(); if (el2 && el2.isConnected) { el2.className = 'autost ' + (msg ? 'err' : 'ok'); el2.textContent = msg || ('✓ Mentve ' + new Date().toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' })); } } catch (e) { if (el2) { el2.className = 'autost err'; el2.textContent = 'Nem sikerült: ' + e.message; } } };
     if (now) go(); else t = setTimeout(go, 1100); }; };
   const saveCats = auto('st-cat', async () => {
-    const clean = cats.map(c => ({ ...c, name: c.name.trim(), desc: (c.desc || '').trim(), fields: c.fields || [] })).filter(c => c.name);
+    const all = cats.map(c => ({ ...c, name: c.name.trim(), desc: (c.desc || '').trim(), fields: c.fields || [] }));
+    const used = id => S.data.entries.some(e => e.kind !== 'komp' && e.category === id);
+    if (all.some(c => !c.name && used(c.id))) return 'Az egyik kategória neve üres — írj be egy nevet, addig nem mentem.';
+    const clean = all.filter(c => c.name);
     if (!clean.length) return 'Legalább egy kategória kell.';
-    await commit(d => { const keep = new Set(clean.map(c => c.id)); if (d.entries.some(e => !keep.has(e.category))) throw new Error('közben került bejegyzés egy törölt kategóriába'); d.settings.categories = clean; });
+    await commit(d => {
+      const keep = new Set(clean.map(c => c.id));
+      const lost = d.entries.filter(e => e.kind !== 'komp' && e.category && !keep.has(e.category));
+      if (lost.length) { const c = d.settings.categories.find(x => x.id === lost[0].category); throw new Error(`a(z) „${c ? c.name : lost[0].category}” kategóriában ${lost.length} bejegyzés van (pl. „${lost[0].title}”), ezért nem törölhető — előbb tedd át őket máshova`); }
+      d.settings.categories = clean;
+    });
     renderSideOnly();
   });
   const saveCols = auto('st-col', async () => {
