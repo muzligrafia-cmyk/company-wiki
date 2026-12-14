@@ -923,7 +923,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.9M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.10M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -2703,8 +2703,8 @@ function insertBlock(node) {
   if (sel.rangeCount) {
     const r = sel.getRangeAt(0);
     if (ed.contains(r.startContainer)) {
-      const cont = nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart,.hasab,.lepes,.nb');
-      if (cont && ed.contains(cont) && !node.matches('.fulek,.lenyilo,.hasabok,.lepesek')) base = cont;
+      const cont = node.matches('.hasabok') ? nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart') : nodeOf(r).closest('.doboz,.lenyilo-tart,.ful-tart,.hasab,.lepes,.nb');
+      if (cont && ed.contains(cont) && !node.matches('.fulek,.lenyilo,.lepesek')) base = cont;
       if (r.startContainer === base) ref = base.childNodes[Math.max(0, r.startOffset - 1)] || null;
       else { let n = r.startContainer; while (n && n.parentNode !== base) n = n.parentNode; ref = n; }
     }
@@ -3171,6 +3171,20 @@ function wireEditor() {
   ed.addEventListener('keydown', ev => {
     if (S.slash && slashKey(ev)) return;
     const k = ev.key.toLowerCase(), mod = ev.ctrlKey || ev.metaKey;
+    if (mod && k === 'a' && !ev.shiftKey && !ev.altKey) {
+      const r = selRangeInEd();
+      if (r && !(S.bsel && bselIsCurrent())) {
+        const SC = 'td,th,figcaption,.lenyilo-cim,.ful-cim,.lenyilo-tart,.ful-tart,.doboz,.hasab,.lepes,.nb,.kk,blockquote,pre,li,ul,ol,table,.hasabok,.lepesek,.lenyilo,.fulek,.naplo,.kerdezz';
+        const flat = x => x.replace(/\s+/g, '');
+        let el = nodeOf(r).closest(SC);
+        while (el && $('#ed').contains(el) && el !== $('#ed')) {
+          const er = document.createRange(); er.selectNodeContents(el);
+          const covered = !r.collapsed && flat(r.toString()) === flat(er.toString()) && (el.contains(r.commonAncestorContainer) || r.commonAncestorContainer.contains(el));
+          if (!covered) { ev.preventDefault(); const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(er); setTimeout(updateFloats, 0); return; }
+          el = el.parentElement && el.parentElement.closest(SC);
+        }
+      }
+    }
     if (S.bsel && bselIsCurrent()) {
       const b = S.bsel;
       if (ev.altKey && ev.shiftKey && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) { ev.preventDefault(); S.mvBlock = b; moveBlock(ev.key === 'ArrowUp' ? -1 : 1); return; }
@@ -4350,7 +4364,8 @@ function viewHelp() {
     ${H('Kit kérdezz? blokk, csapat, szervezeti ábra', '<p><b>Beszúrás › Kit kérdezz?</b>: témánként egy-egy kolléga (pl. „Lézerbeállítások → Anna”). A „Röviden” doboz „Kit kérdezz?” sora magától összegyűjti a bejegyzésben megnevezett kollégákat; a külsős szerviz és beszállító „Kapcsolatok” sorba kerül. <b>Csapat / munkatársak</b>: munkatárs-kártyák (fotó, beosztás, részleg, mihez ért) — mindenki, egy részleg, vagy kiválasztott emberek. <b>Szervezeti ábra</b>: a Kapcsolatoknál megadott „Felettese” mezőkből épül fel magától.</p>')}
     ${H('Kapcsolatok és „Kit kérdezz?”', '<p>Bal oldalt, <b>Kapcsolatok</b>: kollégák, beszállítók, szerviz. A szerkesztőben <b>Beszúrás › Személy / kapcsolat</b>: névként (a szövegben) vagy névjegyként (telefon, e-mail). Ezek példányok: ha a kapcsolatot módosítod, mindenhol frissül. Ha valaki elmegy, a névjegyén a <b>Csere mindenhol…</b> egy lépésben átírja az utódjára. A „Kit kérdezz?” jobb oldalt, szerkesztéskor állítható.</p>')}
     ${H('Onboarding és nyomtatási lista', '<p>Az <b>Onboarding</b> oldalra azok a bejegyzések kerülnek, amelyeknél az adatok között <i>Fázis → Onboarding</i> szerepel (az admin módosíthatja), sorrendben, kipipálható haladással. A bejegyzéseknél a <b>＋ Nyomtatási lista</b> gombbal gyűjthetsz, majd a bal oldali <b>Nyomtatási lista</b> oldalon egyben nyomtathatod vagy mentheted PDF-be.</p>')}
-    ${H('Hasábok', '<p>A <b>Hasábok</b> gomb láthatatlan oszlopokat hoz létre (2–4), így pl. egy kép és a hozzá tartozó szöveg egymás mellé kerülhet. A szerkesztőben szaggatott vonal jelzi őket, olvasáskor nem látszanak. Ha a kurzor egy hasábban van, felül megjelenik a hasábsáv: új hasáb, hasáb törlése, egyenlő szélesség, megszüntetés. Telefonon a hasábok egymás alá kerülnek.</p>')}
+    ${H('Kijelölés részenként (Ctrl+A)', '<p>A <b>Ctrl+A</b> először csak azt a részt jelöli ki, ahol a kurzor áll: egy táblázatcellát, képaláírást, kiemelt dobozt, fület, lenyíló részt, hasábot, lépést vagy listaelemet. Ha újra megnyomod, mindig eggyel nagyobb részre bővül (pl. cella → táblázat), a végén pedig az egész cikkre.</p>')}
+    ${H('Hasábok', '<p>A <b>Hasábok</b> gomb láthatatlan oszlopokat hoz létre (2–4), így pl. egy kép és a hozzá tartozó szöveg egymás mellé kerülhet. Fülön, lenyíló részen vagy kiemelt dobozon belül is használható: tedd oda a kurzort, és úgy szúrd be. A szerkesztőben szaggatott vonal jelzi őket, olvasáskor nem látszanak. Ha a kurzor egy hasábban van, felül megjelenik a hasábsáv: új hasáb, hasáb törlése, egyenlő szélesség, megszüntetés. Telefonon a hasábok egymás alá kerülnek.</p>')}
     ${H('Szélességek húzása', '<p>Hasáboknál és táblázatoknál vidd az egeret két oszlop határára: megjelenik egy kék csík. Húzd el a szélesség állításához. <b>Dupla kattintás</b> a csíkon: egyenlő szélességek.</p>')}
     ${H('Képek és borítókép', '<p><b>Képrács</b>: oszlopok, sorok, képaláírások; képet húzhatsz rá vagy bemásolhatsz. A <b>Borítókép</b> a listákban látszik; ha nem választasz, az első kép lesz az.</p>')}
     ${H('Beszúrás menü', '<p><b>Figyelmeztető doboz</b> (Figyelem, Tipp, Tilos, Infó) · <b>Lenyíló szakasz</b> · <b>Fülek</b> · <b>Videó</b> · <b>Letöltés gomb</b> · <b>Színminta</b> · <b>Kód</b> · <b>HTML-blokk</b> · <b>Kiemelt bekezdés</b> · <b>Elválasztó vonal</b>. Ha a kurzor egy dobozban, lenyílóban vagy fülön áll, felette megjelenik a hozzá tartozó kis sáv (típusváltás, új fül, megszüntetés).</p>')}
