@@ -192,6 +192,7 @@ figure.kepracs.dragover{background:var(--linkbg)}
 #selbar{display:flex;align-items:center;gap:calc(var(--k)*4px);background:var(--ink);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*5px);box-shadow:0 calc(var(--k)*8px) calc(var(--k)*24px) rgba(29,28,26,.25)}
 #selbar button{height:calc(var(--k)*44px);min-width:calc(var(--k)*44px);padding:0 calc(var(--k)*12px);border:0;border-radius:calc(var(--k)*8px);background:transparent;color:#fff;font-size:calc(var(--k)*17px);font-weight:600;display:inline-flex;align-items:center;gap:calc(var(--k)*8px)}
 #selbar button:hover{background:#3A3833}
+#selbar button.on{background:#4A4740;box-shadow:inset 0 0 0 1px #8A857B}
 #selbar .sep{width:1px;height:calc(var(--k)*26px);background:var(--muted);margin:0 calc(var(--k)*4px)}
 #tblbar,#blkbar{display:flex;flex-wrap:wrap;gap:calc(var(--k)*4px);background:var(--card);border:1px solid var(--lineb);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*5px);box-shadow:0 calc(var(--k)*8px) calc(var(--k)*24px) rgba(29,28,26,.16)}
 #tblbar button,#blkbar button{height:calc(var(--k)*42px);padding:0 calc(var(--k)*12px);border:0;border-radius:calc(var(--k)*8px);background:transparent;font-size:calc(var(--k)*16px);font-weight:500}
@@ -372,7 +373,7 @@ figure.video figcaption{font-size:calc(var(--k)*16px);color:var(--muted);margin-
 .themeprev p{margin:0 0 calc(var(--k)*12px)}
 svg[width="20"]{width:calc(var(--k)*20px);height:calc(var(--k)*20px)}svg[width="22"]{width:calc(var(--k)*22px);height:calc(var(--k)*22px)}svg[width="24"]{width:calc(var(--k)*24px);height:calc(var(--k)*24px)}svg[width="26"]{width:calc(var(--k)*26px);height:calc(var(--k)*26px)}svg[width="28"]{width:calc(var(--k)*28px);height:calc(var(--k)*28px)}svg[width="34"]{width:calc(var(--k)*34px);height:calc(var(--k)*34px)}
 #movebar{display:flex;flex-direction:column;gap:2px}
-#movebar button{width:calc(var(--k)*26px);height:calc(var(--k)*26px);border:1px solid var(--lineb);border-radius:calc(var(--k)*7px);background:var(--card);color:var(--muted);font-size:calc(var(--k)*14px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+#movebar button{width:calc(var(--k)*36px);height:calc(var(--k)*36px);box-shadow:0 2px 6px rgba(0,0,0,.08);border:1px solid var(--lineb);border-radius:calc(var(--k)*7px);background:var(--card);color:var(--muted);font-size:calc(var(--k)*14px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 #movebar button:hover{color:var(--ink);border-color:var(--ink)}
 #linkbar{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--k)*4px);background:var(--card);border:1px solid var(--lineb);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*5px) calc(var(--k)*5px) calc(var(--k)*5px) calc(var(--k)*12px);box-shadow:0 calc(var(--k)*8px) calc(var(--k)*24px) rgba(29,28,26,.16);max-width:min(calc(var(--k)*560px),calc(100vw - calc(var(--k)*24px)));font-size:calc(var(--k)*16px)}
 #linkbar .tg{flex:1 1 calc(var(--k)*160px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
@@ -907,7 +908,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.6M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.7M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -2819,6 +2820,9 @@ function placeFloat(el, rect, below) {
   if (!below && top < ($('#top') ? $('#top').offsetHeight : 60) + 8) top = rect.bottom + 10;
   if (top + h > innerHeight - 8) top = Math.max(8, rect.top - h - 10);
   top = Math.min(Math.max(8, top), Math.max(8, innerHeight - h - 8));
+  const mv = el.id !== 'movebar' && $('#movebar');
+  if (mv) { const m = mv.getBoundingClientRect(), hit = (l, t) => !(l + w < m.left - 6 || l > m.right + 6 || t + h < m.top - 6 || t > m.bottom + 6);
+    if (hit(left, top)) { const l2 = Math.min(m.right + 10, innerWidth - w - 8); if (!hit(l2, top)) left = l2; else top = m.bottom + 8; } }
   el.style.left = left + 'px'; el.style.top = top + 'px';
 }
 function selRangeInEd() {
@@ -2862,8 +2866,9 @@ function updateFloats() {
   const sb = document.createElement('div'); sb.id = 'selbar'; sb.className = 'float'; sb.setAttribute('role', 'toolbar'); sb.setAttribute('aria-label', 'Kijelölés');
   sb.innerHTML = `<button data-s="bold" aria-label="Félkövér" style="font-size:calc(var(--k)*19px)">B</button><button data-s="italic" aria-label="Dőlt" style="font-style:italic;font-family:Georgia,serif;font-size:calc(var(--k)*19px)">I</button><button data-s="underline" aria-label="Aláhúzott" style="text-decoration:underline;font-size:calc(var(--k)*19px)">U</button><button data-s="fg" aria-label="Szövegszín" title="Szövegszín" style="font-size:calc(var(--k)*19px);text-decoration:underline;text-decoration-color:#E5484D;text-decoration-thickness:3px">A</button><button data-s="bg" aria-label="Kiemelés" title="Kiemelő" style="font-size:calc(var(--k)*17px)"><span style="background:#FFE066;color:#1D1C1A;padding:0 calc(var(--k)*4px);border-radius:3px">ab</span></button><span class="sep"></span>
     <button data-s="elink" style="background:#3A3833">${IC.link('#FFFFFF')}Bejegyzésre hivatkozás</button><button data-s="url">${IC.globe('#FFFFFF')}Webcím</button>
-    ${inLink ? '<button data-s="unlink">Link törlése</button>' : ''}`;
-  $$('button', sb).forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => toolbarCmd(b.dataset.s); });
+    ${inLink ? '<button data-s="unlink">Link törlése</button>' : ''}<span class="sep"></span><button data-s="al-l" aria-label="Balra igazítás" title="Balra igazítás"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button><button data-s="al-c" aria-label="Középre igazítás" title="Középre igazítás"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button><button data-s="al-r" aria-label="Jobbra igazítás" title="Jobbra igazítás"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button><button data-s="al-j" aria-label="Sorkizárt" title="Sorkizárt"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></svg></button>`;
+  { const tg = alignTargets(); const cur = tg.length ? (tg[0].dataset.al || 'l') : ''; $$('[data-s^="al-"]', sb).forEach(b => b.classList.toggle('on', b.dataset.s === 'al-' + cur)); }
+  $$('button', sb).forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => { toolbarCmd(b.dataset.s); if (/^al-/.test(b.dataset.s)) $$('[data-s^="al-"]', sb).forEach(x => x.classList.toggle('on', x === b)); }; });
   placeFloat(sb, r.getBoundingClientRect(), false);
 }
 const BLOCK_ROOT = () => $('#ed');
@@ -2877,7 +2882,9 @@ function showMoveBar(blk) {
   $$('button', mb).forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => moveBlock(+b.dataset.m); });
   document.body.append(mb);
   const er = $('#ed').getBoundingClientRect(), br = blk.getBoundingClientRect();
-  mb.style.left = Math.max(4, er.left + 2) + 'px'; mb.style.top = Math.max(($('#top') ? $('#top').offsetHeight : 50) + 4, br.top) + 'px';
+  const card = $('#ed').closest('.card,.edcard,article') || $('#ed'); const cr = card.getBoundingClientRect(), mw = mb.offsetWidth || 40;
+  const outX = cr.left - mw - 10; mb.classList.toggle('in', outX < 4);
+  mb.style.left = (outX >= 4 ? outX : Math.max(4, er.left + 2)) + 'px'; mb.style.top = Math.max(($('#top') ? $('#top').offsetHeight : 50) + 4, br.top) + 'px';
 }
 function moveBlock(d) {
   const b = S.mvBlock; if (!b || !b.isConnected) return;
