@@ -215,6 +215,7 @@ figure.kepracs.dragover{background:var(--linkbg)}
 #linkpop{width:calc(var(--k)*460px);max-width:calc(100vw - calc(var(--k)*24px));background:var(--card);border:1px solid var(--lineb);border-radius:calc(var(--k)*14px);box-shadow:0 calc(var(--k)*16px) calc(var(--k)*40px) rgba(29,28,26,.2);padding:calc(var(--k)*10px);font-size:calc(var(--k)*18px)}
 #linkpop .box{display:flex;align-items:center;gap:calc(var(--k)*10px);border:1.5px solid var(--link);border-radius:calc(var(--k)*10px);padding:0 calc(var(--k)*14px);min-height:calc(var(--k)*52px)}
 #linkpop input{flex:1;border:0;outline:none;min-width:0;font-size:calc(var(--k)*18px)}
+#linkpop #lpres{position:relative;overflow-y:auto;overscroll-behavior:contain}
 #linkpop .lbl{padding:calc(var(--k)*10px) calc(var(--k)*12px) calc(var(--k)*4px);font-size:calc(var(--k)*15px);color:var(--muted)}
 #linkpop .opt{display:flex;align-items:center;gap:calc(var(--k)*12px);min-height:calc(var(--k)*52px);padding:calc(var(--k)*6px) calc(var(--k)*12px);border-radius:calc(var(--k)*10px);cursor:pointer;line-height:1.3}
 #linkpop .opt.on{background:var(--linkbg)}
@@ -923,7 +924,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.10M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.11M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -2987,7 +2988,7 @@ function openLinkPop(mode, initial) {
     pop.innerHTML = `<div class="box">${IC.search}<label for="lp" class="sr">Bejegyzés keresése</label><input id="lp" type="text" autocomplete="off" placeholder="Bejegyzés keresése…" value="${esc(initial || '')}"></div><div id="lpres"></div>`;
   }
   placeFloat(pop, caretRect(S.savedRange), true);
-  const inp = $('#lp', pop); inp.focus(); inp.select();
+  const inp = $('#lp', pop); inp.focus({ preventScroll: true }); inp.select();
   const close = (restore) => { pop.remove(); document.removeEventListener('mousedown', outside, true); if (restore) restoreSel(); };
   const outside = ev => { if (!pop.contains(ev.target)) close(false); };
   setTimeout(() => document.addEventListener('mousedown', outside, true), 0);
@@ -3009,8 +3010,9 @@ function openLinkPop(mode, initial) {
       : `<div class="opt" data-i="${i}" role="option">${IC.doc('#1F5FBF')}<span>${esc(o.title)}</span><span class="cat">${esc(o.cat)}</span></div>`).join('') : '<div class="lbl">Kezdd el gépelni a címet…</div>');
     hl();
     $$('.opt', pop).forEach(el => { el.addEventListener('mousedown', e => e.preventDefault()); el.onclick = () => pick(opts[+el.dataset.i]); });
+    fitLinkPop(pop);
   };
-  const hl = () => $$('.opt', pop).forEach((el, i) => el.classList.toggle('on', i === on));
+  const hl = () => $$('.opt', pop).forEach((el, i) => { el.classList.toggle('on', i === on); if (i === on) { const box = el.closest('#lpres'); if (box && box.style.maxHeight) { if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop; else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight; } } });
   const pick = o => {
     if (!o) return;
     const hs = o.id && !o.sec ? (IX.heads.get(o.id) || []) : [];
@@ -3019,7 +3021,7 @@ function openLinkPop(mode, initial) {
       on = 0;
       $('#lpres', pop).innerHTML = `<div class="lbl">„${esc(o.title)}” — melyik részére mutasson?</div>` + opts.map((x, i) => x.sec === '-' ? `<div class="opt" data-i="${i}" role="option">${IC.doc('#1F5FBF')}<span><b>Az egész bejegyzés</b></span></div>` : `<div class="opt" data-i="${i}" role="option" style="padding-left:${x.level === 3 ? 44 : 20}px"><span>§ ${esc(x.label)}</span></div>`).join('');
       hl(); $$('.opt', pop).forEach(el => { el.addEventListener('mousedown', e => e.preventDefault()); el.onclick = () => pick(opts[+el.dataset.i]); });
-      return;
+      fitLinkPop(pop); return;
     }
     close(true);
     const secOn = o.sec && o.sec !== '-';
@@ -3034,7 +3036,17 @@ function openLinkPop(mode, initial) {
   });
   draw();
 }
-function restoreSel() { const r = S.savedRange; if (!r) return; const ed = $('#ed'); ed.focus(); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function restoreSel() { const r = S.savedRange; if (!r) return; const ed = $('#ed'), y = scrollY; ed.focus({ preventScroll: true }); const s = getSelection(); s.removeAllRanges(); s.addRange(r); if (scrollY !== y) window.scrollTo(0, y); }
+function fitLinkPop(pop) {
+  if (!pop || !pop.isConnected || !S.savedRange) return;
+  const res = $('#lpres', pop); if (res) res.style.maxHeight = '';
+  const cr = caretRect(S.savedRange), top0 = ($('#top') ? $('#top').getBoundingClientRect().bottom : 0) + 8, bot0 = innerHeight - 8;
+  const below = bot0 - (cr.bottom + 8), above = (cr.top - 10) - top0;
+  let h = pop.offsetHeight; const useBelow = h <= below || below >= above, room = Math.max(120, useBelow ? below : above);
+  if (h > room && res) { res.style.maxHeight = Math.max(80, room - (h - res.offsetHeight)) + 'px'; h = pop.offsetHeight; }
+  let t = useBelow ? cr.bottom + 8 : cr.top - 10 - h; t = Math.min(Math.max(top0, t), Math.max(top0, bot0 - h));
+  pop.style.top = t + 'px';
+}
 function applyLink(setup, textIfEmpty) {
   const r = S.savedRange; if (!r) return;
   const a = document.createElement('a'); setup(a);
