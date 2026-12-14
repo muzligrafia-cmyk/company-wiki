@@ -135,6 +135,11 @@ figure.kepracs.nocap figcaption,figure.kepracs[data-captions="0"] figcaption{dis
 mark{background:#FFE9A8;color:inherit;border-radius:3px}
 
 /* editor */
+.rdbar{position:fixed;z-index:35;display:flex;align-items:center;gap:calc(var(--k)*10px);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-top:0;border-radius:0 0 calc(var(--k)*14px) calc(var(--k)*14px);padding:calc(var(--k)*10px) calc(var(--k)*20px);box-shadow:0 calc(var(--k)*8px) calc(var(--k)*20px) rgba(0,0,0,.08);box-sizing:border-box;opacity:0;pointer-events:none;transform:translateY(calc(var(--k)*-8px));transition:opacity .15s,transform .15s}
+.rdbar.on{opacity:1;pointer-events:auto;transform:none}
+.rdbar .t{font-family:var(--serif);font-size:calc(var(--k)*18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:700px){.rdbar [data-rb=top],.rdbar [data-rb=print]{display:none}}
+@media print{.rdbar{display:none!important}}
 .edbar{position:sticky;top:calc(var(--k)*81px);z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--k)*12px);background:var(--bg);padding:calc(var(--k)*4px) 0 calc(var(--k)*12px)}
 .edbar .t{flex:1 1 calc(var(--k)*200px);font-size:calc(var(--k)*18px);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .edbar .t b{color:var(--ink)}
@@ -902,7 +907,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.6M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -1055,6 +1060,11 @@ function cleanNode(root) {
     if (DROP.has(tag)) { n.remove(); continue; }
     if ([...n.classList].some(c => c.startsWith('kr-'))) { n.remove(); continue; }
     if (RENAME[tag]) { const r = doc.createElement(RENAME[tag]); r.append(...n.childNodes); n.replaceWith(r); n = r; tag = r.tagName; }
+    if (SAN.keepColor && n.style && (n.style.color || n.style.backgroundColor) && /^(B|STRONG|I|EM|U|S|STRIKE|A|SUB|SUP|CODE|MARK|SMALL|P|LI|H2|H3|TD|TH|BLOCKQUOTE|FIGCAPTION)$/.test(tag)) {
+      const fg = cssColor(n.style.color), bg = cssColor(n.style.backgroundColor);
+      if (fg || bg) { const sp = doc.createElement('span'); if (fg) sp.style.color = fg; if (bg) sp.style.backgroundColor = bg; sp.append(...n.childNodes); n.append(sp); }
+      n.style.removeProperty('color'); n.style.removeProperty('background-color');
+    }
     let divCls = tag === 'DIV' ? DIVCLS.find(c => n.classList.contains(c)) : null;
     if (tag === 'DIV' && !divCls) {
       if ([...n.children].some(c => BLOCKS.test(c.tagName))) { cleanNode(n); n.replaceWith(...n.childNodes); continue; }
@@ -1606,6 +1616,17 @@ function viewEntry(id, anchor) {
   const pb = $('#pinBtn'); if (pb) pb.onclick = () => togglePin(e.id);
   const rb = $('#revBtn'); if (rb) rb.onclick = () => markReviewed(e.id);
   const plb = $('#plBtn'); if (plb) plb.onclick = () => plToggle(e.id);
+  {
+    const bar = mk('div', 'rdbar'); bar.setAttribute('aria-label', 'Gyors műveletek');
+    bar.innerHTML = `<b class="t">${esc(e.title)}</b><span style="flex:1"></span><button type="button" class="btn small" data-rb="top" title="Vissza az oldal tetejére">↑ Tetejére</button><button type="button" class="btn small" data-rb="pl">${plGet().includes(e.id) ? '✓ Nyomtatási listán' : '＋ Nyomtatási lista'}</button><button type="button" class="btn small" data-rb="print">Nyomtatás</button>${S.editor ? `<a class="btn small dark" href="#/szerk/${encodeURIComponent(e.id)}">${IC.pen('#fff')}Szerkesztés</a>` : ''}`;
+    document.body.append(bar);
+    const place = () => { const a = $('#app article.card'), h = $('#top'); if (!a) return; const r = a.getBoundingClientRect(); bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; bar.style.top = (h ? Math.max(0, h.getBoundingClientRect().bottom) : 0) + 'px'; };
+    const tr = $('#app .titlerow');
+    const upd = () => { if (!tr.isConnected) return; const hb = $('#top') ? $('#top').getBoundingClientRect().bottom : 0; const show = tr.getBoundingClientRect().bottom < hb + 4; if (show) place(); bar.classList.toggle('on', show); };
+    S.rdUpd = upd; window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+    bar.onclick = ev => { const b = ev.target.closest('[data-rb]'); if (!b) return; if (b.dataset.rb === 'top') window.scrollTo({ top: 0, behavior: 'smooth' }); else if (b.dataset.rb === 'pl') { const y = scrollY; plToggle(e.id); setTimeout(() => window.scrollTo(0, y), 0); } else window.print(); };
+    upd();
+  }
   if (S.editor) $$('#content div.naplo').forEach(nb => { const f = mk('form', 'naploform'); f.innerHTML = `<input type="text" placeholder="Új sor a naplóba (${esc(S.me || '')}, ma)…" aria-label="Új naplóbejegyzés"><button class="btn dark small">Hozzáadás</button>`; nb.append(f); f.onsubmit = ev => { ev.preventDefault(); quickLog(e.id, +nb.dataset.ni, $('input', f).value); }; });
   initFa($('#content'), false); linkGlossary($('#content')); seenAdd(e.id);
   const ft = $('.factthumb'); if (ft) ft.onclick = () => lightbox(ft.getAttribute('src'), e.title);
@@ -2083,7 +2104,8 @@ function alignTargets() {
   const r = selRangeInEd(); if (!r) return [];
   const ed = $('#ed'), n = nodeOf(r);
   if (r.collapsed) { const b = n.closest(ALBLK); if (b && ed.contains(b)) return [b]; const cell = n.closest('td,th'); return cell ? [cell] : []; }
-  const out = $$(ALBLK, ed).filter(b => r.intersectsNode(b) && !b.querySelector(ALBLK));
+  const touchesOnlyStart = b => { const t = document.createRange(); t.selectNodeContents(b); t.setEnd(r.endContainer, r.endOffset); return b.contains(r.endContainer) && !t.toString().length && !b.contains(r.startContainer); };
+  const out = $$(ALBLK, ed).filter(b => r.intersectsNode(b) && !b.querySelector(ALBLK) && !touchesOnlyStart(b));
   if (!out.length) { const cell = n.closest('td,th'); if (cell) return [cell]; }
   return out;
 }
@@ -3110,6 +3132,8 @@ function wireEditor() {
     if (ev.target.tagName === 'FIGCAPTION') { ev.preventDefault(); return; }
     const r = selRangeInEd(); if (!r) return; const n = nodeOf(r);
     if (n.closest('pre')) { ev.preventDefault(); document.execCommand('insertText', false, '\n'); return; }
+    const alb = !ev.shiftKey && r.collapsed && n.closest('p[data-al],h2[data-al],h3[data-al],blockquote[data-al]');
+    if (alb) { const t = document.createRange(); t.selectNodeContents(alb); t.setStart(r.endContainer, r.endOffset); if (!t.toString().length) setTimeout(() => { const r2 = selRangeInEd(); if (!r2) return; const nb = nodeOf(r2).closest('p,h2,h3,blockquote'); if (nb && nb !== alb && nb.hasAttribute('data-al') && !nb.textContent.trim()) { nb.removeAttribute('data-al'); updAlignBtns(); markDirty(); } }, 0); }
     const cim = n.closest('.lenyilo-cim,.ful-cim');
     if (cim && !ev.shiftKey) { ev.preventDefault(); const tart = cim.parentNode.querySelector(':scope > .lenyilo-tart, :scope > .ful-tart'); if (tart) { if (!tart.firstChild) tart.innerHTML = '<p><br></p>'; caretTo(tart.firstElementChild || tart, true); } }
   });
@@ -4278,6 +4302,7 @@ async function route() {
   const [path, qs] = h.split('?');
   const parts = path.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
   const q = new URLSearchParams(qs || '');
+  $$('.rdbar').forEach(x => x.remove()); if (S.rdUpd) { window.removeEventListener('scroll', S.rdUpd); window.removeEventListener('resize', S.rdUpd); S.rdUpd = null; }
   hideFloats(); closeModal(); frClose(); gtipHide(); if (typeof kmClose === 'function') kmClose(); document.body.classList.remove('pbreak');
   document.title = 'Tudástár';
   renderTop();
