@@ -149,6 +149,22 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px}
 #ed div.komp{cursor:pointer}
 #gapins{position:fixed;z-index:40;border:1px dashed #2F6FED;background:var(--card);color:#2F6FED;font:inherit;font-size:calc(var(--k)*15px);font-weight:600;padding:calc(var(--k)*6px) calc(var(--k)*16px);border-radius:calc(var(--k)*999px);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 #gapins:hover{background:#2F6FED;color:#fff;border-style:solid}
+.imgok{background:color-mix(in srgb,#2F855A 10%,var(--card));border:1px solid color-mix(in srgb,#2F855A 35%,transparent);color:#2F6B4A;border-radius:calc(var(--k)*10px);padding:calc(var(--k)*12px) calc(var(--k)*16px);font-weight:600}
+.imgbar{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--k)*10px);position:sticky;top:calc(var(--k)*81px);z-index:5;background:var(--card);padding:calc(var(--k)*10px) 0;border-bottom:1px solid var(--line);margin-bottom:calc(var(--k)*14px)}
+.imgbar .btn.dark svg{stroke:#fff}
+.imgbar .btn svg{width:calc(var(--k)*18px);height:calc(var(--k)*18px)}
+.imggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*190px),1fr));gap:calc(var(--k)*14px)}
+.imgt{position:relative;display:flex;flex-direction:column;gap:calc(var(--k)*4px);border:2px solid var(--line);border-radius:calc(var(--k)*12px);padding:calc(var(--k)*8px);cursor:pointer;background:var(--card)}
+.imgt.on{border-color:var(--link);background:color-mix(in srgb,var(--link) 6%,var(--card))}
+.imgt input{position:absolute;top:calc(var(--k)*14px);left:calc(var(--k)*14px);width:calc(var(--k)*34px);height:calc(var(--k)*34px);accent-color:var(--link);z-index:1}
+.imgt img{width:100%;aspect-ratio:4/3;object-fit:contain;background:repeating-conic-gradient(var(--line2) 0 25%,var(--card) 0 50%) 0 0/16px 16px;border-radius:calc(var(--k)*8px)}
+.imgt .nm{font-size:calc(var(--k)*15px);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imgt .mt{font-size:calc(var(--k)*14px);color:var(--muted)}
+.imgt .itag{align-self:flex-start;font-size:calc(var(--k)*13px);font-weight:600;padding:calc(var(--k)*2px) calc(var(--k)*8px);border-radius:calc(var(--k)*999px);background:var(--line2);color:var(--muted)}
+.imgt .itag.hist{background:#F1E7FB;color:#6B3FB8}
+.imgt .itag.fresh{background:#FFF1CC;color:#7A5400}
+.imgt .ib{position:absolute;top:calc(var(--k)*12px);right:calc(var(--k)*12px);background:var(--card);border:1px solid var(--lineb);border-radius:calc(var(--k)*8px);width:calc(var(--k)*40px);height:calc(var(--k)*40px);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.imgt .ib:hover{border-color:var(--red)}
 .rdbar{position:fixed;z-index:35;display:flex;align-items:center;gap:calc(var(--k)*10px);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-top:0;border-radius:0 0 calc(var(--k)*14px) calc(var(--k)*14px);padding:calc(var(--k)*10px) calc(var(--k)*20px);box-shadow:0 calc(var(--k)*8px) calc(var(--k)*20px) rgba(0,0,0,.08);box-sizing:border-box;opacity:0;pointer-events:none;transform:translateY(calc(var(--k)*-8px));transition:opacity .15s,transform .15s}
 .rdbar.on{opacity:1;pointer-events:auto;transform:none}
 .rdbar .t{font-family:var(--serif);font-size:calc(var(--k)*18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -924,7 +940,7 @@ function normTheme(t) {
 const fontStack = n => n === 'system-ui' ? "system-ui,-apple-system,'Segoe UI',sans-serif" : `'${n}',${/mono/i.test(n) ? 'ui-monospace,Consolas,monospace' : "system-ui,-apple-system,'Segoe UI',sans-serif"}`;
 const DARK = { bg: '#141413', card: '#1E1D1B', ink: '#ECE9E3', muted: '#A8A39A', line: '#3A3833' };
 function isDark() { const m = LS.get('tudastar-mod'); return m === 'dark' || (m !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.11M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
+function setModeBtn() { const b = $('#modeBtn'); if (!b) return; const d = isDark(); b.innerHTML = d ? '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.12M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.title = d ? 'Világos mód' : 'Sötét mód'; b.setAttribute('aria-label', b.title); }
 function applyTheme(t) {
   t = normTheme(t);
   const r = document.documentElement.style, dark = isDark();
@@ -4160,6 +4176,8 @@ async function viewSettings(mode) {
     <div class="fieldrow"><div><label for="onb-k">Adatmező neve</label><input id="onb-k" type="text" value="${esc(S.data.settings.onb.k)}"></div><div><label for="onb-v">Értéke</label><input id="onb-v" type="text" value="${esc(S.data.settings.onb.v)}"></div></div>
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Mintaadatok</h2><p class="sub">Kipróbáláshoz: minta kollégák (szervezeti ábrával), szerviz-kapcsolat, fogalmak, csoportosított komponensek, egy „Dömpi” gép-bejegyzés (Kit kérdezz?, lépések, hibakereső, napló, névjegy) és egy „Munkatársak” oldal. Mind „(minta)” jelölésű, és egy kattintással törölhető.</p>
     <p style="display:flex;gap:calc(var(--k)*12px);flex-wrap:wrap"><button class="btn" id="smp-load">Mintaadatok betöltése</button><button class="btn danger" id="smp-del" ${S.data.entries.some(e => isSample(e.id)) || S.data.people.some(p => isSample(p.id)) ? '' : 'disabled'}>Mintaadatok törlése</button></p>
+    <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Nem használt képek</h2><p class="sub">Megkeresi a <b>kepek</b> mappában azokat a képeket, amelyeket egyik bejegyzés, komponens, névjegy vagy piszkozat sem használ már — pl. kicserélt vagy törölt képek. Átnézheted, kijelölheted, és egyenként vagy egyszerre törölheted őket.</p>
+    <p><button class="btn" id="img-scan">${IC.search}Nem használt képek keresése</button></p><div id="imgscan"></div>
     <h2 class="h2" style="margin-top:calc(var(--k)*34px)">Felülvizsgálat<span class="autost" id="st-rev"></span></h2><p class="sub">Ennyi hónap után jelöli a bejegyzést „Felülvizsgálandó”-nak, ha senki nem ellenőrizte. 0 = kikapcsolva.</p>
     <div class="fieldrow"><div><label for="rev-m">Hónapok</label><input id="rev-m" type="number" min="0" max="60" value="${S.data.settings.reviewMonths}" style="max-width:calc(var(--k)*140px)"></div></div>
 
@@ -4225,6 +4243,7 @@ async function viewSettings(mode) {
     $('#pin-go').onclick = addPin; $('#pin-add').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); addPin(); } };
     $('#rev-m').oninput = () => saveRev();
     $('#smp-load').onclick = loadSamples; $('#smp-del').onclick = removeSamples;
+    $('#img-scan').onclick = scanImages;
     const saveOnb = auto('st-onb', async () => { const k = $('#onb-k').value.trim(), v = $('#onb-v').value.trim(); if (!k || !v) return 'Mindkét mező kell.'; await commit(d => { d.settings.onb.k = k; d.settings.onb.v = v; }); renderSideOnly(); });
     $('#onb-k').oninput = () => saveOnb(); $('#onb-v').oninput = () => saveOnb();
   }
@@ -4279,6 +4298,60 @@ async function viewSettings(mode) {
   del.sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
   $('#deleted').innerHTML = del.length ? del.map((h, i) => `<div class="h"><div class="d"><b>${esc(h.entry.title)}</b><br><span class="muted" style="font-size:calc(var(--k)*17px)">${esc(fmtDate(h.savedAt))}</span></div><button class="btn small dark" data-rd="${i}">Visszaállítás</button></div>`).join('') : '<p class="muted" style="margin:0">Nincs törölt bejegyzés.</p>';
   $$('[data-rd]').forEach(b => b.onclick = () => restoreVersion(del[+b.dataset.rd]));
+}
+
+/* ====================== nem használt képek ====================== */
+async function treeText(parts) {
+  let out = '';
+  const walk = async d => { for await (const [name, h] of d.entries()) { if (h.kind === 'directory') await walk(h); else if (/\.(js|json)$/i.test(name)) { try { out += await (await h.getFile()).text(); } catch (e) {} } } };
+  try { await walk(await pathDir(parts, false)); } catch (e) {}
+  return out;
+}
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' kB';
+async function findUnusedImages() {
+  let dir; try { dir = await pathDir(['kepek'], false); } catch (e) { return []; }
+  const files = [];
+  for await (const [name, h] of dir.entries()) { if (h.kind !== 'file' || name.startsWith('.')) continue; try { const f = await h.getFile(); files.push({ name, size: f.size, mod: f.lastModified }); } catch (e) {} }
+  const cur = (await treeText(['adatok'])) + JSON.stringify(S.data), hist = await treeText(['elozmenyek']);
+  const has = (t, n) => t.includes(n) || t.includes(encodeURIComponent(n));
+  const day = Date.now() - 864e5;
+  return files.filter(f => !has(cur, f.name)).map(f => ({ ...f, hist: has(hist, f.name), fresh: f.mod > day }))
+    .sort((a, b) => (a.hist - b.hist) || (a.fresh - b.fresh) || b.size - a.size);
+}
+async function scanImages() {
+  const box = $('#imgscan'), btn = $('#img-scan'); if (!box) return;
+  btn.disabled = true; box.innerHTML = '<p class="muted">Képek átnézése… (a korábbi változatokat is végignézi, ez eltarthat pár másodpercig)</p>';
+  let list; try { list = await findUnusedImages(); } catch (e) { box.innerHTML = `<p class="muted">Nem sikerült átnézni: ${esc(e.message)}</p>`; btn.disabled = false; return; }
+  btn.disabled = false;
+  if (!list.length) { box.innerHTML = '<div class="imgok">✓ Nincs nem használt kép — minden kép a helyén van.</div>'; return; }
+  const sel = new Set(list.filter(f => !f.hist && !f.fresh).map(f => f.name));
+  const tag = f => f.hist ? '<span class="itag hist" title="A jelenlegi tartalomban nincs, de egy korábbi változat vagy törölt bejegyzés még használja. Ha törlöd, annak visszaállításakor ez a kép hiányozni fog.">Csak régi változatban</span>' : f.fresh ? '<span class="itag fresh" title="24 órán belül került fel — lehet, hogy valaki épp most szerkeszti azt a bejegyzést.">Friss</span>' : '<span class="itag">Sehol</span>';
+  const draw = () => {
+    const n = sel.size, sz = list.filter(f => sel.has(f.name)).reduce((a, f) => a + f.size, 0), orph = list.filter(f => !f.hist && !f.fresh);
+    box.innerHTML = `<div class="imgbar"><span><b>${list.length}</b> nem használt kép · ${fmtSize(list.reduce((a, f) => a + f.size, 0))}</span><span style="flex:1"></span>
+      <button type="button" class="btn small" data-x="all">${n === list.length ? 'Kijelölés törlése' : 'Mind kijelölése'}</button>
+      ${orph.length ? `<button type="button" class="btn small danger" data-x="orph">Minden „Sehol” kép törlése (${orph.length})</button>` : ''}
+      <button type="button" class="btn small dark" data-x="del" ${n ? '' : 'disabled'}>${IC.trash}Kijelöltek törlése${n ? ` (${n} · ${fmtSize(sz)})` : ''}</button></div>
+      <div class="imggrid">${list.map((f, i) => `<label class="imgt ${sel.has(f.name) ? 'on' : ''}"><input type="checkbox" data-i="${i}" ${sel.has(f.name) ? 'checked' : ''}><img src="kepek/${encodeURIComponent(f.name)}" alt="" loading="lazy"><span class="nm" title="${esc(f.name)}">${esc(f.name.replace(/^[a-z0-9]{6,12}-/, ''))}</span><span class="mt">${fmtSize(f.size)} · ${esc(fmtDay(new Date(f.mod).toISOString()))}</span>${tag(f)}<button type="button" class="ib" data-d="${i}" title="Csak ezt törli" aria-label="Kép törlése">${IC.trash}</button></label>`).join('')}</div>`;
+    $$('input[data-i]', box).forEach(c => c.onchange = () => { const f = list[+c.dataset.i]; if (c.checked) sel.add(f.name); else sel.delete(f.name); draw(); });
+    $$('[data-d]', box).forEach(b => b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); delImgs([list[+b.dataset.d]]); });
+    $('[data-x=all]', box).onclick = () => { if (sel.size === list.length) sel.clear(); else list.forEach(f => sel.add(f.name)); draw(); };
+    const ob = $('[data-x=orph]', box); if (ob) ob.onclick = () => delImgs(orph);
+    $('[data-x=del]', box).onclick = () => delImgs(list.filter(f => sel.has(f.name)));
+  };
+  const delImgs = async fs => {
+    if (!fs.length) return;
+    const h = fs.filter(f => f.hist).length, fr = fs.filter(f => f.fresh).length;
+    const ok = await confirmModal(fs.length === 1 ? 'Törlöd ezt a képet?' : `Törlöd ezt a ${fs.length} képet?`, `<p>${fs.length === 1 ? `<b>${esc(fs[0].name)}</b> (${fmtSize(fs[0].size)})` : `Összesen ${fmtSize(fs.reduce((a, f) => a + f.size, 0))}.`} A törlés végleges — a Tudástárból nem hozható vissza. (Ha a NAS-on be van kapcsolva a Lomtár, onnan még előkereshető.)</p>${h ? `<p><b>${h} kép</b> egy korábbi változatban vagy törölt bejegyzésben még szerepel — ha azt visszaállítod, ezek a képek hiányozni fognak.</p>` : ''}${fr ? `<p><b>${fr} kép</b> 24 órán belül került fel — lehet, hogy valaki épp most szerkeszti azt a bejegyzést.</p>` : ''}`, 'Törlés', true);
+    if (!ok) return;
+    // biztonság kedvéért újra megnézzük, hogy közben nem használta-e valaki
+    let still = []; try { still = (await findUnusedImages()).map(f => f.name); } catch (e) { toast('Nem sikerült ellenőrizni, nem töröltem semmit.'); return; }
+    let n = 0, skip = 0;
+    for (const f of fs) { if (!still.includes(f.name)) { skip++; continue; } try { await (await pathDir(['kepek'], false)).removeEntry(f.name); n++; } catch (e) {} }
+    toast(`${n} kép törölve ✓${skip ? ` — ${skip} képet közben használatba vettek, azokat meghagytam.` : ''}`, 5000);
+    scanImages();
+  };
+  draw();
 }
 
 /* ====================== változások ====================== */
@@ -4353,7 +4426,7 @@ function diffHTML(oldE, newE) {
 
 /* ====================== súgó ====================== */
 function viewHelp() {
-  const HG = { o: ["Keresés és böngészés", "Belépés", "Gyors ugrás és kiemelt bejegyzések", "Fogalomtár", "Kapcsolatok és „Kit kérdezz?”", "Onboarding és nyomtatási lista", "Sötét mód", "Rendezés", "Tartalomjegyzék és lapozás", "Pipálós lista", "Nyomtatás, PDF", "Változások és összehasonlítás"], a: ["Admin panel", "Sablonok", "Kiemelés, Onboarding, felülvizsgálat", "Mintaadatok"] };
+  const HG = { o: ["Keresés és böngészés", "Belépés", "Gyors ugrás és kiemelt bejegyzések", "Fogalomtár", "Kapcsolatok és „Kit kérdezz?”", "Onboarding és nyomtatási lista", "Sötét mód", "Rendezés", "Tartalomjegyzék és lapozás", "Pipálós lista", "Nyomtatás, PDF", "Változások és összehasonlítás"], a: ["Admin panel", "Sablonok", "Kiemelés, Onboarding, felülvizsgálat", "Mintaadatok", "Nem használt képek"] };
   const B = { o: [], sz: [], a: [] };
   const H = (t, b) => { const g = HG.o.includes(t) ? 'o' : HG.a.includes(t) ? 'a' : 'sz'; B[g].push(`<section class="card" data-ht="${esc(norm(t))}"><h2>${t}</h2>${b}</section>`); return ''; };
   `
@@ -4361,6 +4434,7 @@ function viewHelp() {
     ${H('Belépés', '<p>Az oldal alján: <b>Szerkesztői belépés</b> (tartalom szerkesztése) vagy <b>Admin belépés</b> (külön jelszó). Első alkalommal válaszd ki a NAS-on a <b>Tudastar</b> mappát, és engedélyezd a módosításokat. Mentés: gomb vagy <b>Ctrl+S</b>. Kilépés: jobb fent a neved melletti menüben.</p>')}
     ${H('Kiemelés, Onboarding, felülvizsgálat', '<p>Az Admin panelen: <b>Kiemelt bejegyzések</b> a kezdőlap tetejére (vagy a bejegyzésen a ☆ Kiemelés gombbal), sorrenddel. <b>Onboarding oldal</b>: melyik adatmező és érték kerüljön oda (alapból Fázis → Onboarding); a sorrendet az Onboarding oldalon a nyilakkal állíthatod. <b>Felülvizsgálat</b>: hány hónap után jelezzen a rendszer (0 = soha).</p>')}
     ${H('Mintaadatok', '<p>Az Admin panel alján: <b>Mintaadatok betöltése</b> — kipróbáláshoz minta kollégák, szervezeti ábra, fogalmak, komponensek és egy teljes gép-bejegyzés, mind „(minta)” jelöléssel. <b>Mintaadatok törlése</b> egy kattintással eltávolítja őket; a saját tartalmaidhoz nem nyúl.</p>')}
+    ${H('Nem használt képek', '<p><b>Admin panel › Nem használt képek keresése</b>: kilistázza a <b>kepek</b> mappa azon képeit, amelyeket semmi nem használ. A „Sehol” jelölésűek nyugodtan törölhetők; a „Csak régi változatban” jelölésűekre egy korábbi változat vagy törölt bejegyzés még hivatkozik; a „Friss” képek 24 órán belül kerültek fel, lehet, hogy valaki épp szerkeszti azt a bejegyzést. Pipáld ki, amit törölni szeretnél, vagy töröld egyenként a kuka gombbal. A törlés végleges.</p>')}
     ${H('Admin panel', '<p>Csak adminnak: szerkesztői és admin jelszó, megjelenés (betűtípusok, betűméret, színek), kategóriák, mentett színek és sablonok. Ezek mindenkire vonatkoznak. A szerkesztők csak tartalmat szerkesztenek.</p>')}
     ${H('Hivatkozás', '<p>Jelöld ki a szöveget → <b>Bejegyzésre hivatkozás</b>. Ha a bejegyzésnek vannak címsorai, választhatsz egy <b>szakaszt</b> is, és a link pont oda ugrik. Gyorsan: írd be, hogy <b>[[</b>.</p>')}
     ${H('Egy kép', '<p>A <b>Kép</b> gombbal egyetlen képet szúrhatsz be. Méret: 25/50/75% vagy teljes szélesség — vagy húzd a kép szélén lévő kék fogantyút. A <b>Hely</b> gombokkal balra, középre vagy jobbra teheted. A képaláírás a szokásos igazítás-gombokkal (balra, középre, jobbra) igazítható, kijelölve félkövér/dőlt is lehet.</p>')}
